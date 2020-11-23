@@ -2,12 +2,47 @@ In diesem Dokument werden die einzelnen Cloud-Functions erläutert. Die Erkläru
 
 ## Cloud-Functions-Verzeichnis
 ### database-getDocumentByID
+* **Funktionsbeschreibung:**
+
+* **Attributsbeschreibung:**
+
+* **Verwendung im Frontend:**
+```
+
+```
 
 ### database-setDocumentByID
 
+* **Funktionsbeschreibung:**
+
+* **Attributsbeschreibung:**
+
+* **Verwendung im Frontend:**
+```
+
+```
+
 ### database-updateDocumentByID
 
+* **Funktionsbeschreibung:**
+
+* **Attributsbeschreibung:**
+
+* **Verwendung im Frontend:**
+```
+
+```
+
 ### database-getAllMovies
+
+* **Funktionsbeschreibung:**
+
+* **Attributsbeschreibung:**
+
+* **Verwendung im Frontend:**
+```
+
+```
 
 ### database-getMovieByID
 
@@ -20,7 +55,7 @@ Als Attribut muss die id des Films mitgegeben werden.
 * **Verwendung im Frontend:**
 ```
 async function getOneMovie() {
-    const id = sampleID;
+    const sampleID = "2q0KTjjgsK2RNRg65OX6";
     const param = {id: sampleID};
 
     firebase.functions().httpsCallable('database-getMovieByID')(param)
@@ -41,8 +76,8 @@ Als Attribut muss ein Integer mitgegeben werden. Eine Zahl als String ist auch m
 * **Verwendung im Frontend:**
 ```
 async function getTopMovies() {
-    const amount = 3;
-    const param = {amount: amount};
+    const sampleAmount = 3;
+    const param = {amount: sampleAmount};
 
     let movies = await firebase.functions().httpsCallable('database-getTopMovies')(param);
 
@@ -57,5 +92,35 @@ async function getTopMovies() {
 }
 ```
 
-
 ### database-getAllScreenings
+
+* **Funktionsbeschreibung:**
+Mit der `getAllScreenings()` Funktion können alle Vorstellungen abgefragt werden.
+
+* **Attributsbeschreibung:**
+Als Attribut kann man hierbei ein Integer mitgeben. Dieser ist optional und ermöglicht die Abfrage der Referenzen in einem Vorstellungs-Objekt. Der Integer gibt die `sublevel` an, die ebenfalls abgefragt werden sollen. So lassen sich beispielsweise direkt Informationen über den Film, der in einer Vorstellung referenziert wird, ermitteln.
+
+* **Verwendung im Frontend:**
+```
+async function getAllScreenings() {
+    const sampleSublevel = 4;
+    const param = {sublevel: sampleSublevel};
+
+    let screenings = await firebase.functions().httpsCallable('database-getAllScreenings')(param);
+
+    console.log(screenings);
+}
+```
+
+***
+
+Template:
+
+* **Funktionsbeschreibung:**
+
+* **Attributsbeschreibung:**
+
+* **Verwendung im Frontend:**
+```
+
+```
