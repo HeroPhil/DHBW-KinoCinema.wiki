@@ -20,7 +20,23 @@ Mit der `getTopMovies(amount)` Funktion können die Filme mit der höchsten `pri
 Als Attribut muss ein Integer mitgegeben werden. Eine Zahl als String ist auch möglich, da das Attribut anschließend als Integer geparsed wird. Das Attribut an wie viele Filme man erhalten möchte. Hierbei handelt es sich dann um die n höchstbewertesten Filme in der Datenbank.
 
 * **Verwendung im Frontend:**
-`const param = {amount: 3}; let movies = await firebase.functions().httpsCallable('database-getTopMovies')(param);`
+```
+async function getTopMovies() {
+    const amount = 3;
+    const param = {amount: amount};
+
+    let movies = await firebase.functions().httpsCallable('database-getTopMovies')(param);
+
+    console.log(movies);
+
+    let ausgabeString = "";
+    movies.data.forEach( movie => {
+        let content = movie.data;
+        ausgabeString += "<b>" + content.name + "</b><br \\>" + content.description + "<br \\><hr \\>";
+    });
+    console.log(ausgabeString);
+}
+```
 
 
 ### database-getAllScreenings
