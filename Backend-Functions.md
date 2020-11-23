@@ -11,13 +11,32 @@ In diesem Dokument werden die einzelnen Cloud-Functions erläutert. Die Erkläru
 
 ### database-getMovieByID
 
+* **Funktionsbeschreibung:**
+Mit der `getMovieByID(id)` Funktion kann ein Film über eine bestimmte `id` abgefragt werden.  
+
+* **Attributsbeschreibung:**
+Als Attribut muss die id des Films mitgegeben werden.
+
+* **Verwendung im Frontend:**
+```
+async function getOneMovie() {
+    const id = sampleID;
+    const param = {id: sampleID};
+
+    firebase.functions().httpsCallable('database-getMovieByID')(param)
+        .then(result => {
+            console.log(result.data);
+        });
+}
+```
+
 ### database-getTopMovies(amount)
 
 * **Funktionsbeschreibung:**
-Mit der `getTopMovies(amount)` Funktion können die Filme mit der höchsten `priority` abgefragt werden.  
+Mit der `getTopMovies(amount)` Funktion kann eine bestimmte Anzahl an Filmen mit der höchsten `priority` abgefragt werden.  
 
 * **Attributsbeschreibung:**
-Als Attribut muss ein Integer mitgegeben werden. Eine Zahl als String ist auch möglich, da das Attribut anschließend als Integer geparsed wird. Das Attribut an wie viele Filme man erhalten möchte. Hierbei handelt es sich dann um die n höchstbewertesten Filme in der Datenbank.
+Als Attribut muss ein Integer mitgegeben werden. Eine Zahl als String ist auch möglich, da das Attribut anschließend als Integer geparsed wird. Das Attribut gibt an wie viele Filme man erhalten möchte. Hierbei handelt es sich dann um die n höchstbewertesten Filme in der Datenbank.
 
 * **Verwendung im Frontend:**
 ```
