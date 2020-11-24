@@ -8,16 +8,16 @@ Mit der `getDocumentByID(id)` Funktion können einzelne Dokumente aus der Datenb
 * **Attributsbeschreibung:**
 Als Attribut wird der Pfad mitgegeben. Dieser kann über die Web-Konsole oder das [Datenmodell in der Dokumentation](https://github.com/HeroPhil/DHBW-KinoCinema/wiki/Data-model) eingesehen werden. 
 > Im Folgenden sind die wichtigsten Pfade aufgelistet:
-> * Die Filme liegen unter `/live/events/movies/{movieID}`
-> * Die Vorstellungen liegen unter `/live/events/screenings/{screeningID}`
-> * Die Säle liegen unter `/live/infastructure/halls/{hallID}`
-> * Die Sitzreihentypen liegen unter `/live/infastructure/rowtypes/{rowtypeID}`
+> * Die Filme liegen unter `/live/events/movies/{movie_id}`
+> * Die Vorstellungen liegen unter `/live/events/screenings/{screening_id}`
+> * Die Säle liegen unter `/live/infastructure/halls/{hall_id}`
+> * Die Sitzreihentypen liegen unter `/live/infastructure/rowtypes/{rowtype_id}`
 
 * **Verwendung im Frontend:**
 ```
 function getName() {
-    const sampleID = "/live/sample/path/id";
-    const param = {id: sampleID};
+    const sample_id = "/live/sample/path/id";
+    const param = {id: sample_id};
 
     firebase.functions().httpsCallable('database-getDocumentByID')(param)
     .then(result => {
@@ -113,8 +113,8 @@ Als Attribut muss die id des Films mitgegeben werden.
 * **Verwendung im Frontend:**
 ```
 async function getOneMovie() {
-    const sampleID = "2q0KTjjgsK2RNRg65OX6";
-    const param = {id: sampleID};
+    const sample_id = "2q0KTjjgsK2RNRg65OX6";
+    const param = {id: sample_id};
 
     firebase.functions().httpsCallable('database-getMovieByID')(param)
         .then(result => {
@@ -186,11 +186,11 @@ Als weitere Attribute können hierbei zwei Werte mitgeben. Diese sind beide **op
 * **Verwendung im Frontend:**
 ```
 async function getScreeningsOfMovie() {
-    const sampleID = "2q0KTjjgsK2RNRg65OX6";
+    const sample_id = "2q0KTjjgsK2RNRg65OX6";
     const sampleSublevel = 4;
     const date = Math.floor(Date.now() / 1000);
     const param = {
-        id: sampleID,
+        id: sample_id,
         sublevel: sampleSublevel,
         since: date
     };
