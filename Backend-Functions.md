@@ -150,19 +150,23 @@ async function getTopMovies() {
 }
 ```
 
-### database-getAllScreenings(_\<sublevel\>_)
+### database-getAllScreenings(_\<since\>_, _\<sublevel\>_)
 
 * **Funktionsbeschreibung:**
-Mit der `getAllScreenings(_\<sublevel\>_)` Funktion können alle Vorstellungen abgefragt werden.
+Mit der `getAllScreenings(<since>, <sublevel>)` Funktion können alle Vorstellungen abgefragt werden.
 
 * **Attributsbeschreibung:**
-Als Attribut kann man hierbei ein Integer mitgeben. Dieser ist **optional** und ermöglicht die Abfrage der Referenzen in einem Vorstellungs-Objekt. Der Integer gibt die `sublevel` an, die ebenfalls abgefragt werden sollen. So lassen sich beispielsweise direkt Informationen über den Film, der in einer Vorstellung referenziert wird, ermitteln.
+Als Attribute können hierbei zwei Werte mitgeben. Diese sind beide **optional** und werden wenn nicht anders übergeben mit dem Wert 0 verarbeitet. Das `sublevel` Attribut ermöglicht die Abfrage der Referenzen in einem Vorstellungs-Objekt. Der Integer gibt die `sublevel` an, die ebenfalls abgefragt werden sollen. So lassen sich beispielsweise direkt Informationen über den Film, der in einer Vorstellung referenziert wird, ermitteln. Das `since` Attribut ermöglicht die Abfrage von Vorstellungen seit einem bestimmten Zeitpunkt. Standartmäßig werden alle Vorstellungen seit dem 1. Jan. 1970 00:00 (UTC) abgefragt, da dieser Zeitpunkt den Wert 0 im `since` Attribut darstellt. Für den jetzigen Zeitpunkt sind die Sekunden seit diesem Zeitpunkt (1. Jan. 1970) anzugeben. Ein entsprechendes Beispiel hierfür kann dem folgenden Stichpunkt entnommen werden.
 
 * **Verwendung im Frontend:**
 ```
 async function getAllScreenings() {
     const sampleSublevel = 4;
-    const param = {sublevel: sampleSublevel};
+    const date = Math.floor(Date.now() / 1000);
+    const param = {
+        sublevel: sampleSublevel,
+        since: date
+    };
 
     let screenings = await firebase.functions().httpsCallable('database-getAllScreenings')(param);
 
@@ -170,9 +174,38 @@ async function getAllScreenings() {
 }
 ```
 
+### getScreeningsOfMovieByID(id, _\<since\>_, _\<sublevel\>_)
+
+* **Funktionsbeschreibung:**
+Mit der `getScreeningsOfMovieByID(id, <since>, <sublevel>)` Funktion können alle Vorstellungen eines bestimmten Films abgefragt werden.
+
+* **Attributsbeschreibung:**
+Als Attribut muss die `id` eines Films mitgegeben werden.
+Als weitere Attribute können hierbei zwei Werte mitgeben. Diese sind beide **optional** und werden wenn nicht anders übergeben mit dem Wert 0 verarbeitet. Das `sublevel` Attribut ermöglicht die Abfrage der Referenzen in einem Vorstellungs-Objekt. Der Integer gibt die `sublevel` an, die ebenfalls abgefragt werden sollen. So lassen sich beispielsweise direkt Informationen über den Film, der in einer Vorstellung referenziert wird, ermitteln. Das `since` Attribut ermöglicht die Abfrage von Vorstellungen seit einem bestimmten Zeitpunkt. Standartmäßig werden alle Vorstellungen seit dem 1. Jan. 1970 00:00 (UTC) abgefragt, da dieser Zeitpunkt den Wert 0 im `since` Attribut darstellt. Für den jetzigen Zeitpunkt sind die Sekunden seit diesem Zeitpunkt (1. Jan. 1970) anzugeben. Ein entsprechendes Beispiel hierfür kann dem folgenden Stichpunkt entnommen werden.
+
+* **Verwendung im Frontend:**
+```
+async function getScreeningsOfMovie() {
+    const sampleID = "2q0KTjjgsK2RNRg65OX6";
+    const sampleSublevel = 4;
+    const date = Math.floor(Date.now() / 1000);
+    const param = {
+        id: sampleID,
+        sublevel: sampleSublevel,
+        since: date
+    };
+
+    let screenings = await firebase.functions().httpsCallable('database-getScreeningsOfMovieByID')(param);
+
+    console.log(screenings);
+} 
+```
+
 ***
 
 Template:
+
+### 
 
 * **Funktionsbeschreibung:**
 
