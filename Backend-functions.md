@@ -6,7 +6,7 @@ In diesem Dokument werden die einzelnen Cloud-Functions erläutert. Die Erkläru
 Mit der `getDocumentByID(id)` Funktion können einzelne Dokumente aus der Datenbank abgefragt werden.
 
 * **Attributsbeschreibung:**
-Als Attribut wird der Pfad mitgegeben. Dieser kann über die Web-Konsole eingesehen werden. 
+Als Attribut wird der Pfad mitgegeben. Dieser kann über die Web-Konsole oder das [Datenmodell in der Dokumentation](https://github.com/HeroPhil/DHBW-KinoCinema/wiki/Data-model) eingesehen werden. 
 > Im Folgenden sind die wichtigsten Pfade aufgelistet:
 > * Die Filme liegen unter `/live/events/movies/{movieID}`
 > * Die Vorstellungen liegen unter `/live/events/screenings/{screeningID}`
