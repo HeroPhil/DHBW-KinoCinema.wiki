@@ -1,0 +1,42 @@
+{
+    "live": {
+        "events": {
+            "movies": {
+                "${movie_id}": {
+                    "description": String,
+                    "duration": number,
+                    "name": String,
+                    "priority": number
+                }
+            },
+            "screenings": {
+                "${screening_id}": {
+                    "hall": ${hall_id},
+                    "movie": ${movie_id},
+                    "price": number,
+                    "startTime": number
+                }
+            }
+        },
+        "infrastructure": {
+            "halls": {
+                "${hall_id}": {
+                    "name": String,
+                    "rows": [
+                        {
+                             "count": number,
+                             "type": ${rowtype_id}
+                        }
+                    ],
+                    "width": number
+                }
+            },
+            "rowtypes": {
+                "${rowtype_id}": {
+                    "name": String,
+                    "price": number
+                }
+            }
+        }
+    }
+}
