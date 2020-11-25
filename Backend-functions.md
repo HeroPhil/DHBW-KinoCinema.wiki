@@ -33,7 +33,7 @@ function getName() {
 Mit der `database-setDocumentByID({id, data{}})` Funktion können Dokumente in der Datenbank beschrieben werden.
 
 * **Attributsbeschreibung:**
-Als Attribute müssen der Pfad, an dem die Daten eingefügt werden sollen, und der Datensatz mitgegeben werden.
+Als Attribut wird ein Objekt mitgegeben. Im Objekt müssen der Pfad, an dem die Daten eingefügt werden sollen, und der Datensatz mitgegeben werden.
 
 * **Verwendung im Frontend:**
 ```
@@ -57,7 +57,7 @@ async function addName() {
 Mit der `database-updateDocumentByID({id, data{}})` Funktion können Dokumente in der Datenbank überschrieben / geupdatet werden.
 
 * **Attributsbeschreibung:**
-Als Attribute müssen der Pfad, an dem die Daten eingefügt werden sollen, und der Datensatz mitgegeben werden.
+Als Attribut wird ein Objekt mitgegeben. Im Objekt müssen der Pfad, an dem die Daten eingefügt werden sollen, und der Datensatz mitgegeben werden.
 
 * **Verwendung im Frontend:**
 ```
@@ -80,7 +80,7 @@ async function updateName() {
 Mit der `database-getAllMovies()` Funktion kann der gesamte Datenbestand an Filmen abgefragt werden.
 
 * **Attributsbeschreibung:**
-Es werden keine Attribute übergeben.
+Es werden ein leeres Objekt als Attribut übergeben.
 
 * **Verwendung im Frontend:**
 ```
@@ -108,7 +108,7 @@ async function getMovies() {
 Mit der `getMovieByID({id})` Funktion kann ein Film über eine bestimmte `id` abgefragt werden.  
 
 * **Attributsbeschreibung:**
-Als Attribut muss die id des Films mitgegeben werden.
+Als Attribut wird ein Objekt mitgegeben. Im Objekt muss die id des Films mitgegeben werden.
 
 * **Verwendung im Frontend:**
 ```
@@ -129,7 +129,7 @@ async function getOneMovie() {
 Mit der `getTopMovies({amount})` Funktion kann eine bestimmte Anzahl an Filmen mit der höchsten `priority` abgefragt werden.  
 
 * **Attributsbeschreibung:**
-Als Attribut muss ein Integer mitgegeben werden. Eine Zahl als String ist auch möglich, da das Attribut anschließend als Integer geparsed wird. Das Attribut gibt an wie viele Filme man erhalten möchte. Hierbei handelt es sich dann um die n höchstbewertesten Filme in der Datenbank.
+Als Attribut wird ein Objekt mitgegeben. Im Objekt muss ein Integer mitgegeben werden. Eine Zahl als String ist auch möglich, da das Attribut anschließend als Integer geparsed wird. Das Attribut gibt an wie viele Filme man erhalten möchte. Hierbei handelt es sich dann um die n höchstbewerteten Filme in der Datenbank.
 
 * **Verwendung im Frontend:**
 ```
@@ -156,7 +156,7 @@ async function getTopMovies() {
 Mit der `getAllScreenings({<since>, <sublevel>})` Funktion können alle Vorstellungen abgefragt werden.
 
 * **Attributsbeschreibung:**
-Als Attribute können hierbei zwei Werte mitgeben. Diese sind beide **optional** und werden wenn nicht anders übergeben mit dem Wert 0 verarbeitet. Das `sublevel` Attribut ermöglicht die Abfrage der Referenzen in einem Vorstellungs-Objekt. Der Integer gibt die `sublevel` an, die ebenfalls abgefragt werden sollen. So lassen sich beispielsweise direkt Informationen über den Film, der in einer Vorstellung referenziert wird, ermitteln. Das `since` Attribut ermöglicht die Abfrage von Vorstellungen seit einem bestimmten Zeitpunkt. Standartmäßig werden alle Vorstellungen seit dem 1. Jan. 1970 00:00 (UTC) abgefragt, da dieser Zeitpunkt den Wert 0 im `since` Attribut darstellt. Für den jetzigen Zeitpunkt sind die Sekunden seit diesem Zeitpunkt (1. Jan. 1970) anzugeben. Ein entsprechendes Beispiel hierfür kann dem folgenden Stichpunkt entnommen werden.
+Als Attribut wird ein Objekt mitgegeben. Im Objekt können hierbei zwei Werte mitgeben. Diese sind beide **optional** und werden wenn nicht anders übergeben mit dem Wert 0 verarbeitet. Das `sublevel` Attribut ermöglicht die Abfrage der Referenzen in einem Vorstellungs-Objekt. Der Integer gibt die `sublevel` an, die ebenfalls abgefragt werden sollen. So lassen sich beispielsweise direkt Informationen über den Film, der in einer Vorstellung referenziert wird, ermitteln. Das `since` Attribut ermöglicht die Abfrage von Vorstellungen seit einem bestimmten Zeitpunkt. Standartmäßig werden alle Vorstellungen seit dem 1. Jan. 1970 00:00 (UTC) abgefragt, da dieser Zeitpunkt den Wert 0 im `since` Attribut darstellt. Für den jetzigen Zeitpunkt sind die Sekunden seit diesem Zeitpunkt (1. Jan. 1970) anzugeben. Ein entsprechendes Beispiel hierfür kann dem folgenden Stichpunkt entnommen werden.
 
 * **Verwendung im Frontend:**
 ```
@@ -180,8 +180,8 @@ async function getAllScreenings() {
 Mit der `getScreeningsOfMovieByID({id, <since>, <sublevel>})` Funktion können alle Vorstellungen eines bestimmten Films abgefragt werden.
 
 * **Attributsbeschreibung:**
-Als Attribut muss die `id` eines Films mitgegeben werden.
-Als weitere Attribute können hierbei zwei Werte mitgeben. Diese sind beide **optional** und werden wenn nicht anders übergeben mit dem Wert 0 verarbeitet. Das `sublevel` Attribut ermöglicht die Abfrage der Referenzen in einem Vorstellungs-Objekt. Der Integer gibt die `sublevel` an, die ebenfalls abgefragt werden sollen. So lassen sich beispielsweise direkt Informationen über den Film, der in einer Vorstellung referenziert wird, ermitteln. Das `since` Attribut ermöglicht die Abfrage von Vorstellungen seit einem bestimmten Zeitpunkt. Standartmäßig werden alle Vorstellungen seit dem 1. Jan. 1970 00:00 (UTC) abgefragt, da dieser Zeitpunkt den Wert 0 im `since` Attribut darstellt. Für den jetzigen Zeitpunkt sind die Sekunden seit diesem Zeitpunkt (1. Jan. 1970) anzugeben. Ein entsprechendes Beispiel hierfür kann dem folgenden Stichpunkt entnommen werden.
+Als Attribut wird ein Objekt mitgegeben. Im Objekt muss die `id` eines Films mitgegeben werden.
+Als weitere Attribute können im Objekt zwei Werte mitgeben. Diese sind beide **optional** und werden wenn nicht anders übergeben mit dem Wert 0 verarbeitet. Das `sublevel` Attribut ermöglicht die Abfrage der Referenzen in einem Vorstellungs-Objekt. Der Integer gibt die `sublevel` an, die ebenfalls abgefragt werden sollen. So lassen sich beispielsweise direkt Informationen über den Film, der in einer Vorstellung referenziert wird, ermitteln. Das `since` Attribut ermöglicht die Abfrage von Vorstellungen seit einem bestimmten Zeitpunkt. Standartmäßig werden alle Vorstellungen seit dem 1. Jan. 1970 00:00 (UTC) abgefragt, da dieser Zeitpunkt den Wert 0 im `since` Attribut darstellt. Für den jetzigen Zeitpunkt sind die Sekunden seit diesem Zeitpunkt (1. Jan. 1970) anzugeben. Ein entsprechendes Beispiel hierfür kann dem folgenden Stichpunkt entnommen werden.
 
 * **Verwendung im Frontend:**
 ```
