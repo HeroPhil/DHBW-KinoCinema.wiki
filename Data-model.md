@@ -17,6 +17,15 @@
                     "price": number,
                     "startTime": number
                 }
+            },
+            "tickets": {
+                "${ticket_id}": {
+                    "buyTime": number,
+                    "row": number,
+                    "screening": ${screening_id},
+                    "seat": 1,
+                    "user": ${user_id}
+                }
             }
         },
         "infrastructure": {
@@ -36,6 +45,13 @@
                 "${rowtype_id}": {
                     "name": String,
                     "price": number
+                }
+            }
+        },
+        "users" : {
+            "customers": {
+                "${customers_id}" : {
+                #####
                 }
             }
         }
