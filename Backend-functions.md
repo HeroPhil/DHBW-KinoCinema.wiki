@@ -210,12 +210,6 @@ Mit der `getBookedSeatsByScreeningID({id})` Funktion können die gebuchten Ticke
 Als Attribut wird ein Objekt mitgegeben. Dieses Objekt beinhaltet als `id` eine Vorstellungsnummer (ScreeningID).
 
 * **Verwendung im Frontend:**
-Die Funktion gibt ein Array zurück. In diesem Array liegen Reihen (ebenfalls Arrays). In den Reihen-Arrays sind die einzelnen Sitze als Boolean abgebildet. True bedeutet in diesem Fall, dass bereits ein Ticket für den Sitz existiert. False bedeutet in diesem Fall, dass der Sitz noch frei ist.
-Die Datenstruktur der response sieht also wie folgt aus:
-```
-[[false, false, true],[false, false, false],[true,true,true],[false,false,true]]
-```
-Im oberen Beispiel findet die Vorstellung in einem Saal mit 4 Reihen und 3 Sitzen pro Reihe statt. Das erste Subarray ist die erste Reihe (von der Leinwand aus). Folglich sind 5 Plätze belegt (Reihe 1 Sitz 3, Reihe 3 Sitz 1, Reihe 3 Sitz 2, Reihe 3 Sitz 3, Reihe 4 Sitz 3).
 ```
 async function getBookedSeatsByScreeningID() {
     const sample_id = "1amK0ylg8lgUd3Jj44rM";
@@ -229,6 +223,13 @@ async function getBookedSeatsByScreeningID() {
         });
 } 
 ```
+
+Die Funktion gibt ein Array zurück. In diesem Array liegen Reihen (ebenfalls Arrays). In den Reihen-Arrays sind die einzelnen Sitze als Boolean abgebildet. True bedeutet in diesem Fall, dass bereits ein Ticket für den Sitz existiert. False bedeutet in diesem Fall, dass der Sitz noch frei ist.
+Die Datenstruktur der response sieht also wie folgt aus:
+```
+[[false, false, true],[false, false, false],[true,true,true],[false,false,true]]
+```
+Im oberen Beispiel findet die Vorstellung in einem Saal mit 4 Reihen und 3 Sitzen pro Reihe statt. Das erste Subarray ist die erste Reihe (von der Leinwand aus). Folglich sind 5 Plätze belegt (Reihe 1 Sitz 3, Reihe 3 Sitz 1, Reihe 3 Sitz 2, Reihe 3 Sitz 3, Reihe 4 Sitz 3).
 
 ***
 
