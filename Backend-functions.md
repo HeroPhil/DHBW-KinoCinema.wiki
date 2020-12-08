@@ -156,7 +156,7 @@ async function getTopMovies() {
 Mit der `getAllScreenings({<since>, <sublevel>})` Funktion können alle Vorstellungen abgefragt werden.
 
 * **Attributsbeschreibung:**
-Als Attribut wird ein Objekt mitgegeben. Im Objekt können hierbei zwei Werte mitgeben. Diese sind beide **optional** und werden wenn nicht anders übergeben mit dem Wert 0 verarbeitet. Das `sublevel` Attribut ermöglicht die Abfrage der Referenzen in einem Vorstellungs-Objekt. Der Integer gibt die `sublevel` an, die ebenfalls abgefragt werden sollen. So lassen sich beispielsweise direkt Informationen über den Film, der in einer Vorstellung referenziert wird, ermitteln. Das `since` Attribut ermöglicht die Abfrage von Vorstellungen seit einem bestimmten Zeitpunkt. Standartmäßig werden alle Vorstellungen seit dem 1. Jan. 1970 00:00 (UTC) abgefragt, da dieser Zeitpunkt den Wert 0 im `since` Attribut darstellt. Für den jetzigen Zeitpunkt sind die Sekunden seit diesem Zeitpunkt (1. Jan. 1970) anzugeben. Ein entsprechendes Beispiel hierfür kann dem folgenden Stichpunkt entnommen werden.
+Als Attribut wird ein Objekt mitgegeben. Im Objekt können hierbei zwei Werte mitgeben. Diese sind beide **optional** und werden wenn nicht anders übergeben mit dem Wert 0 verarbeitet. Das `sublevel` Attribut ermöglicht die Abfrage der Referenzen in einem Vorstellungs-Objekt. Der Integer gibt die `sublevel` an, die ebenfalls abgefragt werden sollen. So lassen sich beispielsweise direkt Informationen über den Film, der in einer Vorstellung referenziert wird, ermitteln. Das `since` Attribut ermöglicht die Abfrage von Vorstellungen seit einem bestimmten Zeitpunkt. Standardmäßig werden alle Vorstellungen seit dem 1. Jan. 1970 00:00 (UTC) abgefragt, da dieser Zeitpunkt den Wert 0 im `since` Attribut darstellt. Für den jetzigen Zeitpunkt sind die Sekunden seit diesem Zeitpunkt (1. Jan. 1970) anzugeben. Ein entsprechendes Beispiel hierfür kann dem folgenden Stichpunkt entnommen werden.
 
 * **Verwendung im Frontend:**
 ```
@@ -181,7 +181,7 @@ Mit der `getScreeningsOfMovieByID({id, <since>, <sublevel>})` Funktion können a
 
 * **Attributsbeschreibung:**
 Als Attribut wird ein Objekt mitgegeben. Im Objekt muss die `id` eines Films mitgegeben werden.
-Als weitere Attribute können im Objekt zwei Werte mitgeben. Diese sind beide **optional** und werden wenn nicht anders übergeben mit dem Wert 0 verarbeitet. Das `sublevel` Attribut ermöglicht die Abfrage der Referenzen in einem Vorstellungs-Objekt. Der Integer gibt die `sublevel` an, die ebenfalls abgefragt werden sollen. So lassen sich beispielsweise direkt Informationen über den Film, der in einer Vorstellung referenziert wird, ermitteln. Das `since` Attribut ermöglicht die Abfrage von Vorstellungen seit einem bestimmten Zeitpunkt. Standartmäßig werden alle Vorstellungen seit dem 1. Jan. 1970 00:00 (UTC) abgefragt, da dieser Zeitpunkt den Wert 0 im `since` Attribut darstellt. Für den jetzigen Zeitpunkt sind die Sekunden seit diesem Zeitpunkt (1. Jan. 1970) anzugeben. Ein entsprechendes Beispiel hierfür kann dem folgenden Stichpunkt entnommen werden.
+Als weitere Attribute können im Objekt zwei Werte mitgeben. Diese sind beide **optional** und werden wenn nicht anders übergeben mit dem Wert 0 verarbeitet. Das `sublevel` Attribut ermöglicht die Abfrage der Referenzen in einem Vorstellungs-Objekt. Der Integer gibt die `sublevel` an, die ebenfalls abgefragt werden sollen. So lassen sich beispielsweise direkt Informationen über den Film, der in einer Vorstellung referenziert wird, ermitteln. Das `since` Attribut ermöglicht die Abfrage von Vorstellungen seit einem bestimmten Zeitpunkt. Standardmäßig werden alle Vorstellungen seit dem 1. Jan. 1970 00:00 (UTC) abgefragt, da dieser Zeitpunkt den Wert 0 im `since` Attribut darstellt. Für den jetzigen Zeitpunkt sind die Sekunden seit diesem Zeitpunkt (1. Jan. 1970) anzugeben. Ein entsprechendes Beispiel hierfür kann dem folgenden Stichpunkt entnommen werden.
 
 * **Verwendung im Frontend:**
 ```
@@ -198,6 +198,35 @@ async function getScreeningsOfMovie() {
     let screenings = await firebase.functions().httpsCallable('database-getScreeningsOfMovieByID')(param);
 
     console.log(screenings);
+} 
+```
+
+### getBookedSeatsByScreeningID({id})
+
+* **Funktionsbeschreibung:**
+Mit der `getBookedSeatsByScreeningID({id})` Funktion können die gebuchten Tickets einer Vorstellung abgefragt werden.
+
+* **Attributsbeschreibung:**
+Als Attribut wird ein Objekt mitgegeben. Dieses Objekt beinhaltet als `id` eine Vorstellungsnummer (ScreeningID).
+
+* **Verwendung im Frontend:**
+Die Funktion gibt ein Array zurück. In diesem Array liegen Reihen (ebenfalls Arrays). In den Reihen-Arrays sind die einzelnen Sitze als Boolean abgebildet. True bedeutet in diesem Fall, dass bereits ein Ticket für den Sitz existiert. False bedeutet in diesem Fall, dass der Sitz noch frei ist.
+Die Datenstruktur der response sieht also wie folgt aus:
+```
+[[false, false, true],[false, false, false],[true,true,true],[false,false,true]]
+```
+Im oberen Beispiel findet die Vorstellung in einem Saal mit 4 Reihen und 3 Sitzen pro Reihe statt. Das erste Subarray ist die erste Reihe (von der Leinwand aus). Folglich sind 5 Plätze belegt (Reihe 1 Sitz 3, Reihe 3 Sitz 1, Reihe 3 Sitz 2, Reihe 3 Sitz 3, Reihe 4 Sitz 3).
+```
+async function getBookedSeatsByScreeningID() {
+    const sample_id = "1amK0ylg8lgUd3Jj44rM";
+    const param = {
+        id: sample_id
+    };
+
+    await functions.httpsCallable('database-getBookedSeatsByScreeningID')(param)
+        .then(result => {
+            console.log(result.data);
+        });
 } 
 ```
 
