@@ -1,0 +1,1 @@
+&copy; Karotten Kameraden</u> Developed by: Christian Bettermann | Christoph Fischer | Philip Herold | Michael Kaiser | Nicklas Platz
