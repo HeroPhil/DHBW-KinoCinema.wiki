@@ -23,7 +23,7 @@
                     "buyTime": number,
                     "row": number,
                     "screening": ${screening_id},
-                    "seat": 1,
+                    "seat": number,
                     "user": ${user_id}
                 }
             }
