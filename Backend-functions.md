@@ -231,6 +231,32 @@ Die Datenstruktur der response sieht also wie folgt aus:
 ```
 Im oberen Beispiel findet die Vorstellung in einem Saal mit 4 Reihen und 3 Sitzen pro Reihe statt. Das erste Subarray ist die erste Reihe (von der Leinwand aus). Folglich sind 5 Plätze belegt (Reihe 1 Sitz 3, Reihe 3 Sitz 1, Reihe 3 Sitz 2, Reihe 3 Sitz 3, Reihe 4 Sitz 3).
 
+
+### getMoviesByCategory({category, _\<amount\>_})
+
+* **Funktionsbeschreibung:**
+Mit der `getMoviesByCategory({category, <amount>})` Funktion können Filme einer Kategorie abgefragt werden.
+
+* **Attributsbeschreibung:**
+Als Attribut wird ein Objekt mitgegeben. Im Objekt muss die `category` der gewünschten Filme mitgegeben werden.
+Als weiteres Attribut kann im Objekt eine Anzahl (limit amount) mitgegeben werden. Dieses Attribut ist **optional** und wird wenn nicht anders übergeben mit dem Wert 5 verarbeitet.
+
+* **Verwendung im Frontend:**
+```
+async function getMoviesByCategory() {
+    const category = "Abenteuer";
+    const amount = 3;
+    const param = {
+        category: category,
+        amount : amount
+    };
+
+    let movies = await firebase.functions().httpsCallable('database-getMoviesByCategory')(param);
+
+    console.log(movies);
+} 
+```
+
 ***
 
 Template:
