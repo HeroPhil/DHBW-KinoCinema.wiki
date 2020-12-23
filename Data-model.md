@@ -5,6 +5,7 @@
             "movies": {
                 "${movie_id}": {
                     "description": String,
+                    "category": String,
                     "duration": number,
                     "name": String,
                     "priority": number
@@ -50,10 +51,16 @@
         },
         "users" : {
             "customers": {
-                "${customers_id}" : {
+                "${customer_id}" : {
                 #####
                 }
             }
+        },
+        "sync": {
+            "screenings": {
+                "${screening_id}" : {
+                #####
+                }
         }
     }
 }
