@@ -239,7 +239,7 @@ Mit der `getMoviesByCategory({category, <amount>})` Funktion können Filme einer
 
 * **Attributsbeschreibung:**
 Als Attribut wird ein Objekt mitgegeben. Im Objekt muss die `category` der gewünschten Filme mitgegeben werden.
-Als weiteres Attribut kann im Objekt eine Anzahl (limit amount) mitgegeben werden. Dieses Attribut ist **optional** und wird wenn nicht anders übergeben mit dem Wert 5 verarbeitet.
+Als weiteres Attribut kann im Objekt eine Anzahl (limit amount) mitgegeben werden. Dieses Attribut ist **optional** und wird, wenn nicht anders übergeben, mit dem Wert 5 verarbeitet.
 
 * **Verwendung im Frontend:**
 ```
@@ -256,6 +256,31 @@ async function getMoviesByCategory() {
     console.log(movies);
 } 
 ```
+
+
+### getTicketsOfCurrentUser({_\<amount\>_, _\<orderByAttribute\>_, _\<order\>_, _\<sublevel\>_})
+
+* **Funktionsbeschreibung:**
+Mit der `getTicketsOfCurrentUser({<amount>, <orderByAttribute>, <order>, <sublevel>})` Funktion können Tickets des aktuellen Nutzers abgefragt werden.
+
+* **Attributsbeschreibung:**
+Als Attribut wird ein Objekt mitgegeben. Im Objekt können verschiedene Attribute mitgegeben werden. Alle Attribute sind **optional**.
+Das gängigste Attribut, was angepasst werden kann, wird hier vermutlich das `amount`Attribut sein. Dieses Attribut wird, wenn nicht anders übergeben, mit dem Wert 99999 verarbeitet
+
+* **Verwendung im Frontend:**
+```
+async function getTicketsOfCurrentUser() {
+    const amount = 10;
+    const param = {
+        amount : amount
+    };
+
+    let movies = await firebase.functions().httpsCallable('database-getTicketsOfCurrentUser')(param);
+
+    console.log(movies);
+} 
+```
+
 
 ***
 
