@@ -268,19 +268,65 @@ Mit der `getTicketsOfCurrentUser({<amount>, <orderByAttribute>, <order>, <sublev
 
 * **Attributsbeschreibung:**
 Als Attribut wird ein Objekt mitgegeben. Im Objekt können verschiedene Attribute mitgegeben werden. Alle Attribute sind **optional**.
-Das gängigste Attribut, was angepasst werden kann, wird hier vermutlich das `amount`Attribut sein. Dieses Attribut wird, wenn nicht anders übergeben, mit dem Wert 99999 verarbeitet
+Das gängigste Attribut, was angepasst werden kann, wird hier vermutlich das `amount` Attribut sein. Dieses Attribut wird, wenn nicht anders übergeben, mit dem Wert 99999 verarbeitet.
 
 * **Verwendung im Frontend:**
 ```
 async function getTicketsOfCurrentUser() {
     const amount = 10;
     const param = {
-        amount : amount
+        amount: amount
     };
 
     let movies = await firebase.functions().httpsCallable('database-getTicketsOfCurrentUser')(param);
 
     console.log(movies);
+} 
+```
+
+### getTicketByID({id, _\<sublevel\>_})
+
+* **Funktionsbeschreibung:**
+Mit der `getTicketByID({id, <sublevel>})` Funktion kann ein Ticket über eine `id` abgefragt werden.
+
+* **Attributsbeschreibung:**
+Als Attribut wird ein Objekt mitgegeben. Im Objekt muss eine `id` mitgegeben werden. Zusätzlich kann noch das `sublevel` angepasst werden. Das `sublevel` Attribut ist **optional** und standardmäßig mit 3 initialisiert.
+
+* **Verwendung im Frontend:**
+```
+async function getTicketByID() {
+    const param = {
+        id: "kM6uzhzTc2KPVWSsY0yD"
+    };
+
+    let ticket = await firebase.functions().httpsCallable('database-getTicketByID')(param);
+
+    console.log(ticket);
+} 
+```
+
+
+### createTicket({screening, row, seat})
+
+* **Funktionsbeschreibung:**
+Mit der `createTicket({screening, row, seat})` Funktion kann ein Ticket gebucht werden.
+
+* **Attributsbeschreibung:**
+Als Attribut wird ein Objekt mitgegeben. Im Objekt muss das `screening` und der Sitz angegeben werden. Für den Sitz sind die `row` und `seat` Attribute mitzugeben. 
+
+
+* **Verwendung im Frontend:**
+```
+async function createTicket() {
+    const param = {
+        screening: "1amK0ylg8lgUd3Jj44rM",
+        row: 2,
+        seat: 3
+    };
+
+    let ticket = await firebase.functions().httpsCallable('database-createTicket')(param);
+
+    console.log(ticket);
 } 
 ```
 
