@@ -23,7 +23,8 @@ function getName() {
     .then(result => {
         console.log(result.data);
         eingabeData.value = result.data.name;
-    });
+    })
+    .catch((error) => {console.error(error)});
 }
 ```
 
@@ -119,7 +120,8 @@ async function getOneMovie() {
     firebase.functions().httpsCallable('database-getMovieByID')(param)
         .then(result => {
             console.log(result.data);
-        });
+        })
+        .catch((error) => {console.error(error)});
 }
 ```
 
@@ -220,7 +222,8 @@ async function getBookedSeatsByScreeningID() {
     await functions.httpsCallable('database-getBookedSeatsByScreeningID')(param)
         .then(result => {
             console.log(result.data);
-        });
+        })
+        .catch((error) => {console.error(error)});
 } 
 ```
 
