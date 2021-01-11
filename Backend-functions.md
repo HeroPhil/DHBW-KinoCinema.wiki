@@ -331,6 +331,59 @@ async function createTicket() {
 ```
 
 
+### addMovie({category, cover, description, duration, name, priority})
+
+* **Funktionsbeschreibung:**
+Mit der `addMovie({category, cover, description, duration, name, priority})` Funktion kann ein neuer Film in der Datenbank angelegt werden.
+
+* **Attributsbeschreibung:**
+Als Attribut wird ein Objekt mitgegeben. Im Objekt müssen folgende Attribute mitgegeben werden: `category`, `cover` (also der Link zum Bucket mit dem Filmposter), `description`, `duration` (Spieldauer des Film als Integer), `name`, `priority` (Ranking des Films zwischen 0 und 100)
+
+* **Verwendung im Frontend:**
+```
+async function addMovie() {
+    const param = {
+        category: "Abenteuer",
+        cover: "gs://...",
+        description: "Hier ausführliche Beschreibung einfügen",
+        duration: 98,
+        name: "Langer Film mit schlechten Bewertungen",
+        priority: 54
+    };
+
+    let movie = await firebase.functions().httpsCallable('database-addMovie')(param);
+
+    console.log(movie);
+} 
+```
+
+
+### updateMovie({id, newData: { }})
+
+* **Funktionsbeschreibung:**
+Mit der `updateMovie({id, newData: { }})` Funktion kann ein bestehender Film in der Datenbank bearbeitet werden.
+
+* **Attributsbeschreibung:**
+Als Attribut wird ein Objekt mitgegeben. Im Objekt müssen die `id` des Film und alle Änderungen (Änderungen als Objekt) `newData` mitgegeben werden.
+
+* **Verwendung im Frontend:**
+```
+async function addMovie() {
+    const param = {
+        id: "2q0KTjjgsK2RNRg65OX6",
+        newData: {
+            description: "Der Film hat jetzt auch Outtakes",
+            duration: 111,
+            name: "Länger Film"
+        }
+    };
+
+    let movie = await firebase.functions().httpsCallable('database-updateMovie')(param);
+
+    console.log(movie);
+} 
+```
+
 ***
 
 Template:
