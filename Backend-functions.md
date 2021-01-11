@@ -176,7 +176,7 @@ async function getAllScreenings() {
 }
 ```
 
-### getScreeningsOfMovieByID({id, _\<since\>_, _\<sublevel\>_})
+### getScreeningsOfMovieByID({id, _\<since\>_, _\<until\>_, _\<sublevel\>_})
 
 * **Funktionsbeschreibung:**
 Mit der `getScreeningsOfMovieByID({id, <since>, <until>, <sublevel>})` Funktion können alle Vorstellungen eines bestimmten Films abgefragt werden.
