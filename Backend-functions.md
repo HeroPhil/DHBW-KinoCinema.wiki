@@ -368,7 +368,7 @@ Als Attribut wird ein Objekt mitgegeben. Im Objekt müssen die `id` des Film und
 
 * **Verwendung im Frontend:**
 ```
-async function addMovie() {
+async function updateMovie() {
     const param = {
         id: "2q0KTjjgsK2RNRg65OX6",
         newData: {
@@ -381,6 +381,58 @@ async function addMovie() {
     let movie = await firebase.functions().httpsCallable('database-updateMovie')(param);
 
     console.log(movie);
+} 
+```
+
+
+### addScreening({movie, hall, price, startTime, _\<repetitions\>_, _\<increments\>_}) 
+
+* **Funktionsbeschreibung:**
+Mit der `addScreening({movie, hall, price, startTime, <repetitions>, <increments>}) ` Funktion kann ein Screening für einen bestehenden Film erstellt werden.
+
+* **Attributsbeschreibung:**
+Als Attribut wird ein Objekt mitgegeben. Im Objekt müssen die alle Attribute für ein Screening mitgegeben werden: `movie`, `hall`, `price`, `startTime`. Für wiederholende Screenings können **optional** das `repetitions` (Anzahl der Wiederholungen) und das `increments` (zeitlicher Abstand zwischen zwei Wiederholungen) Attribut mitgegeben werden.
+
+* **Verwendung im Frontend:**
+```
+async function addScreening() {
+    const param = {
+        movie: "2q0KTjjgsK2RNRg65OX6",
+        hall: "Rg65q0KTjjgOX6",
+        price: 10,
+        startTime: 17297847322,
+        repetitions: 5,
+        increments: 60*60*24*7
+    };
+
+    let screening = await firebase.functions().httpsCallable('database-addScreening')(param);
+
+    console.log(screening);
+```
+
+
+### updateScreening(id, newData: {_\<movie\>_, _\<hall\>_, _\<price\>_,  _\<startTime\>_})
+
+* **Funktionsbeschreibung:**
+Mit der `updateScreening(id, newData: {<movie>, <hall>, <price>,  <startTime>})` Funktion kann ein bestehendes Screening in der Datenbank bearbeitet werden.
+
+* **Attributsbeschreibung:**
+Als Attribut wird ein Objekt mitgegeben. Im Objekt müssen die `id` des Screenings und alle Änderungen (Änderungen als Objekt) `newData` mitgegeben werden.
+
+* **Verwendung im Frontend:**
+```
+async function updateScreening() {
+    const param = {
+        id: "KTjg65OXjgs2q0K2RNR6",
+        newData: {
+            price: 15,
+            startTime: 1978354822
+        }
+    };
+
+    let screening = await firebase.functions().httpsCallable('database-updateScreening')(param);
+
+    console.log(screening);
 } 
 ```
 
