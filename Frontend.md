@@ -20,7 +20,7 @@ Die für die Webseite notwendigen Dateien liegen im "public" Ordner. Innerhalb v
 Neben der erwähnten Unterordner-"public"-Struktur für css und js, existiert ein zusätzlicher Ordner "snippets" in dem html Ausschnitte gelagert sind, welche auf den anderen Seiten importiert werden. Dazu zählen beispielsweise die NavigationBar und der Header, welche auf allen Seiten existieren und zur Vermeidung von Redundanz in "snippets" ausgelagert sind.
 
 ## Dynamischer Inhalt
-Bei den inhaltlichen Container, welche Content aus dem Backend beziehen, existiert zunächst lediglich ein Placeholder-Element, dessen Content "onLoad" dynamisch mit Hilfe der Backend-Funktionen geladen und in dynamisch kreierten Elementen angezeigt wird.
+Bei den inhaltlichen Container, welche Content aus dem Backend beziehen, existiert zunächst lediglich ein Placeholder-Element, dessen Content "onLoad" dynamisch mit Hilfe der Backend-Funktionen geladen und in dynamisch kreierten Elementen angezeigt wird.  
 Bis alle Inhalte einer Seite dynamisch geladen sind wird eine Ladeanimation gezeigt.
 
 ## Styling
@@ -61,17 +61,24 @@ Die Booking-Page besteht aus den drei verschiedenen Sektionen (Drop-Down-Menüs)
 * In der Sektion Zahlung werden persönliche Bestelldaten des Users angegeben. Im Idealfall soll durch die Anmeldung über Google Punkte wie die Rechnungsadresse oder Zahlungsinformationen vordefiniert sein. Der User hat hier außerdem die Möglichkeit verschiedene Zahlungsmethoden bzw. andere Angaben zu machen.
 * In der Sektion Zusammenfassung wird ein Preview eines Tickets dargestellt, welches an dieser Stelle noch keine Gültigkeit besitzt. Darauf abgebildet sind der Saal, die Reihe, der Sitz sowie die Vorstellungszeit. Als Endprodukt des Tickets soll der Benutzer ein solches Ticket mit einem QR-Code darauf erhalten. Außerdem wird in dieser Sektion eine Tabelle mit angegebenen persönlichen Daten gezeigt werden, die der Validierung der Angaben durch User dienen soll.
 ### Platzauswahl
-Die Legende der Platzauswahl ist in fest in HTML geschrieben. Die Platzauswahl selber wird dynamisch mit JavaScript geladen. Dazu wird bei dem Aufruf der Seite die `loadContent()`-Methode aufgerufen. _Fehlt hier noch was?_
-Diese Methode ruft weitergehend die [`seatGeneration()`](#seatGeneration)-, die [`blockAlreadyBookedSeats()`](#blockAlreadyBookedSeats)-, [`endLoading()`](#endLoading)- und [`loadCurrentUserData()`](#loadCurrentUserData)-Methode auf.
+Die Legende der Platzauswahl ist fest in HTML geschrieben. Die Platzauswahl selber wird dynamisch mit JavaScript geladen. Dazu wird bei dem Aufruf der Seite die `loadContent()`-Methode aufgerufen. 
+>_Fehlt hier noch was?_  
+>
+Diese Methode ruft weitergehend die [`seatGeneration()`](#seatGeneration)-, die [`blockAlreadyBookedSeats()`](#blockAlreadyBookedSeats)-, [`endLoading()`](#endLoading)- und [`loadCurrentUserData()`](#loadCurrentUserData)-Methode auf.  
 Des Weiteren wird ein Weiter-Button angezeigt, der die `jumpToZahlung()`-Methode besitz, die den Bereich der Platzauswahl schließt und den Bereich der Zahlung öffnet (siehe Quellcode).
 ### Zahlung
+Zum aktuellen Zeitpunkt (17.01.2021) soll eine Buchung nur möglich sein sofern man angemeldet ist. Dazu haben wir zur Zeit 2 Möglichkeiten: Login mit Email und Passwort, Login mit Google  
+Bei der Anmeldung werden dabei die [`loginWithGoogle()`](#loginWithGoogle)- und die [`loginWithUserCredentials()`](#loginWithUserCredentials)-Methode verwendet. Die Rechnungsadresse sowie Zahlungsmethode sollte an dieser Stelle dann bereits ausgefüllt sein.  
+Des Weiteren kann man eine alternative Lieferadresse angeben oder die Zahlungsmethode zwischen vor Ort Bezahlung, Kreditkarte, Google Pay, Apple Pay und PayPal wechseln. Die jeweiligen Events bei der Auswahl der verschiedenen Radio-Buttons (Zahlungsmethode) bzw. der Auswahl der Check-Box (Lieferadresse) werden durch die [`pay()`](#pay)- bzw. [`otherAdr()`](#otherAdr)-Methode definiert.  
+Die Rechnungsadresse ist im Gegensatz zur Lieferadresse und zur Zahlungsmethode (dynamisch) fest in HTML eingebettet. 
+>Hier fehlt noch was
 ### Zusammenfassung
 ### JavaScript Methoden
 >_Hier vielleicht die Erklärung der Funktionen die die Backendfunctions verwenden_
 #### seatGeneration()
 >Christoph
 >
-Während der Generation der einzelnen Sitze wird abgefragt, von welchem Typ ein Sitz ist. Ist ein Sitz beispielsweise vom Typ **lodge** so wird ein neues Element <img> erstellt und dem Sitz zugewiesen. So erhalten verschiedene Sitze andere Designs.
+Während der Generation der einzelnen Sitze wird abgefragt, von welchem Typ ein Sitz ist. Ist ein Sitz beispielsweise vom Typ **lodge** so wird ein neues Element <img> erstellt und dem Sitz zugewiesen. So erhalten verschiedene Sitze andere Designs.  
 Beispiel Typ **lodge**:
 ```
 if(seat.classList.contains('lodge')) {
@@ -85,10 +92,9 @@ Dasselbe passiert für einen Sitz mit dem Typ **withspecialneeds**. Ist ein Sitz
 #### blockAlreadyBookedSeats()
 >Christoph
 #### loadCurrentUserData()
->_Nicklas_
->
+>Nicklas
 #### EventListener
->Christoph
+>Christoph  
 >Michael
 #### otherAdr()
 >Michael
@@ -100,7 +106,7 @@ Dasselbe passiert für einen Sitz mit dem Typ **withspecialneeds**. Ist ein Sitz
 * test()
 * createTicket()
 * movieLogo()
->Michael
+>Michael  
 >Christoph: Work to do
 #### book()
 >Michael
@@ -109,8 +115,8 @@ Dasselbe passiert für einen Sitz mit dem Typ **withspecialneeds**. Ist ein Sitz
 * checkSeatsAreNotAlreadyBooked()
 >Christoph
 #### loginWithGoogle()
->Christoph
+>Christoph  
 >Nicklas
 #### loginWithUserCredentials()
->Christoph
+>Christoph  
 >Nicklas
