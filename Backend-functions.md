@@ -408,6 +408,7 @@ async function addScreening() {
     let screening = await firebase.functions().httpsCallable('database-addScreening')(param);
 
     console.log(screening);
+}
 ```
 
 
