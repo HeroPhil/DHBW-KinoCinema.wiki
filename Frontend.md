@@ -4,7 +4,7 @@
 Die für die Webseite notwendigen Dateien liegen im "public" Ordner. Innerhalb von diesem sind die einzelnen Seiten in respektive Unterordner sortiert damit eine übersichtliche Struktur herrscht. In einem solchen Unterordner befinden sich jeweils eine html, css und javascript datei speziell für die jeweilige Seite. Zusätzlich zu diesen existieren im "public" Ordner globale .css und .js Dateien, welche auf allen/den meisten Seiten eingebunden werden, mit dem ziel Redundanzen zu vermeiden.
 * **account**: Anmelde-Maske
 * **admin**: Seite zum hinzufügen von Inhalten durch den Administrator der Seite
-* **booking**: Ticketbuchung
+* **[booking](#Booking-Page)**: Ticketbuchung
 * **confirmation**: Buchungsbestätigung
 * **icons**: verwendete Icons, svg, png
 * **index**: Startseite unserer Website, wichtige Filme im Rondell andere nach Kategorie sortiert
@@ -13,12 +13,104 @@ Die für die Webseite notwendigen Dateien liegen im "public" Ordner. Innerhalb v
 * **search**: Filmsuche
 * **snippets**: Grundgerüst für den Aufbau einer Seite
 * **user**: Profilseite
+* **global.js**: Öfter verwendete Methoden
+* **gloabal.css**: Grunddesign + öfter verwendete Designs
 
 ## Import Stuff
 Neben der erwähnten Unterordner-"public"-Struktur für css und js, existiert ein zusätzlicher Ordner "snippets" in dem html Ausschnitte gelagert sind, welche auf den anderen Seiten importiert werden. Dazu zählen beispielsweise die NavigationBar und der Header, welche auf allen Seiten existieren und zur Vermeidung von Redundanz in "snippets" ausgelagert sind.
 
 ## Dynamischer Inhalt
 Bei den inhaltlichen Container, welche Content aus dem Backend beziehen, existiert zunächst lediglich ein Placeholder-Element, dessen Content "onLoad" dynamisch mit Hilfe der Backend-Funktionen geladen und in dynamisch kreierten Elementen angezeigt wird.
+Bis alle Inhalte einer Seite dynamisch geladen sind wird eine Ladeanimation gezeigt.
 
 ## Styling
 Die verwendeten Design Farben sind als Variablen in der global.css gespeichert, damit ein einheitliches Farbschema und einfache Bearbeitung erfolgen kann. "Zusätzlich ermöglicht es das einfache Verwenden von verschiedenen "Themes" welche lediglich die Werte der Variablen verändern müssen."
+
+## Gitter
+Eine Seite ist in Reihen und Spalten aufgeteilt. Dabei hat eine Reihe 16 Spalten, die beliebig verknüpft werden können.
+```
+<div class="row">
+   <div class="col-2"></div>
+   <div class="col-14"></div>
+</div>
+<div class="row">
+   <div class="col-2"></div>
+   <div class="col-7"></div>
+   <div class="col-7"></div>
+</div>
+```
+
+***
+# Seiten Dokumentation
+## Global.js
+In der global.js sind Methoden definiert die sich auf mehreren Seiten unserer Website wiederholen.
+### Methoden
+#### endLoading()
+Die `endLoading()`-Methode ist eine Globale Methode die den Übergang zwischen laden der Seite und geladener Seite verwaltet. Dazu werden die entsprechenden Bereiche zu- bzw. aufgedeckt.
+```
+function endLoading(){
+    document.getElementById("loading").hidden = true;
+    document.getElementById("main").hidden = false;
+}
+```
+## Global.css
+
+## Booking-Page
+Die Booking-Page besteht aus den drei verschiedenen Sektionen (Drop-Down-Menüs) Platzauswahl, Zahlung, Zusammenfassung. Auf dieser Seite wird die Buchung eines Tickets durchgeführt, weshalb hier am meisten Logik hinter steckt.
+* In der Sektion Platzauswahl soll zu Beginn der Buchung ein Platz oder mehrere Plätze ausgewählt werden. Dazu befindet sich über der eigentlichen Platzauswahl eine Legende in welchem Status ein Sitz ist und was der jeweilige Sitz für ein Typ ist.
+* In der Sektion Zahlung werden persönliche Bestelldaten des Users angegeben. Im Idealfall soll durch die Anmeldung über Google Punkte wie die Rechnungsadresse oder Zahlungsinformationen vordefiniert sein. Der User hat hier außerdem die Möglichkeit verschiedene Zahlungsmethoden bzw. andere Angaben zu machen.
+* In der Sektion Zusammenfassung wird ein Preview eines Tickets dargestellt, welches an dieser Stelle noch keine Gültigkeit besitzt. Darauf abgebildet sind der Saal, die Reihe, der Sitz sowie die Vorstellungszeit. Als Endprodukt des Tickets soll der Benutzer ein solches Ticket mit einem QR-Code darauf erhalten. Außerdem wird in dieser Sektion eine Tabelle mit angegebenen persönlichen Daten gezeigt werden, die der Validierung der Angaben durch User dienen soll.
+### Platzauswahl
+Die Legende der Platzauswahl ist in fest in HTML geschrieben. Die Platzauswahl selber wird dynamisch mit JavaScript geladen. Dazu wird bei dem Aufruf der Seite die `loadContent()`-Methode aufgerufen. _Fehlt hier noch was?_
+Diese Methode ruft weitergehend die [`seatGeneration()`](#seatGeneration)-, die [`blockAlreadyBookedSeats()`](#blockAlreadyBookedSeats)-, [`endLoading()`](#endLoading)- und [`loadCurrentUserData()`](#loadCurrentUserData)-Methode auf.
+Des Weiteren wird ein Weiter-Button angezeigt, der die `jumpToZahlung()`-Methode besitz, die den Bereich der Platzauswahl schließt und den Bereich der Zahlung öffnet (siehe Quellcode).
+### Zahlung
+### Zusammenfassung
+### JavaScript Methoden
+>_Hier vielleicht die Erklärung der Funktionen die die Backendfunctions verwenden_
+#### seatGeneration()
+>Christoph
+>
+Während der Generation der einzelnen Sitze wird abgefragt, von welchem Typ ein Sitz ist. Ist ein Sitz beispielsweise vom Typ **lodge** so wird ein neues Element <img> erstellt und dem Sitz zugewiesen. So erhalten verschiedene Sitze andere Designs.
+Beispiel Typ **lodge**:
+```
+if(seat.classList.contains('lodge')) {
+          var lodgDesin = document.createElement("img");
+          lodgDesin.setAttribute("id", "seatDesign");
+          lodgDesin.setAttribute("src", "../icons/jpg/krone.png");
+          seat.appendChild(lodgDesin);
+}
+```
+Dasselbe passiert für einen Sitz mit dem Typ **withspecialneeds**. Ist ein Sitz ganz normal und besitz den Standard-Preis so wird er ganz normal erstellt.
+#### blockAlreadyBookedSeats()
+>Christoph
+#### loadCurrentUserData()
+>_Nicklas_
+>
+#### EventListener
+>Christoph
+>Michael
+#### otherAdr()
+>Michael
+#### pay()
+>Michael
+#### ausgabe()
+>Michael
+#### Ticket-Preview
+* test()
+* createTicket()
+* movieLogo()
+>Michael
+>Christoph: Work to do
+#### book()
+>Michael
+#### Nicht parallele Buchung
+* compareToSelectedSeats()
+* checkSeatsAreNotAlreadyBooked()
+>Christoph
+#### loginWithGoogle()
+>Christoph
+>Nicklas
+#### loginWithUserCredentials()
+>Christoph
+>Nicklas
