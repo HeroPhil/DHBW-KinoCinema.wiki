@@ -11,7 +11,8 @@
                     "category": String,
                     "duration": number,
                     "name": String,
-                    "priority": number
+                    "priority": number,
+                    "cover": String
                 }
             },
             "screenings": {
@@ -55,7 +56,14 @@
         "users" : {
             "customers": {
                 "${customer_id}" : {
-                #####
+                    "city": String,
+                    "displayName": String,
+                    "email": String,
+                    "lastName": String,
+                    "phone": String,
+                    "primaryAddress": String,
+                    "secondaryAddress": String,
+                    "firstName": String
                 }
             }
         },
