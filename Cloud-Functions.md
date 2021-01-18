@@ -1,5 +1,25 @@
 In diesem Dokument werden die einzelnen Cloud-Functions erläutert. Die Erklärungen sollten dabei eine Funktionsbeschreibung, eine Parameterbeschreibung und die Verwendung im Frondend umfassen.
 
+## Table of contents
+* [database-getDocuments({id})](#database-getdocumentbyidid)
+* [database-setDocumentByID({id, data{}})](#database-getallmovies)
+* [database-updateDocumentByID({id, data{}})](#database-getallmovies)
+* [database-getAllMovies()](#database-getallmovies)
+* [database-getMovieByID({id})](#database-getmoviebyidid)
+* [database-getTopMovies({amount})](#database-gettopmoviesamount)
+* [database-getAllScreenings({<since>, <sublevel>})](#database-getallscreeningssince-sublevel)
+* [getScreeningsOfMovieByID({id, <since>, <until>, <sublevel>})](#getscreeningsofmoviebyidid-since-until-sublevel)
+* [getBookedSeatsByScreeningID({id})](#getbookedseatsbyscreeningidid)
+* [getMoviesByCategory({category, <amount>})](#getmoviesbycategorycategory-amount)
+* [getTicketsOfCurrentUser({<amount>, <orderByAttribute>, <order>, <sublevel>})](#getticketsofcurrentuseramount-orderbyattribute-order-sublevel)
+* [getTicketByID({id, <sublevel>})](#getticketbyidid-sublevel)
+* [createTicket({screening, row, seat})](#createticketscreening-row-seat)
+* [addMovie({category, cover, description, duration, name, priority})](#addmoviecategory-cover-description-duration-name-priority)
+* [updateMovie({id, newData: { }})](#updatemovieid-newdata--)
+* [addScreening({movie, hall, price, startTime, <repetitions>, <increments>})](#addscreeningmovie-hall-price-starttime-repetitions-increments)
+* [updateScreening(id, newData: {<movie>, <hall>, <price>, <startTime>})](#updatescreeningid-newdata-movie-hall-price--starttime)
+
+
 ## Cloud-Functions-Verzeichnis
 ### database-getDocumentByID({id})
 * **Funktionsbeschreibung:**
