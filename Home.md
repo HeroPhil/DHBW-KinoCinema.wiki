@@ -13,7 +13,7 @@ Am Ende des Projektes sollen über eine Webseite Kinotickets reserviert und geka
 * Nicklas Platz 
 
 ### Content
-* [About this Repository](wiki/About this Repo)
-* [Cloud Functions](wiki/Cloud Funtions)
-* [Datamodel ERD](wiki/Datamodel ERD)
+* [About this Repository](wiki/About-this-Repo)
+* [Cloud Functions](wiki/Cloud-Funtions)
+* [Datamodel ERD](wiki/Datamodel---ERD)
 * [Frontend](wiki/Frontend)
