@@ -74,8 +74,13 @@ Die Rechnungsadresse ist im Gegensatz zur Lieferadresse und zur Zahlungsmethode 
 >Hier fehlt noch was
 ### Zusammenfassung
 ### JavaScript Methoden
+#### loadContent()
+**Funktionsbeschreibung:** Die loadContent() FUnktion ist die erste Funktion die beim erreichen einer Seite ausgeführt wird. Sie fühlt mithilfe von, für die Funktionalität der Seite bereitgestellten Funktionen, die Seite mit Inhalten aus dem Backend oder fügt notwendige dynamische Funktionalitäten ein.
+**Location:** /everywhere/*
+**Attributsbeschreibung:** Die Funktion ist parameterlos
 #### seatGeneration(hallInfo)
 **Funktionsbeschreibung:** Die Funktion generiert dynamisch basierend auf Daten aus dem Backend die einzelnen Kinosäle als Grafisch interagierbare Einheiten.
+**Location:** /booking/*
 **Attributsbeschreibung:** Als Attribut erwartet die Funktion ein Objekt, welches der Response eines Fragments der Backendfunktion getScreeningsOfMovieByID() gleichzusetzen ist.
 **Parameterobjekt:** 
 hall: {
@@ -100,6 +105,7 @@ if(seat.classList.contains('lodge')) {
 Dasselbe passiert für einen Sitz mit dem Typ **withspecialneeds**. Ist ein Sitz ganz normal und besitz den Standard-Preis so wird er ganz normal erstellt.
 #### blockAlreadyBookedSeats(seatInfo)
 **Funktionsbeschreibung:** Die Funktion blockiert alle bereits von anderen Kunden gebuchten Sitze eines Kinosaals für den aktuellen Nutzer, als Interaktionsmöglichkeit.
+**Location:** /booking/*
 **Attributsbeschreibung:** Als Attribut erwartet die Funktion ein Objekt mit der Response der Backendfunktion getBookedSeatsByScreeningID().
 #### loadCurrentUserData()
 >Nicklas
@@ -123,13 +129,37 @@ Dasselbe passiert für einen Sitz mit dem Typ **withspecialneeds**. Ist ein Sitz
 #### Nicht parallele Buchung
 #### compareToSelectedSeats(blockedSeatId)
 **Funktionsbeschreibung:** Die Funktion vergleicht einen spezifischen Sitz mit denen bereits durch den User angeklickten Sitzen und gibt einen als Response einen true zurück wenn der übergebene Sitz einer der ausgewählten Sitze für die Buchung ist.
+**Location:** /booking/*
 **Attributbeschreibung:** Als Attribut erwartet die Funktion eine SitzId um den Vergliech durchführen zu können. Die ID ist die Summe aus Reihennummer + Sitznummer(Erste Reihe und erster Sitz jeder Reihe ist die 0).
 #### checkSeatsAreNotAlreadyBooked(hallInfo)
 **Funktionsbeschreibung:** Die Funktion überprüft ob die vom Kunden ausgewählten Sitze bereits durch einen anderen Kunden gebucht wurden.
+**Location:** /booking/*
 **Attributbeschreibung:** Als Attribut erwartet die Funktion ein Objekt, dass der Response der Backendfunktion getBookedSeatsByScreeningID() entspricht.
 #### loginWithGoogle()
 **Funktionsbeschreibung:** Die Funktion öffnet ein Fenster mit dem sich der Kunde mittels eines Googleaccounts anmelden kann.
+**Location:** /account/*
 **Attributbeschreibung:** Die Funktion ist parameterlos.
 #### loginWithUserCredentials()
 **Funktionsbeschreibung:** Die Funktion logt mittels auf der Seite angegebenen Daten(E-Mail und Passwort) den User in das Kinosystem ein.
+**Location:** /account/*
 **Attributbeschreibung:** Die Funktion ist parameterlos.
+#### addScreeningDataToArray(day, data)
+**Funktionsbeschreibung:** Die Funktion fügt aus dem Backend erhaltene Informationen, über die Vorführung eines Filmes, in ein speziel für den Tag der Vorführung bereitgestelltes Array ein.
+**Location:** /movie/*
+**Attributbeschreibung:** Die Funktion erwartet einen Tag als Integerwert(0/Sonntag bis 6/Samstag) und eine Referenz auf das Array.
+#### addScreeningDataToList(day, row)
+**Funktionsbeschreibung:** Die Funktion fügt die einzelnen Vorstellung als auswählbare Buttons in einen Kalender auf der Seite ein.
+**Location:** /movie/*
+**Attributbeschreibung:** Die Funktion erwartet einen Tag als Integerwert(0/Sonntag bis 6/Samstag) und eine Referenz auf die Zeile der Kalendertabelle.
+#### addScreeningToList(dataArray, row)
+**Funktionsbeschreibung:** Die Funktion fügt die einzelnen Vorstellung für einen bestimmten Tag als auswählbare Buttons in einen Kalender auf der Seite ein.
+**Location:** /movie/*
+**Attributbeschreibung:** Die Funktion erwartet eine Referenz auf das Datenarray mit den Informationen und eine Referenz auf die Zeile der Kalendertabelle.
+#### analyzeRadioInput()
+**Funktionsbeschreibung:** Die Funktion wird beim drücken des Buchenknopfs ausgeführt. Sie überprüft welche Vorstellung vom Kunden für die Buchung ausgewählt wurde und leitet diesen auf die dafür vorgesehene Buchungsseite weiter.
+**Location:** /movie/*
+**Attributbeschreibung:** Die Funktion ist parameterlos.
+#### checkForCorrectMinuteWriting(timeStamp)
+**Funktionsbeschreibung:** Die Funktion bekommt einen Minutenwert und gibt einem diesen als String zurück. Sollte der Minutenwert kleiner als 10 sein wird eine führende 0 eingefügt. Um das gängige Uhrenformat zu wahren.
+**Location:** /movie/*
+**Attributbeschreibung:** Die Funktion erwartet einen Minutenwert als Integer.
