@@ -64,7 +64,7 @@ Die Booking-Page besteht aus den drei verschiedenen Sektionen (Drop-Down-Menüs)
 Die Legende der Platzauswahl ist fest in HTML geschrieben. Die Platzauswahl selber wird dynamisch mit JavaScript geladen. Dazu wird bei dem Aufruf der Seite die `loadContent()`-Methode aufgerufen. 
 >_Fehlt hier noch was?_  
 >
-Diese Methode ruft weitergehend die [`seatGeneration()`](#seatGeneration)-, die [`blockAlreadyBookedSeats()`](#blockAlreadyBookedSeats)-, [`endLoading()`](#endLoading)- und [`loadCurrentUserData()`](#loadCurrentUserData)-Methode auf.  
+Diese Methode ruft weitergehend die [`seatGeneration()`](#seatGenerationhallInfo)-, die [`blockAlreadyBookedSeats()`](#blockalreadybookedseatsseatInfo)-, [`endLoading()`](#endLoading)- und [`loadCurrentUserData()`](#loadCurrentUserData)-Methode auf.  
 Des Weiteren wird ein Weiter-Button angezeigt, der die `jumpToZahlung()`-Methode besitz, die den Bereich der Platzauswahl schließt und den Bereich der Zahlung öffnet (siehe Quellcode).
 ### Zahlung
 Zum aktuellen Zeitpunkt (17.01.2021) soll eine Buchung nur möglich sein sofern man angemeldet ist. Dazu haben wir zur Zeit 2 Möglichkeiten: Login mit Email und Passwort, Login mit Google  
