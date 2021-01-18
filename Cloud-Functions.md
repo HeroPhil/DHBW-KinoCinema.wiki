@@ -1,12 +1,12 @@
-In diesem Dokument werden die einzelnen Cloud-Functions erläutert. Die Erklärungen sollten dabei eine Funktionsbeschreibung, eine Attributsbeschreibung und die Verwendung im Frondend umfassen.
+In diesem Dokument werden die einzelnen Cloud-Functions erläutert. Die Erklärungen sollten dabei eine Funktionsbeschreibung, eine Parameterbeschreibung und die Verwendung im Frondend umfassen.
 
 ## Cloud-Functions-Verzeichnis
 ### database-getDocumentByID({id})
 * **Funktionsbeschreibung:**
 Mit der `getDocumentByID({id})` Funktion können einzelne Dokumente aus der Datenbank abgefragt werden.
 
-* **Attributsbeschreibung:**
-Als Attribut wird ein Objekt mitgegeben. Dieses Objekt beinhaltet den Datenbankpfad. Dieser kann über die Web-Konsole oder das [Datenmodell in der Dokumentation](https://github.com/HeroPhil/DHBW-KinoCinema/wiki/Data-model) eingesehen werden. 
+* **Parameterbeschreibung:**
+Als Parameter wird ein Objekt mitgegeben. Dieses Objekt beinhaltet den Datenbankpfad. Dieser kann über die Web-Konsole oder das [Datenmodell in der Dokumentation](https://github.com/HeroPhil/DHBW-KinoCinema/wiki/Data-model) eingesehen werden. 
 > Im Folgenden sind die wichtigsten Pfade aufgelistet:
 > * Die Filme liegen unter `/live/events/movies/{movie_id}`
 > * Die Vorstellungen liegen unter `/live/events/screenings/{screening_id}`
@@ -33,8 +33,8 @@ function getName() {
 * **Funktionsbeschreibung:**
 Mit der `database-setDocumentByID({id, data{}})` Funktion können Dokumente in der Datenbank beschrieben werden.
 
-* **Attributsbeschreibung:**
-Als Attribut wird ein Objekt mitgegeben. Im Objekt müssen der Pfad, an dem die Daten eingefügt werden sollen, und der Datensatz mitgegeben werden.
+* **Parameterbeschreibung:**
+Als Parameter wird ein Objekt mitgegeben. Im Objekt müssen der Pfad, an dem die Daten eingefügt werden sollen, und der Datensatz mitgegeben werden.
 
 * **Verwendung im Frontend:**
 ```
@@ -57,8 +57,8 @@ async function addName() {
 * **Funktionsbeschreibung:**
 Mit der `database-updateDocumentByID({id, data{}})` Funktion können Dokumente in der Datenbank überschrieben / geupdatet werden.
 
-* **Attributsbeschreibung:**
-Als Attribut wird ein Objekt mitgegeben. Im Objekt müssen der Pfad, an dem die Daten eingefügt werden sollen, und der Datensatz mitgegeben werden.
+* **Parameterbeschreibung:**
+Als Parameter wird ein Objekt mitgegeben. Im Objekt müssen der Pfad, an dem die Daten eingefügt werden sollen, und der Datensatz mitgegeben werden.
 
 * **Verwendung im Frontend:**
 ```
@@ -80,8 +80,8 @@ async function updateName() {
 * **Funktionsbeschreibung:**
 Mit der `database-getAllMovies()` Funktion kann der gesamte Datenbestand an Filmen abgefragt werden.
 
-* **Attributsbeschreibung:**
-Es werden ein leeres Objekt als Attribut übergeben.
+* **Parameterbeschreibung:**
+Es werden ein leeres Objekt als Parameter übergeben.
 
 * **Verwendung im Frontend:**
 ```
@@ -108,8 +108,8 @@ async function getMovies() {
 * **Funktionsbeschreibung:**
 Mit der `getMovieByID({id})` Funktion kann ein Film über eine bestimmte `id` abgefragt werden.  
 
-* **Attributsbeschreibung:**
-Als Attribut wird ein Objekt mitgegeben. Im Objekt muss die id des Films mitgegeben werden.
+* **Parameterbeschreibung:**
+Als Parameter wird ein Objekt mitgegeben. Im Objekt muss die id des Films mitgegeben werden.
 
 * **Verwendung im Frontend:**
 ```
@@ -130,8 +130,8 @@ async function getOneMovie() {
 * **Funktionsbeschreibung:**
 Mit der `getTopMovies({amount})` Funktion kann eine bestimmte Anzahl an Filmen mit der höchsten `priority` abgefragt werden.  
 
-* **Attributsbeschreibung:**
-Als Attribut wird ein Objekt mitgegeben. Im Objekt muss ein Integer mitgegeben werden. Eine Zahl als String ist auch möglich, da das Attribut anschließend als Integer geparsed wird. Das Attribut gibt an wie viele Filme man erhalten möchte. Hierbei handelt es sich dann um die n höchstbewerteten Filme in der Datenbank.
+* **Parameterbeschreibung:**
+Als Parameter wird ein Objekt mitgegeben. Im Objekt muss ein Integer mitgegeben werden. Eine Zahl als String ist auch möglich, da der Parameter anschließend als Integer geparsed wird. Der Parameter gibt an wie viele Filme man erhalten möchte. Hierbei handelt es sich dann um die n höchstbewerteten Filme in der Datenbank.
 
 * **Verwendung im Frontend:**
 ```
@@ -157,8 +157,8 @@ async function getTopMovies() {
 * **Funktionsbeschreibung:**
 Mit der `getAllScreenings({<since>, <sublevel>})` Funktion können alle Vorstellungen abgefragt werden.
 
-* **Attributsbeschreibung:**
-Als Attribut wird ein Objekt mitgegeben. Im Objekt können hierbei zwei Werte mitgeben. Diese sind beide **optional** und werden wenn nicht anders übergeben mit dem Wert 0 verarbeitet. Das `sublevel` Attribut ermöglicht die Abfrage der Referenzen in einem Vorstellungs-Objekt. Der Integer gibt die `sublevel` an, die ebenfalls abgefragt werden sollen. So lassen sich beispielsweise direkt Informationen über den Film, der in einer Vorstellung referenziert wird, ermitteln. Das `since` Attribut ermöglicht die Abfrage von Vorstellungen seit einem bestimmten Zeitpunkt. Standardmäßig werden alle Vorstellungen seit dem 1. Jan. 1970 00:00 (UTC) abgefragt, da dieser Zeitpunkt den Wert 0 im `since` Attribut darstellt. Für den jetzigen Zeitpunkt sind die Millisekunden seit diesem Zeitpunkt (1. Jan. 1970) anzugeben. Ein entsprechendes Beispiel hierfür kann dem folgenden Stichpunkt entnommen werden.
+* **Parameterbeschreibung:**
+Als Parameter wird ein Objekt mitgegeben. Im Objekt können hierbei zwei Werte mitgeben. Diese sind beide **optional** und werden wenn nicht anders übergeben mit dem Wert 0 verarbeitet. Der `sublevel` Parameter ermöglicht die Abfrage der Referenzen in einem Vorstellungs-Objekt. Der Integer gibt die `sublevel` an, die ebenfalls abgefragt werden sollen. So lassen sich beispielsweise direkt Informationen über den Film, der in einer Vorstellung referenziert wird, ermitteln. Der `since` Parameter ermöglicht die Abfrage von Vorstellungen seit einem bestimmten Zeitpunkt. Standardmäßig werden alle Vorstellungen seit dem 1. Jan. 1970 00:00 (UTC) abgefragt, da dieser Zeitpunkt den Wert 0 im `since` Parameter darstellt. Für den jetzigen Zeitpunkt sind die Millisekunden seit diesem Zeitpunkt (1. Jan. 1970) anzugeben. Ein entsprechendes Beispiel hierfür kann dem folgenden Stichpunkt entnommen werden.
 
 * **Verwendung im Frontend:**
 ```
@@ -181,9 +181,9 @@ async function getAllScreenings() {
 * **Funktionsbeschreibung:**
 Mit der `getScreeningsOfMovieByID({id, <since>, <until>, <sublevel>})` Funktion können alle Vorstellungen eines bestimmten Films abgefragt werden.
 
-* **Attributsbeschreibung:**
-Als Attribut wird ein Objekt mitgegeben. Im Objekt muss die `id` eines Films mitgegeben werden.
-Als weitere Attribute können im Objekt zwei Werte mitgeben. Diese sind beide **optional** und werden wenn nicht anders übergeben mit dem Wert 0 verarbeitet. Das `sublevel` Attribut ermöglicht die Abfrage der Referenzen in einem Vorstellungs-Objekt. Der Integer gibt die `sublevel` an, die ebenfalls abgefragt werden sollen. So lassen sich beispielsweise direkt Informationen über den Film, der in einer Vorstellung referenziert wird, ermitteln. Das `since` Attribut ermöglicht die Abfrage von Vorstellungen seit einem bestimmten Zeitpunkt. Standardmäßig werden alle Vorstellungen seit dem 1. Jan. 1970 00:00 (UTC) abgefragt, da dieser Zeitpunkt den Wert 0 im `since` Attribut darstellt. Das `until` Attribut gibt den Zeitpunkt bis wann die Veranstaltungen beginnen. Für den jetzigen Zeitpunkt sind die Millisekunden seit diesem Zeitpunkt (1. Jan. 1970) anzugeben. Ein entsprechendes Beispiel hierfür kann dem folgenden Stichpunkt entnommen werden.
+* **Parameterbeschreibung:**
+Als Parameter wird ein Objekt mitgegeben. Im Objekt muss die `id` eines Films mitgegeben werden.
+Als weitere Parameter können im Objekt zwei Werte mitgeben. Diese sind beide **optional** und werden wenn nicht anders übergeben mit dem Wert 0 verarbeitet. Der `sublevel` Parameter ermöglicht die Abfrage der Referenzen in einem Vorstellungs-Objekt. Der Integer gibt die `sublevel` an, die ebenfalls abgefragt werden sollen. So lassen sich beispielsweise direkt Informationen über den Film, der in einer Vorstellung referenziert wird, ermitteln. Der `since` Parameter ermöglicht die Abfrage von Vorstellungen seit einem bestimmten Zeitpunkt. Standardmäßig werden alle Vorstellungen seit dem 1. Jan. 1970 00:00 (UTC) abgefragt, da dieser Zeitpunkt den Wert 0 im `since` Parameter darstellt. Der `until` Parameter gibt den Zeitpunkt bis wann die Veranstaltungen beginnen. Für den jetzigen Zeitpunkt sind die Millisekunden seit diesem Zeitpunkt (1. Jan. 1970) anzugeben. Ein entsprechendes Beispiel hierfür kann dem folgenden Stichpunkt entnommen werden.
 
 * **Verwendung im Frontend:**
 ```
@@ -208,8 +208,8 @@ async function getScreeningsOfMovie() {
 * **Funktionsbeschreibung:**
 Mit der `getBookedSeatsByScreeningID({id})` Funktion können die gebuchten Tickets einer Vorstellung abgefragt werden.
 
-* **Attributsbeschreibung:**
-Als Attribut wird ein Objekt mitgegeben. Dieses Objekt beinhaltet als `id` eine Vorstellungsnummer (ScreeningID).
+* **Parameterbeschreibung:**
+Als Parameter wird ein Objekt mitgegeben. Dieses Objekt beinhaltet als `id` eine Vorstellungsnummer (ScreeningID).
 
 * **Verwendung im Frontend:**
 ```
@@ -240,9 +240,9 @@ Im oberen Beispiel findet die Vorstellung in einem Saal mit 4 Reihen und 3 Sitze
 * **Funktionsbeschreibung:**
 Mit der `getMoviesByCategory({category, <amount>})` Funktion können Filme einer Kategorie abgefragt werden.
 
-* **Attributsbeschreibung:**
-Als Attribut wird ein Objekt mitgegeben. Im Objekt muss die `category` der gewünschten Filme mitgegeben werden.
-Als weiteres Attribut kann im Objekt eine Anzahl (limit amount) mitgegeben werden. Dieses Attribut ist **optional** und wird, wenn nicht anders übergeben, mit dem Wert 5 verarbeitet.
+* **Parameterbeschreibung:**
+Als Parameter wird ein Objekt mitgegeben. Im Objekt muss die `category` der gewünschten Filme mitgegeben werden.
+Als weiteres Feld kann im Objekt eine Anzahl (limit amount) mitgegeben werden. Dieses Feld ist **optional** und wird, wenn nicht anders übergeben, mit dem Wert 5 verarbeitet.
 
 * **Verwendung im Frontend:**
 ```
@@ -266,9 +266,9 @@ async function getMoviesByCategory() {
 * **Funktionsbeschreibung:**
 Mit der `getTicketsOfCurrentUser({<amount>, <orderByAttribute>, <order>, <sublevel>})` Funktion können Tickets des aktuellen Nutzers abgefragt werden.
 
-* **Attributsbeschreibung:**
-Als Attribut wird ein Objekt mitgegeben. Im Objekt können verschiedene Attribute mitgegeben werden. Alle Attribute sind **optional**.
-Das gängigste Attribut, was angepasst werden kann, wird hier vermutlich das `amount` Attribut sein. Dieses Attribut wird, wenn nicht anders übergeben, mit dem Wert 99999 verarbeitet.
+* **Parameterbeschreibung:**
+Als Parameter wird ein Objekt mitgegeben. Im Objekt können verschiedene Felder mitgegeben werden. Alle Felder sind **optional**.
+Das gängigste Feld, das angepasst werden kann, wird hier vermutlich das `amount` Feld sein. Dieses Feld wird, wenn nicht anders übergeben, mit dem Wert 99999 verarbeitet.
 
 * **Verwendung im Frontend:**
 ```
@@ -289,8 +289,8 @@ async function getTicketsOfCurrentUser() {
 * **Funktionsbeschreibung:**
 Mit der `getTicketByID({id, <sublevel>})` Funktion kann ein Ticket über eine `id` abgefragt werden.
 
-* **Attributsbeschreibung:**
-Als Attribut wird ein Objekt mitgegeben. Im Objekt muss eine `id` mitgegeben werden. Zusätzlich kann noch das `sublevel` angepasst werden. Das `sublevel` Attribut ist **optional** und standardmäßig mit 3 initialisiert.
+* **Parameterbeschreibung:**
+Als Parameter wird ein Objekt mitgegeben. Im Objekt muss eine `id` mitgegeben werden. Zusätzlich kann noch das `sublevel` angepasst werden. Der `sublevel` Parameter ist **optional** und standardmäßig mit 3 initialisiert.
 
 * **Verwendung im Frontend:**
 ```
@@ -311,8 +311,8 @@ async function getTicketByID() {
 * **Funktionsbeschreibung:**
 Mit der `createTicket({screening, row, seat})` Funktion kann ein Ticket gebucht werden.
 
-* **Attributsbeschreibung:**
-Als Attribut wird ein Objekt mitgegeben. Im Objekt muss das `screening` und der Sitz angegeben werden. Für den Sitz sind die `row` und `seat` Attribute mitzugeben. 
+* **Parameterbeschreibung:**
+Als Parameter wird ein Objekt mitgegeben. Im Objekt muss das `screening` und der Sitz angegeben werden. Für den Sitz sind der `row` und der `seat` Parameter mitzugeben. 
 
 
 * **Verwendung im Frontend:**
@@ -336,8 +336,8 @@ async function createTicket() {
 * **Funktionsbeschreibung:**
 Mit der `addMovie({category, cover, description, duration, name, priority})` Funktion kann ein neuer Film in der Datenbank angelegt werden.
 
-* **Attributsbeschreibung:**
-Als Attribut wird ein Objekt mitgegeben. Im Objekt müssen folgende Attribute mitgegeben werden: `category`, `cover` (also der Link zum Bucket mit dem Filmposter), `description`, `duration` (Spieldauer des Film als Integer), `name`, `priority` (Ranking des Films zwischen 0 und 100)
+* **Parameterbeschreibung:**
+Als Parameter wird ein Objekt mitgegeben. Im Objekt müssen folgende Felder angegegeben werden: `category`, `cover` (also der Link zum Bucket mit dem Filmposter), `description`, `duration` (Spieldauer des Film als Integer), `name`, `priority` (Ranking des Films zwischen 0 und 100)
 
 * **Verwendung im Frontend:**
 ```
@@ -363,8 +363,8 @@ async function addMovie() {
 * **Funktionsbeschreibung:**
 Mit der `updateMovie({id, newData: { }})` Funktion kann ein bestehender Film in der Datenbank bearbeitet werden.
 
-* **Attributsbeschreibung:**
-Als Attribut wird ein Objekt mitgegeben. Im Objekt müssen die `id` des Film und alle Änderungen (Änderungen als Objekt) `newData` mitgegeben werden.
+* **Parameterbeschreibung:**
+Als Parameter wird ein Objekt mitgegeben. Im Objekt müssen die `id` des Film und alle Änderungen (Änderungen als Objekt) `newData` mitgegeben werden.
 
 * **Verwendung im Frontend:**
 ```
@@ -390,8 +390,8 @@ async function updateMovie() {
 * **Funktionsbeschreibung:**
 Mit der `addScreening({movie, hall, price, startTime, <repetitions>, <increments>}) ` Funktion kann ein Screening für einen bestehenden Film erstellt werden.
 
-* **Attributsbeschreibung:**
-Als Attribut wird ein Objekt mitgegeben. Im Objekt müssen die alle Attribute für ein Screening mitgegeben werden: `movie`, `hall`, `price`, `startTime`. Für wiederholende Screenings können **optional** das `repetitions` (Anzahl der Wiederholungen) und das `increments` (zeitlicher Abstand zwischen zwei Wiederholungen) Attribut mitgegeben werden.
+* **Parameterbeschreibung:**
+Als Parameter wird ein Objekt mitgegeben. Im Objekt müssen alle Parameter für ein Screening mitgegeben werden: `movie`, `hall`, `price`, `startTime`. Für wiederholende Screenings können **optional** der `repetitions` (Anzahl der Wiederholungen) und der `increments` (zeitlicher Abstand zwischen zwei Wiederholungen) Parameter mitgegeben werden.
 
 * **Verwendung im Frontend:**
 ```
@@ -417,8 +417,8 @@ async function addScreening() {
 * **Funktionsbeschreibung:**
 Mit der `updateScreening(id, newData: {<movie>, <hall>, <price>,  <startTime>})` Funktion kann ein bestehendes Screening in der Datenbank bearbeitet werden.
 
-* **Attributsbeschreibung:**
-Als Attribut wird ein Objekt mitgegeben. Im Objekt müssen die `id` des Screenings und alle Änderungen (Änderungen als Objekt) `newData` mitgegeben werden.
+* **Parameterbeschreibung:**
+Als Parameter wird ein Objekt mitgegeben. Im Objekt müssen die `id` des Screenings und alle Änderungen (Änderungen als Objekt) `newData` mitgegeben werden.
 
 * **Verwendung im Frontend:**
 ```
@@ -445,7 +445,7 @@ Template:
 
 * **Funktionsbeschreibung:**
 
-* **Attributsbeschreibung:**
+* **Parameterbeschreibung:**
 
 * **Verwendung im Frontend:**
 ```
