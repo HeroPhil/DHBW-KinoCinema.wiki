@@ -74,9 +74,9 @@ Die Rechnungsadresse ist im Gegensatz zur Lieferadresse und zur Zahlungsmethode 
 >Hier fehlt noch was
 ### Zusammenfassung
 ### JavaScript Methoden
->**Funktionsbeschreibung:** Die Funktion generiert dynamisch basierend auf Daten aus dem Backend die einzelnen Kinosäle als Grafisch interagierbare Einheiten. 
-#### seatGeneration()
->Christoph
+#### seatGeneration(hallInfo)
+**Funktionsbeschreibung:** Die Funktion generiert dynamisch basierend auf Daten aus dem Backend die einzelnen Kinosäle als Grafisch interagierbare Einheiten.
+**Attributsbeschreibung:** Als Attribut erwartet die Funktion ein Objekt, welches der Response eines Fragments der Backendfunktion getScreeningsOfMovieByID() gleichzusetzen ist.
 >
 Während der Generation der einzelnen Sitze wird abgefragt, von welchem Typ ein Sitz ist. Ist ein Sitz beispielsweise vom Typ **lodge** so wird ein neues Element <img> erstellt und dem Sitz zugewiesen. So erhalten verschiedene Sitze andere Designs.  
 Beispiel Typ **lodge**:
