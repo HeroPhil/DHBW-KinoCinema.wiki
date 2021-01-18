@@ -2,6 +2,7 @@ Welcome to the DHBW-KinoCinema wiki!
 
 # Content
 * [About this Repository](wiki/About-this-Repo)
+* [Architecture](wiki/Architecture)
 * [Frontend](wiki/Frontend)
 * [Cloud Functions](wiki/Cloud-Functions)
 * [Datamodel ERD](wiki/Datamodel---ERD)
