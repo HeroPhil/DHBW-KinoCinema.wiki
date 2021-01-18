@@ -14,6 +14,6 @@ Am Ende des Projektes sollen über eine Webseite Kinotickets reserviert und geka
 
 ### Content
 * [About this Repository](wiki/About-this-Repo)
-* [Cloud Functions](wiki/Cloud-Funtions)
+* [Cloud Functions](wiki/Cloud-Functions)
 * [Datamodel ERD](wiki/Datamodel---ERD)
 * [Frontend](wiki/Frontend)
