@@ -2,6 +2,7 @@ Welcome to the DHBW-KinoCinema wiki!
 
 # Content
 * [About this Repository](wiki/About-this-Repo)
+* [Frontend](wiki/Frontend)
 * [Cloud Functions](wiki/Cloud-Functions)
 * [Datamodel ERD](wiki/Datamodel---ERD)
 
@@ -16,6 +17,3 @@ Am Ende des Projektes sollen über eine Webseite Kinotickets reserviert und geka
 * Philip Herold
 * Michael Kaiser
 * Nicklas Platz 
-
-
-* [Frontend](wiki/Frontend)
