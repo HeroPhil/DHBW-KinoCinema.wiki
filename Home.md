@@ -11,3 +11,9 @@ Am Ende des Projektes sollen über eine Webseite Kinotickets reserviert und geka
 * Philip Herold
 * Michael Kaiser
 * Nicklas Platz 
+
+### Content
+* [About this Repository](wiki/About this Repo)
+* [Cloud Functions](wiki/Cloud Funtions)
+* [Datamodel ERD](wiki/Datamodel ERD)
+* [Frontend](wiki/Frontend)
