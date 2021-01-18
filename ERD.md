@@ -1,1 +1,1 @@
-![](https://drive.google.com/uc?export=view&id=1GzBXPSouR7G98spL23zAE7bkLgVeX-w3)
+![ERD-Diagramm der Firestore Datenbank](https://drive.google.com/uc?export=view&id=1GzBXPSouR7G98spL23zAE7bkLgVeX-w3)
