@@ -89,8 +89,9 @@ if(seat.classList.contains('lodge')) {
 }
 ```
 Dasselbe passiert für einen Sitz mit dem Typ **withspecialneeds**. Ist ein Sitz ganz normal und besitz den Standard-Preis so wird er ganz normal erstellt.
-#### blockAlreadyBookedSeats()
->Christoph
+#### blockAlreadyBookedSeats(seatInfo)
+**Funktionsbeschreibung:** Die Funktion blockiert alle bereits von anderen Kunden gebuchten Sitze eines Kinosaals für den aktuellen Nutzer, als Interaktionsmöglichkeit.
+**Attributsbeschreibung:** Als Attribut erwartet die Funktion ein Objekt mit der Response der Backendfunktion getBookedSeatsByScreeningID().
 #### loadCurrentUserData()
 >Nicklas
 #### EventListener
@@ -107,16 +108,19 @@ Dasselbe passiert für einen Sitz mit dem Typ **withspecialneeds**. Ist ein Sitz
 * createTicket()
 * movieLogo()
 >Michael  
->Christoph: Work to do
+>Christoph
 #### book()
 >Michael
 #### Nicht parallele Buchung
-* compareToSelectedSeats()
-* checkSeatsAreNotAlreadyBooked()
->Christoph
+#### compareToSelectedSeats(blockedSeatId)
+**Funktionsbeschreibung:** Die Funktion vergleicht einen spezifischen Sitz mit denen bereits durch den User angeklickten Sitzen und gibt einen als Response einen true zurück wenn der übergebene Sitz einer der ausgewählten Sitze für die Buchung ist.
+**Attributbeschreibung:** Als Attribut erwartet die Funktion eine SitzId um den Vergliech durchführen zu können. Die ID ist die Summe aus Reihennummer + Sitznummer(Erste Reihe und erster Sitz jeder Reihe ist die 0).
+#### checkSeatsAreNotAlreadyBooked(hallInfo)
+**Funktionsbeschreibung:** Die Funktion überprüft ob die vom Kunden ausgewählten Sitze bereits durch einen anderen Kunden gebucht wurden.
+**Attributbeschreibung:** Als Attribut erwartet die Funktion ein Objekt, dass der Response der Backendfunktion getBookedSeatsByScreeningID() entspricht.
 #### loginWithGoogle()
->Christoph  
->Nicklas
+**Funktionsbeschreibung:** Die Funktion öffnet ein Fenster mit dem sich der Kunde mittels eines Googleaccounts anmelden kann.
+**Attributbeschreibung:** Die Funktion ist parameterlos.
 #### loginWithUserCredentials()
->Christoph  
->Nicklas
+**Funktionsbeschreibung:** Die Funktion logt mittels auf der Seite angegebenen Daten(E-Mail und Passwort) den User in das Kinosystem ein.
+**Attributbeschreibung:** Die Funktion ist parameterlos.
