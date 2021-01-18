@@ -16,7 +16,7 @@ Die für die Webseite notwendigen Dateien liegen im "public" Ordner. Innerhalb v
 * **global.js**: Öfter verwendete Methoden
 * **gloabal.css**: Grunddesign + öfter verwendete Designs
 
-## Import Stuff
+## Html Snippets
 Neben der erwähnten Unterordner-"public"-Struktur für css und js, existiert ein zusätzlicher Ordner "snippets" in dem html Ausschnitte gelagert sind, welche auf den anderen Seiten importiert werden. Dazu zählen beispielsweise die NavigationBar und der Header, welche auf allen Seiten existieren und zur Vermeidung von Redundanz in "snippets" ausgelagert sind.
 
 ## Dynamischer Inhalt
