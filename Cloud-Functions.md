@@ -2,22 +2,22 @@ In diesem Dokument werden die einzelnen Cloud-Functions erläutert. Die Erkläru
 
 ## Table of contents
 * [database-getDocuments({id})](#database-getdocumentbyidid)
-* [database-setDocumentByID({id, data{}})](#database-getallmovies)
+* [database-setDocumentByID({id, data{}})](#database-setdocumentbyidid-data)
 * [database-updateDocumentByID({id, data{}})](#database-getallmovies)
 * [database-getAllMovies()](#database-getallmovies)
 * [database-getMovieByID({id})](#database-getmoviebyidid)
 * [database-getTopMovies({amount})](#database-gettopmoviesamount)
-* [database-getAllScreenings({<since>, <sublevel>})](#database-getallscreeningssince-sublevel)
-* [getScreeningsOfMovieByID({id, <since>, <until>, <sublevel>})](#getscreeningsofmoviebyidid-since-until-sublevel)
+* [database-getAllScreenings({_\<since\>_, _\<sublevel\>_})](#database-getallscreeningssince-sublevel)
+* [getScreeningsOfMovieByID({id, _\<since\>_, _\<until\>_, _\<sublevel\>_})](#getscreeningsofmoviebyidid-since-until-sublevel)
 * [getBookedSeatsByScreeningID({id})](#getbookedseatsbyscreeningidid)
-* [getMoviesByCategory({category, <amount>})](#getmoviesbycategorycategory-amount)
-* [getTicketsOfCurrentUser({<amount>, <orderByAttribute>, <order>, <sublevel>})](#getticketsofcurrentuseramount-orderbyattribute-order-sublevel)
-* [getTicketByID({id, <sublevel>})](#getticketbyidid-sublevel)
+* [getMoviesByCategory({category, _\<amount\>_})](#getmoviesbycategorycategory-amount)
+* [getTicketsOfCurrentUser({_\<amount\>_, _\<orderByAttribute\>_, _\<order\>_, _\<sublevel\>_})](#getticketsofcurrentuseramount-orderbyattribute-order-sublevel)
+* [getTicketByID({id, _\<sublevel\>_})](#getticketbyidid-sublevel)
 * [createTicket({screening, row, seat})](#createticketscreening-row-seat)
 * [addMovie({category, cover, description, duration, name, priority})](#addmoviecategory-cover-description-duration-name-priority)
 * [updateMovie({id, newData: { }})](#updatemovieid-newdata--)
-* [addScreening({movie, hall, price, startTime, <repetitions>, <increments>})](#addscreeningmovie-hall-price-starttime-repetitions-increments)
-* [updateScreening(id, newData: {<movie>, <hall>, <price>, <startTime>})](#updatescreeningid-newdata-movie-hall-price--starttime)
+* [addScreening({movie, hall, price, startTime, _\<repetitions\>_, _\<increments\>_})](#addscreeningmovie-hall-price-starttime-repetitions-increments)
+* [updateScreening(id, newData: {_\<movie\>_, _\<hall\>_, _\<price\>_, _\<startTime\>_})](#updatescreeningid-newdata-movie-hall-price--starttime)
 
 
 ## Cloud-Functions-Verzeichnis
