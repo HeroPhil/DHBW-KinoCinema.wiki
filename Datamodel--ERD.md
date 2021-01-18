@@ -1,4 +1,4 @@
-![ERD-Diagramm der Firestore Datenbank](https://drive.google.com/uc?export=view&id=1SiE_wo1d24pxAf4KJAO7pMTlOwNB2vEG)
+![ERD-Diagramm der Firestore Datenbank](https://drive.google.com/uc?export=view&id=161ELBUpYwvQ2pcuN-M3dFjmBnL7e0zgl)
 
 ## JSON
 ```javascript
