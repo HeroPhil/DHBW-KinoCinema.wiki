@@ -74,7 +74,7 @@ Die Rechnungsadresse ist im Gegensatz zur Lieferadresse und zur Zahlungsmethode 
 >Hier fehlt noch was
 ### Zusammenfassung
 ### JavaScript Methoden
->_Hier vielleicht die Erklärung der Funktionen die die Backendfunctions verwenden_
+>**Funktionsbeschreibung:** Die Funktion generiert dynamisch basierend auf Daten aus dem Backend die einzelnen Kinosäle als Grafisch interagierbare Einheiten. 
 #### seatGeneration()
 >Christoph
 >
