@@ -1,11 +1,12 @@
 Welcome to the DHBW-KinoCinema wiki!
 
 # Content
-* [About this Repository](wiki/About-this-Repo)
-* [Architecture](wiki/Architecture)
-* [Frontend](wiki/Frontend)
-* [Cloud Functions](wiki/Cloud-Functions)
-* [Datamodel ERD](wiki/Datamodel---ERD)
+* [About this Repository](https://github.com/HeroPhil/DHBW-KinoCinema/wiki/About-this-Repo)
+* [Architecture](https://github.com/HeroPhil/DHBW-KinoCinema/wiki/Architecture)
+* [Frontend](https://github.com/HeroPhil/DHBW-KinoCinema/wiki/Frontend)
+* [Cloud Functions](https://github.com/HeroPhil/DHBW-KinoCinema/wiki/Cloud-Functions)
+* [Datamodel ERD](https://github.com/HeroPhil/DHBW-KinoCinema/wiki/Datamodel---ERD)
+* [Error-Throwing](https://github.com/HeroPhil/DHBW-KinoCinema/wiki/Error-Throwing)
 
 ## Projektbeschreibung
 
