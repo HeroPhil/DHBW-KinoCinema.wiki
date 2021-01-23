@@ -18,7 +18,8 @@ In diesem Dokument werden die einzelnen Cloud-Functions erläutert. Die Erkläru
 * [updateMovie({id, newData: { }})](#updatemovieid-newdata--)
 * [addScreening({movie, hall, price, startTime, _\<repetitions\>_, _\<increments\>_})](#addscreeningmovie-hall-price-starttime-repetitions-increments)
 * [updateScreening(id, newData: {_\<movie\>_, _\<hall\>_, _\<price\>_, _\<startTime\>_})](#updatescreeningid-newdata-movie-hall-price--starttime)
-
+* [getInformationOfCurrentUser()](#getInformationOfCurrentUser)
+* updateInformationOfCurrentUser
 
 ## Cloud-Functions-Verzeichnis
 ### database-getDocumentByID({id})
@@ -455,6 +456,36 @@ async function updateScreening() {
 
     console.log(screening);
 } 
+```
+
+
+### getInformationOfCurrentUser()
+
+* **Funktionsbeschreibung:**
+Mit der `getInformationOfCurrentUser()` Funktion kann ein bestehender Nutzer aus der Datenbank ausgelesen werden.
+
+* **Parameterbeschreibung:**
+Diese Funktion benötigt keine Parameter.
+
+* **Verwendung im Frontend:**
+```
+async function getInformationOfCurrentUser() {
+    let screening = await firebase.functions().httpsCallable('database-getInformationOfCurrentUser')();
+    console.log(screening);
+} 
+```
+
+
+### updateInformationOfCurrentUser(--------------)
+
+* **Funktionsbeschreibung:**
+Mit der `updateInformationOfCurrentUser(-----------)` Funktion kann ein bestehender Nutzer in der Datenbank bearbeitet werden.
+
+* **Parameterbeschreibung:**
+
+* **Verwendung im Frontend:**
+```
+
 ```
 
 ***
