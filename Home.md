@@ -5,7 +5,7 @@ Welcome to the DHBW-KinoCinema wiki!
 * [Architecture](https://github.com/HeroPhil/DHBW-KinoCinema/wiki/Architecture)
 * [Frontend](https://github.com/HeroPhil/DHBW-KinoCinema/wiki/Frontend)
 * [Cloud Functions](https://github.com/HeroPhil/DHBW-KinoCinema/wiki/Cloud-Functions)
-* [Datamodel ERD](https://github.com/HeroPhil/DHBW-KinoCinema/wiki/Datamodel---ERD)
+* [Datamodel ERD](https://github.com/HeroPhil/DHBW-KinoCinema/wiki/Datamodel--ERD)
 * [Error Throwing](https://github.com/HeroPhil/DHBW-KinoCinema/wiki/Error-Throwing)
 * [Mutex Implementation](https://github.com/HeroPhil/DHBW-KinoCinema/wiki/Mutex-Implementation)
 
