@@ -20,6 +20,7 @@ In diesem Dokument werden die einzelnen Cloud-Functions erläutert. Die Erkläru
 * [updateScreening(id, newData: {_\<movie\>_, _\<hall\>_, _\<price\>_, _\<startTime\>_})](#updatescreeningid-newdata-movie-hall-price--starttime)
 * [getInformationOfCurrentUser({ })](#getinformationofcurrentuser)
 * [updateInformationOfCurrentUser({newData: {_\<city\>_, _\<displayName\>_, _\<email\>_,  _\<firstName\>_,  _\<lastName\>_,  _\<phone\>_,  _\<primaryAddress\>_,  _\<secondaryAddress\>_,  _\<zipCode\>_}})](#updateinformationofcurrentusernewdata-city-displayname-email--firstname--lastname--phone--primaryaddress--secondaryaddress--zipcode)
+* [promoteUserToAdminByID({id})](#promoteusertoadminbyidid)
 
 ## Cloud-Functions-Verzeichnis
 ### database-getDocumentByID({id})
@@ -500,22 +501,22 @@ async function updateInformationOfCurrentUser() {
 ```
 
 
-### promateUserToAdminByID({id})
+### promoteUserToAdminByID({id})
 
 * **Funktionsbeschreibung:**
-Mit der `promateUserToAdminByID({id})` Funktion kann ein Admin einen anderen Nutzer in der Datenbank zum Admin erklären.
+Mit der `promoteUserToAdminByID({id})` Funktion kann ein Admin einen anderen Nutzer in der Datenbank zum Admin erklären.
 
 * **Parameterbeschreibung:**
 Als Parameter wird ein Objekt mit der `id` mitgegeben.
 
 * **Verwendung im Frontend:**
 ```
-async function promateUserToAdminByID() {
+async function promoteUserToAdminByID() {
     const param = {
         id: "KN0XXAwejfb5zcTinAYGrGFI2"
     };
 
-    let user = await firebase.functions().httpsCallable('database-promateUserToAdminByID')(param);
+    let user = await firebase.functions().httpsCallable('database-promoteUserToAdminByID')(param);
 
     console.log(user);
 } 
