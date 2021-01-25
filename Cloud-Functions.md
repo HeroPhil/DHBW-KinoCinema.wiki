@@ -433,10 +433,10 @@ async function addScreening() {
 ```
 
 
-### updateScreening(id, newData: {_\<movie\>_, _\<hall\>_, _\<price\>_,  _\<startTime\>_})
+### updateScreening({id, newData: {_\<movie\>_, _\<hall\>_, _\<price\>_,  _\<startTime\>_}})
 
 * **Funktionsbeschreibung:**
-Mit der `updateScreening(id, newData: {<movie>, <hall>, <price>,  <startTime>})` Funktion kann ein bestehendes Screening in der Datenbank bearbeitet werden.
+Mit der `updateScreening({id, newData: {<movie>, <hall>, <price>,  <startTime>}})` Funktion kann ein bestehendes Screening in der Datenbank bearbeitet werden.
 
 * **Parameterbeschreibung:**
 Als Parameter wird ein Objekt mitgegeben. Im Objekt müssen die `id` des Screenings und alle Änderungen (Änderungen als Objekt) `newData` mitgegeben werden.
@@ -459,33 +459,44 @@ async function updateScreening() {
 ```
 
 
-### getInformationOfCurrentUser()
+### getInformationOfCurrentUser({})
 
 * **Funktionsbeschreibung:**
-Mit der `getInformationOfCurrentUser()` Funktion kann ein bestehender Nutzer aus der Datenbank ausgelesen werden.
+Mit der `getInformationOfCurrentUser({})` Funktion kann ein bestehender Nutzer aus der Datenbank ausgelesen werden.
 
 * **Parameterbeschreibung:**
-Diese Funktion benötigt keine Parameter.
+Diese Funktion benötigt ein leeres Objekt als Parameter.
 
 * **Verwendung im Frontend:**
 ```
 async function getInformationOfCurrentUser() {
-    let screening = await firebase.functions().httpsCallable('database-getInformationOfCurrentUser')();
+    let screening = await firebase.functions().httpsCallable('database-getInformationOfCurrentUser')({});
     console.log(screening);
 } 
 ```
 
 
-### updateInformationOfCurrentUser(--------------)
+### updateInformationOfCurrentUser({newData: {_\<city\>_, _\<displayName\>_, _\<email\>_,  _\<firstName\>_,  _\<lastName\>_,  _\<phone\>_,  _\<primaryAddress\>_,  _\<secondaryAddress\>_,  _\<zipCode\>_}})
 
 * **Funktionsbeschreibung:**
-Mit der `updateInformationOfCurrentUser(-----------)` Funktion kann ein bestehender Nutzer in der Datenbank bearbeitet werden.
+Mit der `updateInformationOfCurrentUser({newData: {<city>, <displayName>, <email>,  <firstName>,  <lastName>,  <phone>,  <primaryAddress>,  <secondaryAddress>,  <zipCode>}})` Funktion kann ein bestehender Nutzer in der Datenbank bearbeitet werden.
 
 * **Parameterbeschreibung:**
 
 * **Verwendung im Frontend:**
 ```
+async function updateInformationOfCurrentUser() {
+    const param = {
+        newData: {
+            firstName: "Bernd",
+            lastName: "Müller"
+        }
+    };
 
+    let user = await firebase.functions().httpsCallable('database-updateInformationOfCurrentUser')(param);
+
+    console.log(user);
+} 
 ```
 
 ***
