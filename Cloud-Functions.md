@@ -358,7 +358,7 @@ async function createTicket() {
 Mit der `addMovie({category, cover, description, duration, name, priority})` Funktion kann ein neuer Film in der Datenbank angelegt werden.
 
 * **Parameterbeschreibung:**
-Als Parameter wird ein Objekt mitgegeben. Im Objekt müssen folgende Felder angegegeben werden: `category`, `cover` (also der Link zum Bucket mit dem Filmposter), `description`, `duration` (Spieldauer des Film als Integer), `name`, `priority` (Ranking des Films zwischen 0 und 100)
+Als Parameter wird ein Objekt mitgegeben. Im Objekt müssen folgende Felder angegegeben werden: `category`, `cover` (also der Link zum Bucket mit dem Filmposter, optional), `description`, `duration` (Spieldauer des Film als Integer), `name`, `priority` (Ranking des Films zwischen 0 und 100)
 
 * **Verwendung im Frontend:**
 ```
