@@ -481,6 +481,7 @@ async function getInformationOfCurrentUser() {
 Mit der `updateInformationOfCurrentUser({newData: {<city>, <displayName>, <email>,  <firstName>,  <lastName>,  <phone>,  <primaryAddress>,  <secondaryAddress>,  <zipCode>}})` Funktion kann ein bestehender Nutzer in der Datenbank bearbeitet werden.
 
 * **Parameterbeschreibung:**
+Als Parameter wird ein Objekt mitgegeben. Dieses Objekt umfasst das Objekt `newData` mit allen Änderungen. Alle Änderungen sind optional.
 
 * **Verwendung im Frontend:**
 ```
@@ -493,6 +494,28 @@ async function updateInformationOfCurrentUser() {
     };
 
     let user = await firebase.functions().httpsCallable('database-updateInformationOfCurrentUser')(param);
+
+    console.log(user);
+} 
+```
+
+
+### promateUserToAdminByID({id})
+
+* **Funktionsbeschreibung:**
+Mit der `promateUserToAdminByID({id})` Funktion kann ein Admin einen anderen Nutzer in der Datenbank zum Admin erklären.
+
+* **Parameterbeschreibung:**
+Als Parameter wird ein Objekt mit der `id` mitgegeben.
+
+* **Verwendung im Frontend:**
+```
+async function promateUserToAdminByID() {
+    const param = {
+        id: "KN0XXAwejfb5zcTinAYGrGFI2"
+    };
+
+    let user = await firebase.functions().httpsCallable('database-promateUserToAdminByID')(param);
 
     console.log(user);
 } 
