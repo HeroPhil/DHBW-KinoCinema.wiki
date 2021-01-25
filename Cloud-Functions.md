@@ -18,8 +18,8 @@ In diesem Dokument werden die einzelnen Cloud-Functions erläutert. Die Erkläru
 * [updateMovie({id, newData: { }})](#updatemovieid-newdata--)
 * [addScreening({movie, hall, price, startTime, _\<repetitions\>_, _\<increments\>_})](#addscreeningmovie-hall-price-starttime-repetitions-increments)
 * [updateScreening(id, newData: {_\<movie\>_, _\<hall\>_, _\<price\>_, _\<startTime\>_})](#updatescreeningid-newdata-movie-hall-price--starttime)
-* [getInformationOfCurrentUser()](#getInformationOfCurrentUser)
-* updateInformationOfCurrentUser
+* [getInformationOfCurrentUser({})](#getinformationofcurrentuser)
+* [updateInformationOfCurrentUser({newData: {_\<city\>_, _\<displayName\>_, _\<email\>_,  _\<firstName\>_,  _\<lastName\>_,  _\<phone\>_,  _\<primaryAddress\>_,  _\<secondaryAddress\>_,  _\<zipCode\>_}})](#updateinformationofcurrentusernewdata-city-displayname-email--firstname--lastname--phone--primaryaddress--secondaryaddress--zipcode)
 
 ## Cloud-Functions-Verzeichnis
 ### database-getDocumentByID({id})
