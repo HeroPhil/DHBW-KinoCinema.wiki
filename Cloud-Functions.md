@@ -4,7 +4,7 @@ In diesem Dokument werden die einzelnen Cloud-Functions erläutert. Die Erkläru
 * [database-getDocuments({id})](#database-getdocumentbyidid)
 * [database-setDocumentByID({id, data{}})](#database-setdocumentbyidid-data)
 * [database-updateDocumentByID({id, data{}})](#database-getallmovies)
-* [database-getAllMovies()](#database-getallmovies)
+* [database-getAllMovies({ })](#database-getallmovies)
 * [database-getMovieByID({id})](#database-getmoviebyidid)
 * [database-getTopMovies({amount})](#database-gettopmoviesamount)
 * [database-getAllScreenings({_\<since\>_, _\<sublevel\>_})](#database-getallscreeningssince-sublevel)
@@ -18,7 +18,7 @@ In diesem Dokument werden die einzelnen Cloud-Functions erläutert. Die Erkläru
 * [updateMovie({id, newData: { }})](#updatemovieid-newdata--)
 * [addScreening({movie, hall, price, startTime, _\<repetitions\>_, _\<increments\>_})](#addscreeningmovie-hall-price-starttime-repetitions-increments)
 * [updateScreening(id, newData: {_\<movie\>_, _\<hall\>_, _\<price\>_, _\<startTime\>_})](#updatescreeningid-newdata-movie-hall-price--starttime)
-* [getInformationOfCurrentUser({})](#getinformationofcurrentuser)
+* [getInformationOfCurrentUser({ })](#getinformationofcurrentuser)
 * [updateInformationOfCurrentUser({newData: {_\<city\>_, _\<displayName\>_, _\<email\>_,  _\<firstName\>_,  _\<lastName\>_,  _\<phone\>_,  _\<primaryAddress\>_,  _\<secondaryAddress\>_,  _\<zipCode\>_}})](#updateinformationofcurrentusernewdata-city-displayname-email--firstname--lastname--phone--primaryaddress--secondaryaddress--zipcode)
 
 ## Cloud-Functions-Verzeichnis
@@ -96,13 +96,13 @@ async function updateName() {
 }
 ```
 
-### database-getAllMovies()
+### database-getAllMovies({ })
 
 * **Funktionsbeschreibung:**
-Mit der `database-getAllMovies()` Funktion kann der gesamte Datenbestand an Filmen abgefragt werden.
+Mit der `database-getAllMovies({ })` Funktion kann der gesamte Datenbestand an Filmen abgefragt werden.
 
 * **Parameterbeschreibung:**
-Es werden ein leeres Objekt als Parameter übergeben.
+Es wird ein leeres Objekt als Parameter übergeben.
 
 * **Verwendung im Frontend:**
 ```
@@ -111,7 +111,7 @@ async function getMovies() {
 
     ausgabeP.innerHTML = "";
 
-    let movies = await firebase.functions().httpsCallable('database-getAllMovies')();
+    let movies = await firebase.functions().httpsCallable('database-getAllMovies')({ });
     console.log(movies);
 
     let ausgabeString = "";
@@ -459,10 +459,10 @@ async function updateScreening() {
 ```
 
 
-### getInformationOfCurrentUser({})
+### getInformationOfCurrentUser({ })
 
 * **Funktionsbeschreibung:**
-Mit der `getInformationOfCurrentUser({})` Funktion kann ein bestehender Nutzer aus der Datenbank ausgelesen werden.
+Mit der `getInformationOfCurrentUser({ })` Funktion kann ein bestehender Nutzer aus der Datenbank ausgelesen werden.
 
 * **Parameterbeschreibung:**
 Diese Funktion benötigt ein leeres Objekt als Parameter.
