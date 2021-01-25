@@ -14,7 +14,7 @@ In diesem Dokument werden die einzelnen Cloud-Functions erläutert. Die Erkläru
 * [getTicketsOfCurrentUser({_\<amount\>_, _\<orderByAttribute\>_, _\<order\>_, _\<sublevel\>_})](#getticketsofcurrentuseramount-orderbyattribute-order-sublevel)
 * [getTicketByID({id, _\<sublevel\>_})](#getticketbyidid-sublevel)
 * [createTicket({screening, row, seat})](#createticketscreening-row-seat)
-* [addMovie({category, cover, description, duration, name, priority})](#addmoviecategory-cover-description-duration-name-priority)
+* [addMovie({category, _\<cover\>_, description, duration, name, priority})](#addmoviecategory-cover-description-duration-name-priority)
 * [updateMovie({id, newData: { }})](#updatemovieid-newdata--)
 * [addScreening({movie, hall, price, startTime, _\<repetitions\>_, _\<increments\>_})](#addscreeningmovie-hall-price-starttime-repetitions-increments)
 * [updateScreening(id, newData: {_\<movie\>_, _\<hall\>_, _\<price\>_, _\<startTime\>_})](#updatescreeningid-newdata-movie-hall-price--starttime)
@@ -352,10 +352,10 @@ async function createTicket() {
 ```
 
 
-### addMovie({category, cover, description, duration, name, priority})
+### addMovie({category, _\<cover\>_, description, duration, name, priority})
 
 * **Funktionsbeschreibung:**
-Mit der `addMovie({category, cover, description, duration, name, priority})` Funktion kann ein neuer Film in der Datenbank angelegt werden.
+Mit der `addMovie({category, <cover>, description, duration, name, priority})` Funktion kann ein neuer Film in der Datenbank angelegt werden.
 
 * **Parameterbeschreibung:**
 Als Parameter wird ein Objekt mitgegeben. Im Objekt müssen folgende Felder angegegeben werden: `category`, `cover` (also der Link zum Bucket mit dem Filmposter, optional), `description`, `duration` (Spieldauer des Film als Integer), `name`, `priority` (Ranking des Films zwischen 0 und 100)
@@ -365,7 +365,6 @@ Als Parameter wird ein Objekt mitgegeben. Im Objekt müssen folgende Felder ange
 async function addMovie() {
     const param = {
         category: "Abenteuer",
-        cover: "gs://...",
         description: "Hier ausführliche Beschreibung einfügen",
         duration: 98,
         name: "Langer Film mit schlechten Bewertungen",
