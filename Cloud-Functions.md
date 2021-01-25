@@ -19,7 +19,7 @@ In diesem Dokument werden die einzelnen Cloud-Functions erläutert. Die Erkläru
 * [addScreening({movie, hall, price, startTime, _\<repetitions\>_, _\<increments\>_})](#addscreeningmovie-hall-price-starttime-repetitions-increments)
 * [updateScreening(id, newData: {_\<movie\>_, _\<hall\>_, _\<price\>_, _\<startTime\>_})](#updatescreeningid-newdata-movie-hall-price--starttime)
 * [getInformationOfCurrentUser({ })](#getinformationofcurrentuser)
-* [updateInformationOfCurrentUser({newData: {_\<city\>_, _\<displayName\>_, _\<email\>_,  _\<firstName\>_,  _\<lastName\>_,  _\<phone\>_,  _\<primaryAddress\>_,  _\<secondaryAddress\>_,  _\<zipCode\>_}})](#updateinformationofcurrentusernewdata-city-displayname-email--firstname--lastname--phone--primaryaddress--secondaryaddress--zipcode)
+* [updateInformationOfCurrentUser({newData: {_\<city\>_, _\<displayName\>_, _\<firstName\>_, _\<lastName\>_, _\<phone\>_, _\<primaryAddress\>_, _\<secondaryAddress\>_, _\<zipCode\>_}})](#updateinformationofcurrentusernewdata-city-displayname-firstname-lastname-phone-primaryaddress-secondaryaddress-zipcode)
 * [promoteUserToAdminByID({id})](#promoteusertoadminbyidid)
 
 ## Cloud-Functions-Verzeichnis
@@ -476,10 +476,10 @@ async function getInformationOfCurrentUser() {
 ```
 
 
-### updateInformationOfCurrentUser({newData: {_\<city\>_, _\<displayName\>_, _\<email\>_,  _\<firstName\>_,  _\<lastName\>_,  _\<phone\>_,  _\<primaryAddress\>_,  _\<secondaryAddress\>_,  _\<zipCode\>_}})
+### updateInformationOfCurrentUser({newData: {_\<city\>_, _\<displayName\>_, _\<firstName\>_, _\<lastName\>_, _\<phone\>_, _\<primaryAddress\>_, _\<secondaryAddress\>_, _\<zipCode\>_}})
 
 * **Funktionsbeschreibung:**
-Mit der `updateInformationOfCurrentUser({newData: {<city>, <displayName>, <email>,  <firstName>,  <lastName>,  <phone>,  <primaryAddress>,  <secondaryAddress>,  <zipCode>}})` Funktion kann ein bestehender Nutzer in der Datenbank bearbeitet werden.
+Mit der `updateInformationOfCurrentUser({newData: {<city>, <displayName>, <firstName>, <lastName>, <phone>, <primaryAddress>, <secondaryAddress>, <zipCode>}})` Funktion kann ein bestehender Nutzer in der Datenbank bearbeitet werden.
 
 * **Parameterbeschreibung:**
 Als Parameter wird ein Objekt mitgegeben. Dieses Objekt umfasst das Objekt `newData` mit allen Änderungen. Alle Änderungen sind optional.
