@@ -4,7 +4,7 @@ In diesem Dokument werden die einzelnen Cloud-Functions erläutert. Die Erkläru
 * [database-getDocuments({id})](#database-getdocumentbyidid)
 * [database-setDocumentByID({id, data{}})](#database-setdocumentbyidid-data)
 * [database-updateDocumentByID({id, data{}})](#database-getallmovies)
-* [database-getAllMovies({ })](#database-getallmovies)
+* [database-getAllMovies({ })](#database-getallmovies-)
 * [database-getMovieByID({id})](#database-getmoviebyidid)
 * [database-getTopMovies({amount})](#database-gettopmoviesamount)
 * [database-getAllScreenings({_\<since\>_, _\<sublevel\>_})](#database-getallscreeningssince-sublevel)
