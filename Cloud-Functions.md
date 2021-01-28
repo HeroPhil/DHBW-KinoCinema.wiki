@@ -22,6 +22,7 @@ In diesem Dokument werden die einzelnen Cloud-Functions erläutert. Die Erkläru
 * [updateInformationOfCurrentUser({newData: {_\<city\>_, _\<displayName\>_, _\<firstName\>_, _\<lastName\>_, _\<phone\>_, _\<primaryAddress\>_, _\<secondaryAddress\>_, _\<zipCode\>_}})](#updateinformationofcurrentusernewdata-city-displayname-firstname-lastname-phone-primaryaddress-secondaryaddress-zipcode)
 * [promoteUserToAdminByID({id})](#promoteusertoadminbyidid)
 * [checkIfCurrentUserIsAdmin({ })](#checkifcurrentuserisadmin-)
+* [getAllHalls(_\<sublevel\>_})]
 
 ## Cloud-Functions-Verzeichnis
 ### database-getDocumentByID({id})
@@ -554,4 +555,26 @@ Template:
 * **Verwendung im Frontend:**
 ```
 
+```
+
+### database-getAllHalls(_\<sublevel\>_})
+
+* **Funktionsbeschreibung:**
+Mit der `getAllHalls(<sublevel>})` Funktion können alle Vorstellungsräume abgefragt werden.
+
+* **Parameterbeschreibung:**
+Als Parameter wird ein Objekt mitgegeben. Im Objekt kann ein Wert mitgeben werden. Dieser ist **optional** und wird wenn nicht anders übergeben mit dem Wert 0 verarbeitet. Der `sublevel` Parameter ermöglicht die Abfrage der Referenzen in einem Hall-Objekt. Der Integer gibt die `sublevel` an, die ebenfalls abgefragt werden sollen. So lassen sich beispielsweise direkt Informationen über die Reihen des Raumes mit abgefragt werden. Ein entsprechendes Beispiel hierfür kann dem folgenden Stichpunkt entnommen werden.
+
+* **Verwendung im Frontend:**
+```
+async function getAllHalls() {
+    const sampleSublevel = 4;
+    const param = {
+        sublevel: sampleSublevel
+    };
+
+    let halls = await firebase.functions().httpsCallable('database-getAllHalls')(param);
+
+    console.log(halls);
+}
 ```
