@@ -22,7 +22,7 @@ In diesem Dokument werden die einzelnen Cloud-Functions erläutert. Die Erkläru
 * [updateInformationOfCurrentUser({newData: {_\<city\>_, _\<displayName\>_, _\<firstName\>_, _\<lastName\>_, _\<phone\>_, _\<primaryAddress\>_, _\<secondaryAddress\>_, _\<zipCode\>_}})](#updateinformationofcurrentusernewdata-city-displayname-firstname-lastname-phone-primaryaddress-secondaryaddress-zipcode)
 * [promoteUserToAdminByID({id})](#promoteusertoadminbyidid)
 * [checkIfCurrentUserIsAdmin({ })](#checkifcurrentuserisadmin-)
-* [getAllHalls(_\<sublevel\>_})]
+* [getAllHalls(_\<sublevel\>_})](#getallhallssublevel)
 
 ## Cloud-Functions-Verzeichnis
 ### database-getDocumentByID({id})
@@ -557,7 +557,7 @@ Template:
 
 ```
 
-### database-getAllHalls(_\<sublevel\>_})
+### getAllHalls(_\<sublevel\>_})
 
 * **Funktionsbeschreibung:**
 Mit der `getAllHalls(<sublevel>})` Funktion können alle Vorstellungsräume abgefragt werden.
