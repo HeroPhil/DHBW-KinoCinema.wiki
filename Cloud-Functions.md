@@ -23,6 +23,7 @@ In diesem Dokument werden die einzelnen Cloud-Functions erläutert. Die Erkläru
 * [promoteUserToAdminByID({id})](#promoteusertoadminbyidid)
 * [checkIfCurrentUserIsAdmin({ })](#checkifcurrentuserisadmin-)
 * [getAllHalls({_\<sublevel\>_})](#getallhallssublevel)
+* [addHall({name, width, rows})](#addhallname-width-rows)
 
 ## Cloud-Functions-Verzeichnis
 ### database-getDocumentByID({id})
