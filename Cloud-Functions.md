@@ -542,20 +542,6 @@ async function checkIfCurrentUserIsAdmin() {
 } 
 ```
 
-***
-
-Template:
-
-### 
-
-* **Funktionsbeschreibung:**
-
-* **Parameterbeschreibung:**
-
-* **Verwendung im Frontend:**
-```
-
-```
 
 ### getAllHalls({_\<sublevel\>_})
 
@@ -577,4 +563,19 @@ async function getAllHalls() {
 
     console.log(halls);
 }
+```
+
+***
+
+Template:
+
+### 
+
+* **Funktionsbeschreibung:**
+
+* **Parameterbeschreibung:**
+
+* **Verwendung im Frontend:**
+```
+
 ```
