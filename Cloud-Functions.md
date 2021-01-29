@@ -24,6 +24,7 @@ In diesem Dokument werden die einzelnen Cloud-Functions erläutert. Die Erkläru
 * [checkIfCurrentUserIsAdmin({ })](#checkifcurrentuserisadmin-)
 * [getAllHalls({_\<sublevel\>_})](#getallhallssublevel)
 * [addHall({name, width, rows})](#addhallname-width-rows)
+* [getAllRowTypes({})]()
 
 ## Cloud-Functions-Verzeichnis
 ### database-getDocumentByID({id})
