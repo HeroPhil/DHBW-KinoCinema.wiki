@@ -565,6 +565,46 @@ async function getAllHalls() {
 }
 ```
 
+
+### addHall({name, width, rows})
+
+* **Funktionsbeschreibung:**
+Fügt einen neuen Kinosaal hinzu.
+
+* **Parameterbeschreibung:**
+Die Funktion erhält ein Objekt mit drei Feldern.
+Der Parameter `name` gibt die Bezeichnung des neues Saales als String an. Zum Beispiel "Kino 3".
+Der Parameter `width` gibt die Breite des neues Saales als Nummer an.
+Der Parameter `rows` beschreibt die Reihen des neuen Saals als Array. Das Array muss Objekte mit den Feldern `count` und `id` haben. Pro Element im Array werden also `count`-mal die Reihen mit dem Typ der `id` angefügt. So niedriger der Index des Objektes im Array desto näher an der Leinwand ist die Reihe.
+
+* **Verwendung im Frontend:**
+```
+async function getAllHalls() {
+    const name = "Kino 3";
+    const width = 8;
+    const rows = [
+        {
+            id: 123,
+            count: 4
+        },
+        {
+            id: 456,
+            count: 5
+        }
+    ];
+    const param = {
+        name: name,
+        width: width,
+        rows: rows
+    };
+
+    let newHall = await functions.httpsCallable('database-addHall')(param);
+
+    console.log(newHall);
+}
+```
+
+
 ***
 
 Template:
