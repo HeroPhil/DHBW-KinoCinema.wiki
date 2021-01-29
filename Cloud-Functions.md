@@ -18,7 +18,7 @@ In diesem Dokument werden die einzelnen Cloud-Functions erläutert. Die Erkläru
 * [database-updateMovie({id, newData: { }})](#database-updatemovieid-newdata--)
 * [database-addScreening({movie, hall, price, startTime, _\<repetitions\>_, _\<increments\>_})](#database-addscreeningmovie-hall-price-starttime-repetitions-increments)
 * [database-updateScreening(id, newData: {_\<movie\>_, _\<hall\>_, _\<price\>_, _\<startTime\>_})](#database-updatescreeningid-newdata-movie-hall-price--starttime)
-* [database-getInformationOfCurrentUser({ })](#database-getinformationofcurrentuser)
+* [database-getInformationOfCurrentUser({ })](#database-getinformationofcurrentuser-)
 * [database-updateInformationOfCurrentUser({newData: {_\<city\>_, _\<displayName\>_, _\<firstName\>_, _\<lastName\>_, _\<phone\>_, _\<primaryAddress\>_, _\<secondaryAddress\>_, _\<zipCode\>_}})](#database-updateinformationofcurrentusernewdata-city-displayname-firstname-lastname-phone-primaryaddress-secondaryaddress-zipcode)
 * [database-promoteUserToAdminByID({id})](#database-promoteusertoadminbyidid)
 * [database-degradeAdminToUserByID({id})](#database-degradeusertouserbyidid)
