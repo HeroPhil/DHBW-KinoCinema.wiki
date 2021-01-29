@@ -599,11 +599,31 @@ async function getAllHalls() {
         rows: rows
     };
 
-    let newHall = await functions.httpsCallable('database-addHall')(param);
+    let rowTypes = await functions.httpsCallable('database-getAllRowTypes')({});
 
-    console.log(newHall);
+    console.log(rowTypes);
 }
 ```
+
+
+### getAllRowTypes({})
+
+* **Funktionsbeschreibung:**
+Mit der `getAllRowTypes({})` Funktion können alle Sitzreihentypen abgefragt werden.
+
+* **Parameterbeschreibung:**
+keine.
+
+* **Verwendung im Frontend:**
+```
+async function getAllRowTypes() {
+
+    let halls = await functions.httpsCallable('database-getAllHalls')(param);
+
+    console.log(halls);
+}
+```
+
 
 
 ***
