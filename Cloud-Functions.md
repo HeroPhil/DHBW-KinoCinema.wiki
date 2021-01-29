@@ -21,7 +21,7 @@ In diesem Dokument werden die einzelnen Cloud-Functions erläutert. Die Erkläru
 * [database-getInformationOfCurrentUser({ })](#database-getinformationofcurrentuser-)
 * [database-updateInformationOfCurrentUser({newData: {_\<city\>_, _\<displayName\>_, _\<firstName\>_, _\<lastName\>_, _\<phone\>_, _\<primaryAddress\>_, _\<secondaryAddress\>_, _\<zipCode\>_}})](#database-updateinformationofcurrentusernewdata-city-displayname-firstname-lastname-phone-primaryaddress-secondaryaddress-zipcode)
 * [database-promoteUserToAdminByID({id})](#database-promoteusertoadminbyidid)
-* [database-degradeAdminToUserByID({id})](#database-degradeusertouserbyidid)
+* [database-degradeAdminToUserByID({id})](#database-degradeadmintouserbyidid)
 * [database-checkIfCurrentUserIsAdmin({ })](#database-checkifcurrentuserisadmin-)
 * [database-getAllHalls({_\<sublevel\>_})](#database-getallhallssublevel)
 * [database-addHall({name, width, rows})](#database-addhallname-width-rows)
@@ -528,22 +528,22 @@ async function promoteUserToAdminByID() {
 ```
 
 
-### database-degradeUserToUserByID({id})
+### database-degradeAdminToUserByID({id})
 
 * **Funktionsbeschreibung:**
-Mit der `degradeUserToUserByID({id})` Funktion kann ein Admin einen anderen Admin in der Datenbank zum einfachen User degradieren.
+Mit der `degradeAdminToUserByID({id})` Funktion kann ein Admin einen anderen Admin in der Datenbank zum einfachen User degradieren.
 
 * **Parameterbeschreibung:**
 Als Parameter wird ein Objekt mit der `id` mitgegeben.
 
 * **Verwendung im Frontend:**
 ```
-async function degradeUserToUserByID() {
+async function degradeAdminToUserByID() {
     const param = {
         id: "KN0XXAwejfb5zcTinAYGrGFI2"
     };
 
-    let user = await functions.httpsCallable('database-degradeUserToUserByID')(param);
+    let user = await functions.httpsCallable('database-degradeAdminToUserByID')(param);
 
     console.log(user);
 } 
