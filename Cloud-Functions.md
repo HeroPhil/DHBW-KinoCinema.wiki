@@ -30,7 +30,7 @@ In diesem Dokument werden die einzelnen Cloud-Functions erläutert. Die Erkläru
 Mit der `getDocumentByID({id})` Funktion können einzelne Dokumente aus der Datenbank abgefragt werden.
 
 * **Parameterbeschreibung:**
-Als Parameter wird ein Objekt mitgegeben. Dieses Objekt beinhaltet den Datenbankpfad. Dieser kann über die Web-Konsole oder das [Datenmodell in der Dokumentation](https://github.com/HeroPhil/DHBW-KinoCinema/wiki/Data-model) eingesehen werden. 
+Als Parameter wird ein Objekt mitgegeben. Dieses Objekt beinhaltet den Datenbankpfad. Dieser kann über die Web-Konsole oder das [Datenmodell in der Dokumentation](https://github.com/HeroPhil/DHBW-KinoCinema/wiki/Datamodel-ERD) eingesehen werden. 
 > Im Folgenden sind die wichtigsten Pfade aufgelistet:
 > * Die Filme liegen unter `/live/events/movies/{movie_id}`
 > * Die Vorstellungen liegen unter `/live/events/screenings/{screening_id}`
