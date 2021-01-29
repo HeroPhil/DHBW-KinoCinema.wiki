@@ -43,7 +43,7 @@ function getName() {
     const sample_id = "/live/sample/path/id";
     const param = {id: sample_id};
 
-    firebase.functions().httpsCallable('database-getDocumentByID')(param)
+    functions.httpsCallable('database-getDocumentByID')(param)
     .then(result => {
         console.log(result.data);
         eingabeData.value = result.data.name;
@@ -72,7 +72,7 @@ async function addName() {
         }
     };
 
-    await firebase.functions().httpsCallable('database-setDocumentByID')(param);
+    await functions.httpsCallable('database-setDocumentByID')(param);
 }
 ```
 
@@ -95,7 +95,7 @@ async function updateName() {
             name: sampleData
         }
     };
-    await firebase.functions().httpsCallable('database-updateDocumentByID')(param);
+    await functions.httpsCallable('database-updateDocumentByID')(param);
 }
 ```
 
@@ -114,7 +114,7 @@ async function getMovies() {
 
     ausgabeP.innerHTML = "";
 
-    let movies = await firebase.functions().httpsCallable('database-getAllMovies')({ });
+    let movies = await functions.httpsCallable('database-getAllMovies')({ });
     console.log(movies);
 
     let ausgabeString = "";
@@ -133,7 +133,7 @@ async function getMovies() {
 Mit der `getMovieByID({id})` Funktion kann ein Film über eine bestimmte `id` abgefragt werden.  
 
 * **Parameterbeschreibung:**
-Als Parameter wird ein Objekt mitgegeben. Im Objekt muss die id des Films mitgegeben werden.
+Als Parameter wird ein Objekt mitgegeben. Im Objekt muss die id des Filmes es mitgegeben werden.
 
 * **Verwendung im Frontend:**
 ```
@@ -141,7 +141,7 @@ async function getOneMovie() {
     const sample_id = "2q0KTjjgsK2RNRg65OX6";
     const param = {id: sample_id};
 
-    firebase.functions().httpsCallable('database-getMovieByID')(param)
+    functions.httpsCallable('database-getMovieByID')(param)
         .then(result => {
             console.log(result.data);
         })
@@ -163,7 +163,7 @@ async function getTopMovies() {
     const sampleAmount = 3;
     const param = {amount: sampleAmount};
 
-    let movies = await firebase.functions().httpsCallable('database-getTopMovies')(param);
+    let movies = await functions.httpsCallable('database-getTopMovies')(param);
 
     console.log(movies);
 
@@ -182,7 +182,7 @@ async function getTopMovies() {
 Mit der `getAllScreenings({<since>, <sublevel>})` Funktion können alle Vorstellungen abgefragt werden.
 
 * **Parameterbeschreibung:**
-Als Parameter wird ein Objekt mitgegeben. Im Objekt können hierbei zwei Werte mitgeben. Diese sind beide **optional** und werden wenn nicht anders übergeben mit dem Wert 0 verarbeitet. Der `sublevel` Parameter ermöglicht die Abfrage der Referenzen in einem Vorstellungs-Objekt. Der Integer gibt die `sublevel` an, die ebenfalls abgefragt werden sollen. So lassen sich beispielsweise direkt Informationen über den Film, der in einer Vorstellung referenziert wird, ermitteln. Der `since` Parameter ermöglicht die Abfrage von Vorstellungen seit einem bestimmten Zeitpunkt. Standardmäßig werden alle Vorstellungen seit dem 1. Jan. 1970 00:00 (UTC) abgefragt, da dieser Zeitpunkt den Wert 0 im `since` Parameter darstellt. Für den jetzigen Zeitpunkt sind die Millisekunden seit diesem Zeitpunkt (1. Jan. 1970) anzugeben. Ein entsprechendes Beispiel hierfür kann dem folgenden Stichpunkt entnommen werden.
+Als Parameter wird ein Objekt mitgegeben. Im Objekt können hierbei zwei Werte mitgeben. Diese sind beide **optional** und werden, wenn nicht anders übergeben mit dem Wert 0 verarbeitet. Der `sublevel` Parameter ermöglicht die Abfrage der Referenzen in einem Vorstellungs-Objekt. Der Integer gibt die `sublevel` an, die ebenfalls abgefragt werden sollen. So lassen sich beispielsweise direkt Informationen über den Film, der in einer Vorstellung referenziert wird, ermitteln. Der `since` Parameter ermöglicht die Abfrage von Vorstellungen seit einem bestimmten Zeitpunkt. Standardmäßig werden alle Vorstellungen seit dem 1. Jan. 1970 00:00 (UTC) abgefragt, da dieser Zeitpunkt den Wert 0 im `since` Parameter darstellt. Für den jetzigen Zeitpunkt sind die Millisekunden seit diesem Zeitpunkt (1. Jan. 1970) anzugeben. Ein entsprechendes Beispiel hierfür kann dem folgenden Stichpunkt entnommen werden.
 
 * **Verwendung im Frontend:**
 ```
@@ -194,7 +194,7 @@ async function getAllScreenings() {
         since: date
     };
 
-    let screenings = await firebase.functions().httpsCallable('database-getAllScreenings')(param);
+    let screenings = await functions.httpsCallable('database-getAllScreenings')(param);
 
     console.log(screenings);
 }
@@ -207,7 +207,7 @@ Mit der `getScreeningsOfMovieByID({id, <since>, <until>, <sublevel>})` Funktion 
 
 * **Parameterbeschreibung:**
 Als Parameter wird ein Objekt mitgegeben. Im Objekt muss die `id` eines Films mitgegeben werden.
-Als weitere Parameter können im Objekt zwei Werte mitgeben. Diese sind beide **optional** und werden wenn nicht anders übergeben mit dem Wert 0 verarbeitet. Der `sublevel` Parameter ermöglicht die Abfrage der Referenzen in einem Vorstellungs-Objekt. Der Integer gibt die `sublevel` an, die ebenfalls abgefragt werden sollen. So lassen sich beispielsweise direkt Informationen über den Film, der in einer Vorstellung referenziert wird, ermitteln. Der `since` Parameter ermöglicht die Abfrage von Vorstellungen seit einem bestimmten Zeitpunkt. Standardmäßig werden alle Vorstellungen seit dem 1. Jan. 1970 00:00 (UTC) abgefragt, da dieser Zeitpunkt den Wert 0 im `since` Parameter darstellt. Der `until` Parameter gibt den Zeitpunkt bis wann die Veranstaltungen beginnen. Für den jetzigen Zeitpunkt sind die Millisekunden seit diesem Zeitpunkt (1. Jan. 1970) anzugeben. Ein entsprechendes Beispiel hierfür kann dem folgenden Stichpunkt entnommen werden.
+Als weitere Parameter können im Objekt zwei Werte mitgeben. Diese sind beide **optional** und werden, wenn nicht anders übergeben mit dem Wert 0 verarbeitet. Der `sublevel` Parameter ermöglicht die Abfrage der Referenzen in einem Vorstellungs-Objekt. Der Integer gibt die `sublevel` an, die ebenfalls abgefragt werden sollen. So lassen sich beispielsweise direkt Informationen über den Film, der in einer Vorstellung referenziert wird, ermitteln. Der `since` Parameter ermöglicht die Abfrage von Vorstellungen seit einem bestimmten Zeitpunkt. Standardmäßig werden alle Vorstellungen seit dem 1. Jan. 1970 00:00 (UTC) abgefragt, da dieser Zeitpunkt den Wert 0 im `since` Parameter darstellt. Der `until` Parameter gibt den Zeitpunkt bis wann die Veranstaltungen beginnen. Für den jetzigen Zeitpunkt sind die Millisekunden seit diesem Zeitpunkt (1. Jan. 1970) anzugeben. Ein entsprechendes Beispiel hierfür kann dem folgenden Stichpunkt entnommen werden.
 
 * **Verwendung im Frontend:**
 ```
@@ -221,7 +221,7 @@ async function getScreeningsOfMovie() {
         since: date
     };
 
-    let screenings = await firebase.functions().httpsCallable('database-getScreeningsOfMovieByID')(param);
+    let screenings = await functions.httpsCallable('database-getScreeningsOfMovieByID')(param);
 
     console.log(screenings);
 } 
@@ -278,7 +278,7 @@ async function getMoviesByCategory() {
         amount : amount
     };
 
-    let movies = await firebase.functions().httpsCallable('database-getMoviesByCategory')(param);
+    let movies = await functions.httpsCallable('database-getMoviesByCategory')(param);
 
     console.log(movies);
 } 
@@ -302,7 +302,7 @@ async function getTicketsOfCurrentUser() {
         amount: amount
     };
 
-    let tickets = await firebase.functions().httpsCallable('database-getTicketsOfCurrentUser')(param);
+    let tickets = await functions.httpsCallable('database-getTicketsOfCurrentUser')(param);
 
     console.log(tickets);
 } 
@@ -323,7 +323,7 @@ async function getTicketByID() {
         id: "kM6uzhzTc2KPVWSsY0yD"
     };
 
-    let ticket = await firebase.functions().httpsCallable('database-getTicketByID')(param);
+    let ticket = await functions.httpsCallable('database-getTicketByID')(param);
 
     console.log(ticket);
 } 
@@ -348,7 +348,7 @@ async function createTicket() {
         seat: 3
     };
 
-    let ticket = await firebase.functions().httpsCallable('database-createTicket')(param);
+    let ticket = await functions.httpsCallable('database-createTicket')(param);
 
     console.log(ticket);
 } 
@@ -361,7 +361,7 @@ async function createTicket() {
 Mit der `addMovie({category, <cover>, description, duration, name, priority})` Funktion kann ein neuer Film in der Datenbank angelegt werden.
 
 * **Parameterbeschreibung:**
-Als Parameter wird ein Objekt mitgegeben. Im Objekt müssen folgende Felder angegegeben werden: `category`, `cover` (also der Link zum Bucket mit dem Filmposter, optional), `description`, `duration` (Spieldauer des Film als Integer), `name`, `priority` (Ranking des Films zwischen 0 und 100)
+Als Parameter wird ein Objekt mitgegeben. Im Objekt müssen folgende Felder angegeben werden: `category`, `cover` (also der Link zum Bucket mit dem Filmposter, optional), `description`, `duration` (Spieldauer des Filmes als Integer), `name`, `priority` (Ranking des Filmes zwischen 0 und 100)
 
 * **Verwendung im Frontend:**
 ```
@@ -374,7 +374,7 @@ async function addMovie() {
         priority: 54
     };
 
-    let movie = await firebase.functions().httpsCallable('database-addMovie')(param);
+    let movie = await functions.httpsCallable('database-addMovie')(param);
 
     console.log(movie);
 } 
@@ -387,7 +387,7 @@ async function addMovie() {
 Mit der `updateMovie({id, newData: { }})` Funktion kann ein bestehender Film in der Datenbank bearbeitet werden.
 
 * **Parameterbeschreibung:**
-Als Parameter wird ein Objekt mitgegeben. Im Objekt müssen die `id` des Film und alle Änderungen (Änderungen als Objekt) `newData` mitgegeben werden.
+Als Parameter wird ein Objekt mitgegeben. Im Objekt müssen die `id` des Filmes und alle Änderungen (Änderungen als Objekt) `newData` mitgegeben werden.
 
 * **Verwendung im Frontend:**
 ```
@@ -397,11 +397,11 @@ async function updateMovie() {
         newData: {
             description: "Der Film hat jetzt auch Outtakes",
             duration: 111,
-            name: "Länger Film"
+            name: "Längerer Film"
         }
     };
 
-    let movie = await firebase.functions().httpsCallable('database-updateMovie')(param);
+    let movie = await functions.httpsCallable('database-updateMovie')(param);
 
     console.log(movie);
 } 
@@ -428,7 +428,7 @@ async function addScreening() {
         increments: 60*60*24*7
     };
 
-    let screening = await firebase.functions().httpsCallable('database-addScreening')(param);
+    let screening = await functions.httpsCallable('database-addScreening')(param);
 
     console.log(screening);
 }
@@ -454,7 +454,7 @@ async function updateScreening() {
         }
     };
 
-    let screening = await firebase.functions().httpsCallable('database-updateScreening')(param);
+    let screening = await functions.httpsCallable('database-updateScreening')(param);
 
     console.log(screening);
 } 
@@ -472,7 +472,7 @@ Diese Funktion benötigt ein leeres Objekt als Parameter.
 * **Verwendung im Frontend:**
 ```
 async function getInformationOfCurrentUser() {
-    let user = await firebase.functions().httpsCallable('database-getInformationOfCurrentUser')({});
+    let user = await functions.httpsCallable('database-getInformationOfCurrentUser')({});
     console.log(user);
 } 
 ```
@@ -496,7 +496,7 @@ async function updateInformationOfCurrentUser() {
         }
     };
 
-    let user = await firebase.functions().httpsCallable('database-updateInformationOfCurrentUser')(param);
+    let user = await functions.httpsCallable('database-updateInformationOfCurrentUser')(param);
 
     console.log(user);
 } 
@@ -518,7 +518,7 @@ async function promoteUserToAdminByID() {
         id: "KN0XXAwejfb5zcTinAYGrGFI2"
     };
 
-    let user = await firebase.functions().httpsCallable('database-promoteUserToAdminByID')(param);
+    let user = await functions.httpsCallable('database-promoteUserToAdminByID')(param);
 
     console.log(user);
 } 
@@ -536,7 +536,7 @@ Als Parameter wird ein leeres Objekt mitgegeben.
 * **Verwendung im Frontend:**
 ```
 async function checkIfCurrentUserIsAdmin() {
-    let user = await firebase.functions().httpsCallable('database-checkIfCurrentUserIsAdmin')({ });
+    let user = await functions.httpsCallable('database-checkIfCurrentUserIsAdmin')({ });
 
     console.log(user);
 } 
@@ -549,7 +549,7 @@ async function checkIfCurrentUserIsAdmin() {
 Mit der `getAllHalls({<sublevel>})` Funktion können alle Vorstellungsräume abgefragt werden.
 
 * **Parameterbeschreibung:**
-Als Parameter wird ein Objekt mitgegeben. Im Objekt kann ein Wert mitgeben werden. Dieser ist **optional** und wird wenn nicht anders übergeben mit dem Wert 0 verarbeitet. Der `sublevel` Parameter ermöglicht die Abfrage der Referenzen in einem Hall-Objekt. Der Integer gibt die `sublevel` an, die ebenfalls abgefragt werden sollen. So lassen sich beispielsweise direkt Informationen über die Reihen des Raumes mit abgefragen. Ein entsprechendes Beispiel hierfür kann dem folgenden Stichpunkt entnommen werden.
+Als Parameter wird ein Objekt mitgegeben. Im Objekt kann ein Wert mitgeben werden. Dieser ist **optional** und wird, wenn nicht anders übergeben mit dem Wert 0 verarbeitet. Der `sublevel` Parameter ermöglicht die Abfrage der Referenzen in einem Hall-Objekt. Der Integer gibt die `sublevel` an, die ebenfalls abgefragt werden sollen. So lassen sich beispielsweise direkt Informationen über die Reihen des Raumes mit abfragen. Ein entsprechendes Beispiel hierfür kann dem folgenden Stichpunkt entnommen werden.
 
 * **Verwendung im Frontend:**
 ```
@@ -559,7 +559,7 @@ async function getAllHalls() {
         sublevel: sampleSublevel
     };
 
-    let halls = await firebase.functions().httpsCallable('database-getAllHalls')(param);
+    let halls = await functions.httpsCallable('database-getAllHalls')(param);
 
     console.log(halls);
 }
