@@ -302,9 +302,9 @@ async function getTicketsOfCurrentUser() {
         amount: amount
     };
 
-    let movies = await firebase.functions().httpsCallable('database-getTicketsOfCurrentUser')(param);
+    let tickets = await firebase.functions().httpsCallable('database-getTicketsOfCurrentUser')(param);
 
-    console.log(movies);
+    console.log(tickets);
 } 
 ```
 
