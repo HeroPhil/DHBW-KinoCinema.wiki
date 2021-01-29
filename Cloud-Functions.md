@@ -21,10 +21,11 @@ In diesem Dokument werden die einzelnen Cloud-Functions erläutert. Die Erkläru
 * [getInformationOfCurrentUser({ })](#getinformationofcurrentuser)
 * [updateInformationOfCurrentUser({newData: {_\<city\>_, _\<displayName\>_, _\<firstName\>_, _\<lastName\>_, _\<phone\>_, _\<primaryAddress\>_, _\<secondaryAddress\>_, _\<zipCode\>_}})](#updateinformationofcurrentusernewdata-city-displayname-firstname-lastname-phone-primaryaddress-secondaryaddress-zipcode)
 * [promoteUserToAdminByID({id})](#promoteusertoadminbyidid)
+* [degradeAdminToUserByID({id})](#degradeusertouserbyidid)
 * [checkIfCurrentUserIsAdmin({ })](#checkifcurrentuserisadmin-)
 * [getAllHalls({_\<sublevel\>_})](#getallhallssublevel)
 * [addHall({name, width, rows})](#addhallname-width-rows)
-* [getAllRowTypes({})](#getallrowtypes)
+* [getAllRowTypes({ })](#getallrowtypes-)
 
 ## Cloud-Functions-Verzeichnis
 ### database-getDocumentByID({id})
@@ -527,6 +528,28 @@ async function promoteUserToAdminByID() {
 ```
 
 
+### degradeUserToUserByID({id})
+
+* **Funktionsbeschreibung:**
+Mit der `degradeUserToUserByID({id})` Funktion kann ein Admin einen anderen Admin in der Datenbank zum einfachen User degradieren.
+
+* **Parameterbeschreibung:**
+Als Parameter wird ein Objekt mit der `id` mitgegeben.
+
+* **Verwendung im Frontend:**
+```
+async function degradeUserToUserByID() {
+    const param = {
+        id: "KN0XXAwejfb5zcTinAYGrGFI2"
+    };
+
+    let user = await functions.httpsCallable('database-degradeUserToUserByID')(param);
+
+    console.log(user);
+} 
+```
+
+
 ### checkIfCurrentUserIsAdmin({ })
 
 * **Funktionsbeschreibung:**
@@ -607,24 +630,23 @@ async function getAllHalls() {
 ```
 
 
-### getAllRowTypes({})
+### getAllRowTypes({ })
 
 * **Funktionsbeschreibung:**
-Mit der `getAllRowTypes({})` Funktion können alle Sitzreihentypen abgefragt werden.
+Mit der `getAllRowTypes({ })` Funktion können alle Sitzreihentypen abgefragt werden.
 
 * **Parameterbeschreibung:**
-keine.
+Als Parameter wird ein leeres Objekt mitgegeben.
 
 * **Verwendung im Frontend:**
 ```
 async function getAllRowTypes() {
 
-    let halls = await functions.httpsCallable('database-getAllHalls')(param);
+    let rowTypes = await functions.httpsCallable('database-getAllRowTypes')(param);
 
-    console.log(halls);
+    console.log(rowTypes);
 }
 ```
-
 
 
 ***
