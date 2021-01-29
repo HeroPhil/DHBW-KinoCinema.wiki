@@ -203,7 +203,7 @@ async function getAllScreenings() {
 }
 ```
 
-### getScreeningsOfMovieByID({id, _\<since\>_, _\<until\>_, _\<sublevel\>_})
+### database-getScreeningsOfMovieByID({id, _\<since\>_, _\<until\>_, _\<sublevel\>_})
 
 * **Funktionsbeschreibung:**
 Mit der `getScreeningsOfMovieByID({id, <since>, <until>, <sublevel>})` Funktion können alle Vorstellungen eines bestimmten Films abgefragt werden.
@@ -230,7 +230,7 @@ async function getScreeningsOfMovie() {
 } 
 ```
 
-### getBookedSeatsByScreeningID({id})
+### database-getBookedSeatsByScreeningID({id})
 
 * **Funktionsbeschreibung:**
 Mit der `getBookedSeatsByScreeningID({id})` Funktion können die gebuchten Tickets einer Vorstellung abgefragt werden.
@@ -262,7 +262,7 @@ Die Datenstruktur der response sieht also wie folgt aus:
 Im oberen Beispiel findet die Vorstellung in einem Saal mit 4 Reihen und 3 Sitzen pro Reihe statt. Das erste Subarray ist die erste Reihe (von der Leinwand aus). Folglich sind 5 Plätze belegt (Reihe 1 Sitz 3, Reihe 3 Sitz 1, Reihe 3 Sitz 2, Reihe 3 Sitz 3, Reihe 4 Sitz 3).
 
 
-### getMoviesByCategory({category, _\<amount\>_})
+### database-getMoviesByCategory({category, _\<amount\>_})
 
 * **Funktionsbeschreibung:**
 Mit der `getMoviesByCategory({category, <amount>})` Funktion können Filme einer Kategorie abgefragt werden.
@@ -288,7 +288,7 @@ async function getMoviesByCategory() {
 ```
 
 
-### getTicketsOfCurrentUser({_\<amount\>_, _\<orderByAttribute\>_, _\<order\>_, _\<sublevel\>_})
+### database-getTicketsOfCurrentUser({_\<amount\>_, _\<orderByAttribute\>_, _\<order\>_, _\<sublevel\>_})
 
 * **Funktionsbeschreibung:**
 Mit der `getTicketsOfCurrentUser({<amount>, <orderByAttribute>, <order>, <sublevel>})` Funktion können Tickets des aktuellen Nutzers abgefragt werden.
@@ -311,7 +311,7 @@ async function getTicketsOfCurrentUser() {
 } 
 ```
 
-### getTicketByID({id, _\<sublevel\>_})
+### database-getTicketByID({id, _\<sublevel\>_})
 
 * **Funktionsbeschreibung:**
 Mit der `getTicketByID({id, <sublevel>})` Funktion kann ein Ticket über eine `id` abgefragt werden.
@@ -333,7 +333,7 @@ async function getTicketByID() {
 ```
 
 
-### createTicket({screening, row, seat})
+### database-createTicket({screening, row, seat})
 
 * **Funktionsbeschreibung:**
 Mit der `createTicket({screening, row, seat})` Funktion kann ein Ticket gebucht werden.
@@ -358,7 +358,7 @@ async function createTicket() {
 ```
 
 
-### addMovie({category, _\<cover\>_, description, duration, name, priority})
+### database-addMovie({category, _\<cover\>_, description, duration, name, priority})
 
 * **Funktionsbeschreibung:**
 Mit der `addMovie({category, <cover>, description, duration, name, priority})` Funktion kann ein neuer Film in der Datenbank angelegt werden.
@@ -384,7 +384,7 @@ async function addMovie() {
 ```
 
 
-### updateMovie({id, newData: { }})
+### database-updateMovie({id, newData: { }})
 
 * **Funktionsbeschreibung:**
 Mit der `updateMovie({id, newData: { }})` Funktion kann ein bestehender Film in der Datenbank bearbeitet werden.
@@ -411,7 +411,7 @@ async function updateMovie() {
 ```
 
 
-### addScreening({movie, hall, price, startTime, _\<repetitions\>_, _\<increments\>_}) 
+### database-addScreening({movie, hall, price, startTime, _\<repetitions\>_, _\<increments\>_}) 
 
 * **Funktionsbeschreibung:**
 Mit der `addScreening({movie, hall, price, startTime, <repetitions>, <increments>}) ` Funktion kann ein Screening für einen bestehenden Film erstellt werden.
@@ -438,7 +438,7 @@ async function addScreening() {
 ```
 
 
-### updateScreening({id, newData: {_\<movie\>_, _\<hall\>_, _\<price\>_,  _\<startTime\>_}})
+### database-updateScreening({id, newData: {_\<movie\>_, _\<hall\>_, _\<price\>_,  _\<startTime\>_}})
 
 * **Funktionsbeschreibung:**
 Mit der `updateScreening({id, newData: {<movie>, <hall>, <price>,  <startTime>}})` Funktion kann ein bestehendes Screening in der Datenbank bearbeitet werden.
@@ -464,7 +464,7 @@ async function updateScreening() {
 ```
 
 
-### getInformationOfCurrentUser({ })
+### database-getInformationOfCurrentUser({ })
 
 * **Funktionsbeschreibung:**
 Mit der `getInformationOfCurrentUser({ })` Funktion kann ein bestehender Nutzer aus der Datenbank ausgelesen werden.
@@ -481,7 +481,7 @@ async function getInformationOfCurrentUser() {
 ```
 
 
-### updateInformationOfCurrentUser({newData: {_\<city\>_, _\<displayName\>_, _\<firstName\>_, _\<lastName\>_, _\<phone\>_, _\<primaryAddress\>_, _\<secondaryAddress\>_, _\<zipCode\>_}})
+### database-updateInformationOfCurrentUser({newData: {_\<city\>_, _\<displayName\>_, _\<firstName\>_, _\<lastName\>_, _\<phone\>_, _\<primaryAddress\>_, _\<secondaryAddress\>_, _\<zipCode\>_}})
 
 * **Funktionsbeschreibung:**
 Mit der `updateInformationOfCurrentUser({newData: {<city>, <displayName>, <firstName>, <lastName>, <phone>, <primaryAddress>, <secondaryAddress>, <zipCode>}})` Funktion kann ein bestehender Nutzer in der Datenbank bearbeitet werden.
@@ -506,7 +506,7 @@ async function updateInformationOfCurrentUser() {
 ```
 
 
-### promoteUserToAdminByID({id})
+### database-promoteUserToAdminByID({id})
 
 * **Funktionsbeschreibung:**
 Mit der `promoteUserToAdminByID({id})` Funktion kann ein Admin einen anderen Nutzer in der Datenbank zum Admin erklären.
@@ -528,7 +528,7 @@ async function promoteUserToAdminByID() {
 ```
 
 
-### degradeUserToUserByID({id})
+### database-degradeUserToUserByID({id})
 
 * **Funktionsbeschreibung:**
 Mit der `degradeUserToUserByID({id})` Funktion kann ein Admin einen anderen Admin in der Datenbank zum einfachen User degradieren.
@@ -550,7 +550,7 @@ async function degradeUserToUserByID() {
 ```
 
 
-### checkIfCurrentUserIsAdmin({ })
+### database-checkIfCurrentUserIsAdmin({ })
 
 * **Funktionsbeschreibung:**
 Mit der `checkIfCurrentUserIsAdmin({ })` Funktion kann getestet werden ob der angemeldete Nutzer Admin-Operationen ausführen kann.
@@ -568,7 +568,7 @@ async function checkIfCurrentUserIsAdmin() {
 ```
 
 
-### getAllHalls({_\<sublevel\>_})
+### database-getAllHalls({_\<sublevel\>_})
 
 * **Funktionsbeschreibung:**
 Mit der `getAllHalls({<sublevel>})` Funktion können alle Vorstellungsräume abgefragt werden.
@@ -591,7 +591,7 @@ async function getAllHalls() {
 ```
 
 
-### addHall({name, width, rows})
+### database-addHall({name, width, rows})
 
 * **Funktionsbeschreibung:**
 Fügt einen neuen Kinosaal hinzu.
@@ -630,7 +630,7 @@ async function getAllHalls() {
 ```
 
 
-### getAllRowTypes({ })
+### database-getAllRowTypes({ })
 
 * **Funktionsbeschreibung:**
 Mit der `getAllRowTypes({ })` Funktion können alle Sitzreihentypen abgefragt werden.
