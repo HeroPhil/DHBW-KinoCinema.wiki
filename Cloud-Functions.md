@@ -604,7 +604,7 @@ Der Parameter `rows` beschreibt die Reihen des neuen Saals als Array. Das Array 
 
 * **Verwendung im Frontend:**
 ```
-async function getAllHalls() {
+async function addHall() {
     const name = "Kino 3";
     const width = 8;
     const rows = [
