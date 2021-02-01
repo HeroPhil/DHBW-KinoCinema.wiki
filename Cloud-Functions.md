@@ -609,11 +609,11 @@ async function getAllHalls() {
     const width = 8;
     const rows = [
         {
-            id: 123,
+            id: "FUK07mCFAQJ9cB8iRzLy",
             count: 4
         },
         {
-            id: 456,
+            id: "b2XavROfh9b6GLjiQu33",
             count: 5
         }
     ];
@@ -623,9 +623,9 @@ async function getAllHalls() {
         rows: rows
     };
 
-    let rowTypes = await functions.httpsCallable('database-getAllRowTypes')({});
+    let hall = await functions.httpsCallable('database-addHall')(param);
 
-    console.log(rowTypes);
+    console.log(hall);
 }
 ```
 
@@ -642,7 +642,7 @@ Als Parameter wird ein leeres Objekt mitgegeben.
 ```
 async function getAllRowTypes() {
 
-    let rowTypes = await functions.httpsCallable('database-getAllRowTypes')(param);
+    let rowTypes = await functions.httpsCallable('database-getAllRowTypes')({});
 
     console.log(rowTypes);
 }
