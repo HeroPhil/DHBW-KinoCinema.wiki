@@ -80,9 +80,15 @@
         },
         "sync": {
             "screenings": {
-                "${screening_id}" : {
-                #####
+                "${screening_id}": {
+                    "${row}": {
+                        "${seat}": {
+                            "executionId": String,
+                            "timestamp": number
+                        }
+                    }
                 }
+            }
         }
     }
 }
