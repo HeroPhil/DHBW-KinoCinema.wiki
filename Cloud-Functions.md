@@ -26,6 +26,7 @@ In diesem Dokument werden die einzelnen Cloud-Functions erläutert. Die Erkläru
 * [database-getAllHalls({_\<sublevel\>_})](#database-getallhallssublevel)
 * [database-addHall({name, width, rows})](#database-addhallname-width-rows)
 * [database-getAllRowTypes({ })](#database-getallrowtypes-)
+* [database-getAllCategories({ })](#database-getAllCategories-)
 
 ## Cloud-Functions-Verzeichnis
 ### database-getDocumentByID({id})
@@ -594,7 +595,7 @@ async function getAllHalls() {
 ### database-addHall({name, width, rows})
 
 * **Funktionsbeschreibung:**
-Fügt einen neuen Kinosaal hinzu.
+Mit der `addHall({name, width, rows})` Funktion können neue Vorstellungsräume hinzugefügt werden.
 
 * **Parameterbeschreibung:**
 Die Funktion erhält ein Objekt mit drei Feldern.
@@ -649,17 +650,20 @@ async function getAllRowTypes() {
 ```
 
 
-***
-
-Template:
-
-### 
+### database-getAllCategories({ })
 
 * **Funktionsbeschreibung:**
+Mit der `getAllCategories({ })` Funktion kann die Menge aller Kategorien, die Filme in unserer Datenbank besitzen, abgefragt werden.
 
 * **Parameterbeschreibung:**
+Als Parameter wird ein leeres Objekt mitgegeben.
 
 * **Verwendung im Frontend:**
 ```
+async function getAllCategories() {
 
+    let categories = await functions.httpsCallable('database-getAllCategories')({});
+
+    console.log(categories );
+}
 ```
