@@ -1,4 +1,4 @@
-In diesem Dokument werden die einzelnen (internen) Errors erläutert.
+In diesem Dokument werden die einzelnen (internen) Errors erläutert. Diese werden teilweise direkt über das Frontend ausgegeben.
 
 ## Table of contents
 * [Error-Throwing](#Error-Throwing)
