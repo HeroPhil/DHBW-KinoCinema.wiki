@@ -11,7 +11,7 @@ In diesem Dokument werden die einzelnen Cloud-Functions erläutert. Die Erkläru
 * [database-getTicketsOfCurrentUser({_\<amount\>_, _\<orderByAttribute\>_, _\<order\>_, _\<sublevel\>_})](#database-getticketsofcurrentuseramount-orderbyattribute-order-sublevel)
 * [database-getTicketByID({id, _\<sublevel\>_})](#database-getticketbyidid-sublevel)
 * [database-createTicket({screening, row, seat})](#database-createticketscreening-row-seat)
-* [database-addMovie({category, _\<cover\>_, description, duration, name, priority})](#database-addmoviecategory-cover-description-duration-name-priority)
+* [database-addMovie({categories[], _\<cover\>_, description, duration, name, priority})](#database-addmoviecategories-cover-description-duration-name-priority)
 * [database-updateMovie({id, newData: { }})](#database-updatemovieid-newdata--)
 * [database-addScreening({movie, hall, price, startTime, _\<repetitions\>_, _\<increments\>_})](#database-addscreeningmovie-hall-price-starttime-repetitions-increments)
 * [database-updateScreening(id, newData: {_\<movie\>_, _\<hall\>_, _\<price\>_, _\<startTime\>_})](#database-updatescreeningid-newdata-movie-hall-price--starttime)
@@ -282,19 +282,19 @@ async function createTicket() {
 ```
 
 
-### database-addMovie({category, _\<cover\>_, description, duration, name, priority})
+### database-addMovie({categories[], _\<cover\>_, description, duration, name, priority})
 
 * **Funktionsbeschreibung:**
-Mit der `addMovie({category, <cover>, description, duration, name, priority})` Funktion kann ein neuer Film in der Datenbank angelegt werden.
+Mit der `addMovie({categories[], <cover>, description, duration, name, priority})` Funktion kann ein neuer Film in der Datenbank angelegt werden.
 
 * **Parameterbeschreibung:**
-Als Parameter wird ein Objekt mitgegeben. Im Objekt müssen folgende Felder angegeben werden: `category`, `cover` (also der Link zum Bucket mit dem Filmposter, optional), `description`, `duration` (Spieldauer des Filmes als Integer), `name`, `priority` (Ranking des Filmes zwischen 0 und 100)
+Als Parameter wird ein Objekt mitgegeben. Im Objekt müssen folgende Felder angegeben werden: `categories[]` (Ein String[] mit allen Kategorien des Films), `cover` (also der Link zum Bucket mit dem Filmposter, optional), `description`, `duration` (Spieldauer des Filmes als Integer), `name`, `priority` (Ranking des Filmes zwischen 0 und 100)
 
 * **Verwendung im Frontend:**
 ```
 async function addMovie() {
     const param = {
-        category: "Abenteuer",
+        categories: ["Abenteuer","Action"],
         description: "Hier ausführliche Beschreibung einfügen",
         duration: 98,
         name: "Langer Film mit schlechten Bewertungen",
