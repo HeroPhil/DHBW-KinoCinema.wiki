@@ -12,7 +12,7 @@ In diesem Dokument werden die einzelnen Cloud-Functions erläutert. Die Erkläru
 * [database-getTicketByID({id, _\<sublevel\>_})](#database-getticketbyidid-sublevel)
 * [database-createTicket({screening, row, seat})](#database-createticketscreening-row-seat)
 * [database-addMovie({categories[], _\<cover\>_, description, duration, name, priority})](#database-addmoviecategories-cover-description-duration-name-priority)
-* [database-updateMovie({id, newData: { }})](#database-updatemovieid-newdata--)
+* [database-updateMovie({id, newData: {_\<categories[]\>_, _\<cover\>_, _\<description\>_, _\<duration\>_, _\<name\>_, _\<priority\>_}})](#database-updatemovieid-newdata-categories-cover-description-duration-name-priority)
 * [database-addScreening({movie, hall, price, startTime, _\<repetitions\>_, _\<increments\>_})](#database-addscreeningmovie-hall-price-starttime-repetitions-increments)
 * [database-updateScreening(id, newData: {_\<movie\>_, _\<hall\>_, _\<price\>_, _\<startTime\>_})](#database-updatescreeningid-newdata-movie-hall-price--starttime)
 * [database-getInformationOfCurrentUser({ })](#database-getinformationofcurrentuser-)
@@ -308,10 +308,10 @@ async function addMovie() {
 ```
 
 
-### database-updateMovie({id, newData: { }})
+### database-updateMovie({id, newData: {_\<categories[]\>_, _\<cover\>_, _\<description\>_, _\<duration\>_, _\<name\>_, _\<priority\>_}})
 
 * **Funktionsbeschreibung:**
-Mit der `updateMovie({id, newData: { }})` Funktion kann ein bestehender Film in der Datenbank bearbeitet werden.
+Mit der `updateMovie({id, newData: {<categories[]>, <cover>, <description>, <duration>, <name>, <priority>}})` Funktion kann ein bestehender Film in der Datenbank bearbeitet werden.
 
 * **Parameterbeschreibung:**
 Als Parameter wird ein Objekt mitgegeben. Im Objekt müssen die `id` des Filmes und alle Änderungen (Änderungen als Objekt) `newData` mitgegeben werden.
