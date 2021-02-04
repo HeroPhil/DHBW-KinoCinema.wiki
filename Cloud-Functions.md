@@ -1,9 +1,6 @@
 In diesem Dokument werden die einzelnen Cloud-Functions erläutert. Die Erklärungen sollten dabei eine Funktionsbeschreibung, eine Parameterbeschreibung und die Verwendung im Frondend umfassen.
 
 ## Table of contents
-* [database-getDocuments({id})](#database-getdocumentbyidid)
-* [database-setDocumentByID({id, data{}})](#database-setdocumentbyidid-data)
-* [database-updateDocumentByID({id, data{}})](#database-getallmovies)
 * [database-getAllMovies({ })](#database-getallmovies-)
 * [database-getMovieByID({id})](#database-getmoviebyidid)
 * [database-getTopMovies({amount})](#database-gettopmoviesamount)
@@ -29,80 +26,6 @@ In diesem Dokument werden die einzelnen Cloud-Functions erläutert. Die Erkläru
 * [database-getAllCategories({ })](#database-getAllCategories-)
 
 ## Cloud-Functions-Verzeichnis
-### database-getDocumentByID({id})
-* **Funktionsbeschreibung:**
-Mit der `getDocumentByID({id})` Funktion können einzelne Dokumente aus der Datenbank abgefragt werden.
-
-* **Parameterbeschreibung:**
-Als Parameter wird ein Objekt mitgegeben. Dieses Objekt beinhaltet den Datenbankpfad. Dieser kann über die Web-Konsole oder das [Datenmodell in der Dokumentation](https://github.com/HeroPhil/DHBW-KinoCinema/wiki/Datamodel-ERD) eingesehen werden. 
-> Im Folgenden sind die wichtigsten Pfade aufgelistet:
-> * Die Filme liegen unter `/live/events/movies/{movie_id}`
-> * Die Vorstellungen liegen unter `/live/events/screenings/{screening_id}`
-> * Die Säle liegen unter `/live/infastructure/halls/{hall_id}`
-> * Die Sitzreihentypen liegen unter `/live/infastructure/rowtypes/{rowtype_id}`
-
-* **Verwendung im Frontend:**
-```
-function getName() {
-    const sample_id = "/live/sample/path/id";
-    const param = {id: sample_id};
-
-    functions.httpsCallable('database-getDocumentByID')(param)
-    .then(result => {
-        console.log(result.data);
-        eingabeData.value = result.data.name;
-    })
-    .catch((error) => {console.error(error)});
-}
-```
-
-### database-setDocumentByID({id, data{}})
-
-* **Funktionsbeschreibung:**
-Mit der `database-setDocumentByID({id, data{}})` Funktion können Dokumente in der Datenbank beschrieben werden.
-
-* **Parameterbeschreibung:**
-Als Parameter wird ein Objekt mitgegeben. Im Objekt müssen der Pfad, an dem die Daten eingefügt werden sollen, und der Datensatz mitgegeben werden.
-
-* **Verwendung im Frontend:**
-```
-async function addName() {
-    const samplePath = "/live/sample/path/id";
-    const sampleData = "sampleName";
-    const param = {
-        id: samplePath,
-        data: {
-            name: sampleData
-        }
-    };
-
-    await functions.httpsCallable('database-setDocumentByID')(param);
-}
-```
-
-### database-updateDocumentByID({id, data{}})
-
-* **Funktionsbeschreibung:**
-Mit der `database-updateDocumentByID({id, data{}})` Funktion können Dokumente in der Datenbank überschrieben / geupdatet werden.
-
-* **Parameterbeschreibung:**
-Als Parameter wird ein Objekt mitgegeben. Im Objekt müssen der Pfad, an dem die Daten eingefügt werden sollen, und der Datensatz mitgegeben werden.
-
-* **Verwendung im Frontend:**
-```
-async function updateName() {
-    const samplePath = "/live/sample/path/id";
-    const sampleData = "sampleName";
-    const param = {
-        id: samplePath,
-        data: {
-            name: sampleData
-        }
-    };
-    await functions.httpsCallable('database-updateDocumentByID')(param);
-}
-```
-
 ### database-getAllMovies({ })
 
 * **Funktionsbeschreibung:**
