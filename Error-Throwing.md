@@ -19,7 +19,7 @@ In diesem Dokument werden die einzelnen (internen) Errors erläutert. Diese werd
 
 
 ## Error-Throwing
-Wenn ein Error auftritt wird dieser analog zum nachstehenden Schema zurückgegeben. Im Frontend kann folglich immer getestet werden ob data.error existiert und den Error anschließend behandeln.
+Wenn ein Error auftritt, wird dieser analog zum nachstehenden Schema zurückgegeben. Im Frontend kann folglich immer getestet werden ob data.error existiert und der Error anschließend behandelt werden.
 ```
 {
      data: {
@@ -44,13 +44,13 @@ Es wurde eine `hallID` übergeben, für die in der Datenbank kein Saal hinterleg
 Es wurde eine `ticketID` übergeben, für die in der Datenbank kein Ticket hinterlegt ist.
 
 ### No movie was passed to the function!
-Obwohl die Funktion eine `movieID` benötigt wurde keine übergeben.
+Obwohl die Funktion eine `movieID` benötigt, wurde keine übergeben.
 
 ### No screening was passed to the function!
-Obwohl die Funktion eine `screeningID` benötigt wurde keine übergeben.
+Obwohl die Funktion eine `screeningID` benötigt, wurde keine übergeben.
 
 ### No user was passed to the function!
-Obwohl die Funktion eine `userID` benötigt wurde keine übergeben.
+Obwohl die Funktion eine `userID` benötigt, wurde keine übergeben.
 
 ### Ticket is already taken!
 Dieses Ticket ist bereits in der Datenbank hinterlegt und kann nicht mehr gebucht werden.
