@@ -9,7 +9,7 @@
             "movies": {
                 "${movie_id}": {
                     "description": String,
-                    "category": String,
+                    "categories": String[],
                     "duration": number,
                     "name": String,
                     "priority": number,
@@ -30,15 +30,21 @@
                     "row": number,
                     "screening": ${screening_id},
                     "seat": number,
-                    "user": ${user_id}
+                    "user": ${user_id},
+                    "price": number
                 }
-            }
+            },
+            "movieCategories": String[]
         },
         "infrastructure": {
             "halls": {
                 "${hall_id}": {
                     "name": String,
                     "rows": [
+                        {
+                             "count": number,
+                             "type": ${rowtype_id}
+                        },
                         {
                              "count": number,
                              "type": ${rowtype_id}
@@ -56,7 +62,7 @@
         },
         "users" : {
             "customers": {
-                "${customer_id}" : {
+                "${customer_id}": {
                     "city": String,
                     "displayName": String,
                     "email": String,
@@ -64,8 +70,12 @@
                     "phone": String,
                     "primaryAddress": String,
                     "secondaryAddress": String,
-                    "firstName": String
+                    "firstName": String,
+                    "zipCode": number
                 }
+            },
+            "admins": {
+                "${customer_id}": {}
             }
         },
         "sync": {
