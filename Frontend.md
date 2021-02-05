@@ -148,7 +148,11 @@ Dasselbe passiert für einen Sitz mit dem Typ **withspecialneeds**. Ist ein Sitz
 **Location:** /account/*
 **Attributbeschreibung:** Die Funktion ist parameterlos.
 
+## Confirmation-Page
 
+## Icons:
+
+## Info-Page
 
 ## Movie-Page
 
@@ -172,3 +176,5 @@ Dasselbe passiert für einen Sitz mit dem Typ **withspecialneeds**. Ist ein Sitz
 **Funktionsbeschreibung:** Die Funktion bekommt einen Minutenwert und gibt einem diesen als String zurück. Sollte der Minutenwert kleiner als 10 sein wird eine führende 0 eingefügt. Um das gängige Uhrenformat zu wahren.
 **Location:** /movie/*
 **Attributbeschreibung:** Die Funktion erwartet einen Minutenwert als Integer.
+
+## Search-Page
