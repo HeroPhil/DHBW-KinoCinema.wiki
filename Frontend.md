@@ -2,15 +2,15 @@
 
 ## Struktur
 Die für die Webseite notwendigen Dateien liegen im "public" Ordner. Innerhalb von diesem sind die einzelnen Seiten in respektive Unterordner sortiert damit eine übersichtliche Struktur herrscht. In einem solchen Unterordner befinden sich jeweils eine html, css und javascript datei speziell für die jeweilige Seite. Zusätzlich zu diesen existieren im "public" Ordner globale .css und .js Dateien, welche auf allen/den meisten Seiten eingebunden werden, mit dem ziel Redundanzen zu vermeiden.
-* **account**: Anmelde-Maske
-* **admin**: Seite zum hinzufügen von Inhalten durch den Administrator der Seite
+* **[account](#Account-Page)**: Anmelde-Maske
+* **[admin](#Admin-Page)**: Seite zum hinzufügen von Inhalten durch den Administrator der Seite
 * **[booking](#Booking-Page)**: Ticketbuchung
-* **confirmation**: Buchungsbestätigung
-* **icons**: verwendete Icons, svg, png
-* **index**: Startseite unserer Website, wichtige Filme im Rondell andere nach Kategorie sortiert
-* **info**: Allgemeine Informationen zu unserem Kino
-* **movie**: Informationen zu einem Film
-* **search**: Filmsuche
+* **[confirmation](#confirmation)**: Buchungsbestätigung
+* **[icons](#Icons-Page)**: verwendete Icons, svg, png
+* **[index](#Index-Page)**: Startseite unserer Website, wichtige Filme im Rondell andere nach Kategorie sortiert
+* **[info](#Info-Page)**: Allgemeine Informationen zu unserem Kino
+* **[movie](#Movie-Page)**: Informationen zu einem Film
+* **[search](#Search-Page)**: Filmsuche
 * **snippets**: Grundgerüst für den Aufbau einer Seite
 * **user**: Profilseite
 * **global.js**: Öfter verwendete Methoden
@@ -54,6 +54,8 @@ function endLoading(){
 }
 ```
 ## Global.css
+
+## Admin-Page
 
 ## Booking-Page
 Die Booking-Page besteht aus den drei verschiedenen Sektionen (Drop-Down-Menüs) Platzauswahl, Zahlung, Zusammenfassung. Auf dieser Seite wird die Buchung eines Tickets durchgeführt, weshalb hier am meisten Logik hinter steckt.
