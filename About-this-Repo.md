@@ -1,5 +1,5 @@
 # Github
-Dieses Github hostet das Git Repository für das Kinoticket-Buchungssystem der Gruppe Karotten-Kamarden des DHBW Mannheim Kurses WWI19SEB - Fallstudie.
+Dieses Github hostet das Git Repository für das Kinoticket-Buchungssystem der Gruppe Karotten-Kameraden des DHBW Mannheim Kurses WWI19SEB - Fallstudie.
 Es dient neben der Versionskontrolle auch der Dokumentation der Software (dieses Wiki), sowie dem Projektmanagement (Kanban-board). Außerdem sorgt eine CICD Pipeline für automatisierte Tests und Deployments.
 
 ## Wiki
@@ -40,7 +40,7 @@ Die Pipeline besteht aus 4 Jobs, je 2 pro Front-/Backend. Jeder Job beginnt mit 
 #### Backend
 * test_backend
   * ESLint (Prüfung aller .ts Dateien auf Form)
-  * mocha (Ausführung aller unittests)
+  * mocha (Ausführung aller Unit-Tests)
 * build_and_deploy_backend
   * TSC (kompilieren aller .ts Dateien in .js Dateien)
   * firebase deploy functions (deployen aller functions)
