@@ -14,7 +14,7 @@ Die für die Webseite notwendigen Dateien liegen im "public" Ordner. Innerhalb v
 * **snippets**: Grundgerüst für den Aufbau einer Seite
 * **user**: Profilseite
 * **global.js**: Öfter verwendete Methoden
-* **gloabal.css**: Grunddesign + öfter verwendete Designs
+* **global.css**: Grunddesign + öfter verwendete Designs
 
 ## Html Snippets
 Neben der erwähnten Unterordner-"public"-Struktur für css und js, existiert ein zusätzlicher Ordner "snippets" in dem html Ausschnitte gelagert sind, welche auf den anderen Seiten importiert werden. Dazu zählen beispielsweise die NavigationBar und der Header, welche auf allen Seiten existieren und zur Vermeidung von Redundanz in "snippets" ausgelagert sind.
@@ -58,6 +58,21 @@ function endLoading(){
 ## Account-Page
 
 ## Admin-Page
+
+### Verwendete Backend-Methoden:
+* addMovie()
+* getAllMovies()
+* getAllHalls()
+* getAllRowTypes()
+* getMovieById()
+* getScreeningsOfById()
+* updateScreening()
+* updateMovie()
+* addScreening()
+* addHall()
+* promoteUserToAdminById()
+* degradeAdminToUserById()
+=> Backend-Dependency : 12
 
 ## Booking-Page
 Die Booking-Page besteht aus den drei verschiedenen Sektionen (Drop-Down-Menüs) Platzauswahl, Zahlung, Zusammenfassung. Auf dieser Seite wird die Buchung eines Tickets durchgeführt, weshalb hier am meisten Logik hinter steckt.
