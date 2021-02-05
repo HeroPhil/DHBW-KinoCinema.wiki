@@ -147,6 +147,11 @@ Dasselbe passiert für einen Sitz mit dem Typ **withspecialneeds**. Ist ein Sitz
 **Funktionsbeschreibung:** Die Funktion logt mittels auf der Seite angegebenen Daten(E-Mail und Passwort) den User in das Kinosystem ein.
 **Location:** /account/*
 **Attributbeschreibung:** Die Funktion ist parameterlos.
+
+
+
+## Movie-Page
+
 #### addScreeningDataToArray(day, data)
 **Funktionsbeschreibung:** Die Funktion fügt aus dem Backend erhaltene Informationen, über die Vorführung eines Filmes, in ein speziel für den Tag der Vorführung bereitgestelltes Array ein.
 **Location:** /movie/*
