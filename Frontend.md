@@ -55,6 +55,8 @@ function endLoading(){
 ```
 ## Global.css
 
+## Account-Page
+
 ## Admin-Page
 
 ## Booking-Page
