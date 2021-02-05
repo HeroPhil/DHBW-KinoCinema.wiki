@@ -12,7 +12,7 @@ Das Backend besteht aus zwei Grund-Verzeichnissen. Das `/src` und das `/test`-Ve
     * [screenings.ts](#screeningsts)
     * [tickets.ts](#ticketsts)
     * [users.ts](#usersts)
-  * [/logic](#/src/logic)
+  * [/logic](#srclogic)
     * [auth.ts](#authts)
     * [row.ts](#rowts)
     * [screenings.ts](#screeningsts)
