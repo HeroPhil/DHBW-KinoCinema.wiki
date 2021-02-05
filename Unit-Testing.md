@@ -2,7 +2,7 @@
 
 Zur Verbesserung der Software qualität sind Methoden mit logischen Algorithmen im Backend durch Unit-Tests abgesichert.
 Unter `functions/test` finden sich in der selben Dateistruktur wie die Methoden unter `functions/src` die entsprechenden Tests.
-Bei durchlaufen der [CICD-Pipeline](./About-this-Repo.md#CICD-Pipeline) werden all Backend Tests ausgeführt.
+Bei durchlaufen der [CICD-Pipeline](https://github.com/HeroPhil/DHBW-KinoCinema/wiki/About-this-Repo#cicd-pipline) werden all Backend Tests ausgeführt.
 
 ## Framework
 Zur Ausführung der Tests werden die Frameworks `chai` und `mocha` verwendet.
