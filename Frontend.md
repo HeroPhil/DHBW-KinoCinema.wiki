@@ -92,6 +92,14 @@ Des Weiteren kann man eine alternative Lieferadresse angeben oder die Zahlungsme
 Die Rechnungsadresse ist im Gegensatz zur Lieferadresse und zur Zahlungsmethode (dynamisch) fest in HTML eingebettet. 
 >Hier fehlt noch was
 ### Zusammenfassung
+
+### Verwendete Backend-Methoden:
+* getInformationOfCurrentUser();
+* createTicket()
+* getBookedSeatsByCreeningId()
+* updateInformationOfCurrentUser()
+* 
+
 ### JavaScript Methoden
 #### loadContent()
 **Funktionsbeschreibung:** Die loadContent() FUnktion ist die erste Funktion die beim erreichen einer Seite ausgeführt wird. Sie fühlt mithilfe von, für die Funktionalität der Seite bereitgestellten Funktionen, die Seite mit Inhalten aus dem Backend oder fügt notwendige dynamische Funktionalitäten ein.
