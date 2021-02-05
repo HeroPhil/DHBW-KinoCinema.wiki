@@ -71,8 +71,8 @@ function endLoading(){
 * addScreening()
 * addHall()
 * promoteUserToAdminById()
-* degradeAdminToUserById()
-=> Backend-Dependency : 12
+* degradeAdminToUserById()  
+=> Backend-Dependency : 12  
 
 ## Booking-Page
 Die Booking-Page besteht aus den drei verschiedenen Sektionen (Drop-Down-Menüs) Platzauswahl, Zahlung, Zusammenfassung. Auf dieser Seite wird die Buchung eines Tickets durchgeführt, weshalb hier am meisten Logik hinter steckt.
