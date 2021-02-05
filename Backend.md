@@ -1,8 +1,8 @@
 # Struktur
 Das Backend besteht aus zwei Grund-Verzeichnissen. Das `/src` und das `/test`-Verzeichnis. Im Folgenden werden die Inhalte dieser Verzeichnisse erläutert.
 
-* [/src](#/src)
-  * [/database](#/src/database)
+* [/src](#src)
+  * [/database](#srcdatabase)
     * [admin.ts](#admints)
     * [basics.ts](#basicsts)
     * [hall.ts](#hallts)
@@ -17,9 +17,9 @@ Das Backend besteht aus zwei Grund-Verzeichnissen. Das `/src` und das `/test`-Ve
     * [row.ts](#rowts)
     * [screenings.ts](#screeningsts)
     * [tickets.ts](#ticketsts)
-* [/test](#/test)
-  * [/database](#/src/database)
-  * [/logic](#/test/logic)
+* [/test](#test)
+  * [/database](#srcdatabase)
+  * [/logic](#testlogic)
 
 ## /src
 In diesem Verzeichnis werden die firebase Umgebungsvariablen initialisiert.
