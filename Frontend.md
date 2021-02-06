@@ -97,7 +97,7 @@ Die Rechnungsadresse ist im Gegensatz zur Lieferadresse und zur Zahlungsmethode 
 * getInformationOfCurrentUser();
 * createTicket()
 * getBookedSeatsByCreeningId()
-* updateInformationOfCurrentUser()
+* updateInformationOfCurrentUser()  
 **Backend-Dependency : 4**
 
 ### JavaScript Methoden
