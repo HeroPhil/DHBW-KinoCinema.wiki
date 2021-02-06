@@ -179,6 +179,8 @@ Die Confirmation-Seite ist für den Abschluss einer Ticketbestellung essentiell.
 * Keine  
 **Backend-Dependency : 0**
 
+### JavaScript Methoden
+
 ## Icons:
 
 ## Info-Page
@@ -191,6 +193,8 @@ Die Movie-Seite ist für eine detaillierte Informationszufuhr über einen einzel
 * getMovieById()
 * getScreeningsOfMovieById()  
 **Backend-Dependency : 2**
+
+### JavaScript Methoden
 
 #### addScreeningDataToArray(day, data)
 **Funktionsbeschreibung:** Die Funktion fügt aus dem Backend erhaltene Informationen, über die Vorführung eines Filmes, in ein speziel für den Tag der Vorführung bereitgestelltes Array ein.  
@@ -219,3 +223,5 @@ Die Search-Seite ist die Bibliothek des Kinosystems. Auf ihr werden alle im aktu
 ### Verwendete Backend-Methoden:
 * getAllMovies()  
 **Backend-Dependency : 1**
+
+### JavaScript Methoden
