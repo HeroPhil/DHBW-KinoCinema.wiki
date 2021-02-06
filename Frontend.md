@@ -5,7 +5,7 @@ Die für die Webseite notwendigen Dateien liegen im "public" Ordner. Innerhalb v
 * **[account](#Account-Page)**: Anmelde-Maske
 * **[admin](#Admin-Page)**: Seite zum hinzufügen von Inhalten durch den Administrator der Seite
 * **[booking](#Booking-Page)**: Ticketbuchung
-* **[confirmation](#confirmation)**: Buchungsbestätigung
+* **[confirmation](#Confirmation-Page)**: Buchungsbestätigung
 * **[icons](#Icons-Page)**: verwendete Icons, svg, png
 * **[index](#Index-Page)**: Startseite unserer Website, wichtige Filme im Rondell andere nach Kategorie sortiert
 * **[info](#Info-Page)**: Allgemeine Informationen zu unserem Kino
