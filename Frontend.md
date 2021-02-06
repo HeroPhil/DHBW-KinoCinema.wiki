@@ -176,7 +176,7 @@ Dasselbe passiert für einen Sitz mit dem Typ **withspecialneeds**. Ist ein Sitz
 Die Confirmation-Seite ist für den Abschluss einer Ticketbestellung essentiell. Auf ihr werden alle gekauften Ticktes angezeigt und der Kunde die Möglichkeit diese als PDF sich herunterzuladen.
 
 ### Verwendete Backend-Methoden:
-* Keine
+* Keine  
 **Backend-Dependency : 0**
 
 ## Icons:
@@ -189,33 +189,33 @@ Die Movie-Seite ist für eine detaillierte Informationszufuhr über einen einzel
 
 ### Verwendete Backend-Methoden:
 * getMovieById()
-* getScreeningsOfMovieById()
+* getScreeningsOfMovieById()  
 **Backend-Dependency : 2**
 
 #### addScreeningDataToArray(day, data)
-**Funktionsbeschreibung:** Die Funktion fügt aus dem Backend erhaltene Informationen, über die Vorführung eines Filmes, in ein speziel für den Tag der Vorführung bereitgestelltes Array ein.
-**Location:** /movie/*
-**Attributbeschreibung:** Die Funktion erwartet einen Tag als Integerwert(0/Sonntag bis 6/Samstag) und eine Referenz auf das Array.
+**Funktionsbeschreibung:** Die Funktion fügt aus dem Backend erhaltene Informationen, über die Vorführung eines Filmes, in ein speziel für den Tag der Vorführung bereitgestelltes Array ein.  
+**Location:** /movie/*  
+**Attributbeschreibung:** Die Funktion erwartet einen Tag als Integerwert(0/Sonntag bis 6/Samstag) und eine Referenz auf das Array.  
 #### addScreeningDataToList(day, row)
-**Funktionsbeschreibung:** Die Funktion fügt die einzelnen Vorstellung als auswählbare Buttons in einen Kalender auf der Seite ein.
-**Location:** /movie/*
-**Attributbeschreibung:** Die Funktion erwartet einen Tag als Integerwert(0/Sonntag bis 6/Samstag) und eine Referenz auf die Zeile der Kalendertabelle.
+**Funktionsbeschreibung:** Die Funktion fügt die einzelnen Vorstellung als auswählbare Buttons in einen Kalender auf der Seite ein.  
+**Location:** /movie/*  
+**Attributbeschreibung:** Die Funktion erwartet einen Tag als Integerwert(0/Sonntag bis 6/Samstag) und eine Referenz auf die Zeile der Kalendertabelle.  
 #### addScreeningToList(dataArray, row)
-**Funktionsbeschreibung:** Die Funktion fügt die einzelnen Vorstellung für einen bestimmten Tag als auswählbare Buttons in einen Kalender auf der Seite ein.
-**Location:** /movie/*
-**Attributbeschreibung:** Die Funktion erwartet eine Referenz auf das Datenarray mit den Informationen und eine Referenz auf die Zeile der Kalendertabelle.
+**Funktionsbeschreibung:** Die Funktion fügt die einzelnen Vorstellung für einen bestimmten Tag als auswählbare Buttons in einen Kalender auf der Seite ein.  
+**Location:** /movie/*  
+**Attributbeschreibung:** Die Funktion erwartet eine Referenz auf das Datenarray mit den Informationen und eine Referenz auf die Zeile der Kalendertabelle.  
 #### analyzeRadioInput()
-**Funktionsbeschreibung:** Die Funktion wird beim drücken des Buchenknopfs ausgeführt. Sie überprüft welche Vorstellung vom Kunden für die Buchung ausgewählt wurde und leitet diesen auf die dafür vorgesehene Buchungsseite weiter.
-**Location:** /movie/*
-**Attributbeschreibung:** Die Funktion ist parameterlos.
+**Funktionsbeschreibung:** Die Funktion wird beim drücken des Buchenknopfs ausgeführt. Sie überprüft welche Vorstellung vom Kunden für die Buchung ausgewählt wurde und leitet diesen auf die dafür vorgesehene Buchungsseite weiter.  
+**Location:** /movie/*  
+**Attributbeschreibung:** Die Funktion ist parameterlos.  
 #### checkForCorrectMinuteWriting(timeStamp)
-**Funktionsbeschreibung:** Die Funktion bekommt einen Minutenwert und gibt einem diesen als String zurück. Sollte der Minutenwert kleiner als 10 sein wird eine führende 0 eingefügt. Um das gängige Uhrenformat zu wahren.
-**Location:** /movie/*
-**Attributbeschreibung:** Die Funktion erwartet einen Minutenwert als Integer.
+**Funktionsbeschreibung:** Die Funktion bekommt einen Minutenwert und gibt einem diesen als String zurück. Sollte der Minutenwert kleiner als 10 sein wird eine führende 0 eingefügt. Um das gängige Uhrenformat zu wahren.  
+**Location:** /movie/*  
+**Attributbeschreibung:** Die Funktion erwartet einen Minutenwert als Integer.  
 
 ## Search-Page
 Die Search-Seite ist die Bibliothek des Kinosystems. Auf ihr werden alle im aktuellen Portfolio enthaltenen Filme angezeigt. Diese können entweder nach Name oder Rating sortiert werden. Desweiteren kann nach bestimmten Filmen gesucht, werden und direkt auf die detailliertere Informationen zurückgegriffen werden.
 
 ### Verwendete Backend-Methoden:
-* getAllMovies()
+* getAllMovies()  
 **Backend-Dependency : 1**
