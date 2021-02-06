@@ -181,6 +181,47 @@ Die Confirmation-Seite ist für den Abschluss einer Ticketbestellung essentiell.
 
 ### JavaScript Methoden
 
+#### loadQRCodes()
+**Funktionsbeschreibung:** Die Funktion erstellt für jedes einzelne gebuchte Ticket einen eigenen QRCode.  
+**Location:** /confirmation/*  
+**Parameterbeschreibung:** Die Funktion erwartet keine Parameter. 
+
+#### loadTicketsWithQRCode()
+**Funktionsbeschreibung:** Die Funktion erstellt für jedes einzelne gebuchte Ticket ein eigenes HTML Objekt, welche die Ticket physisch auf dem Bildschirm anzeigt.  
+**Location:** /confirmation/*  
+**Parameterbeschreibung:** Die Funktion erwartet keine Parameter. 
+
+#### createTicket(title, hall, row, seat, date, price value)
+**Funktionsbeschreibung:** Die Funktion erstellt ein HTML Objekt zur Visualisierung des Tickets.  
+**Location:** /confirmation/*  
+**Parameterbeschreibung:** Die FUnktion erwartet den Titel des Films als String, den Namen des Kinosaals als String, die Reihe als Integer, den Sitz als Integer, das Datum als fertig formatierten String und eine Value für den QRCode als String.  
+
+#### createQRCode(element, textValue)
+**Funktionsbeschreibung:** Die Funktion erstellt einen QRCode.  
+**Location:** /confirmation/*  
+**Parameterbeschreibung:** Die Funktion erwartet ein HTML Element, an das der QRCode angehangen werden soll und eine TextValue, welche als QRCode ausgedrückt werden soll als String.    
+
+#### printAndSaveTicket()
+**Funktionsbeschreibung:** Die Funktion erstellt die PDF mit den gebuchten Tickets und downloadet diese auf den Rechner des Clients.  
+**Location:** /confirmation/*  
+**Parameterbeschreibung:** Die Funktion erwartet keine Parameter.  
+
+#### initializePDF(pdfDocument)
+**Funktionsbeschreibung:** Die Funktion konfiguriert ein PDF-Document auf Standardwerte, wie Schriftgröße, Schriftfarbe, etc.  
+**Location:** /confirmation/*  
+**Parameterbeschreibung:** Die Funktion erwartet eine PDF-Document als Parameter.  
+
+#### createPDF()
+**Funktionsbeschreibung:** Die Funktion erzeugt ein PDF-Dokument mit den gebuchten Tickets als Inhalt.  
+**Location:** /confirmation/*  
+**Parameterbeschreibung:** Die Funktion erwartet keine Parameter.  
+
+#### addTicketsToPDF(pdfDocument)
+**Funktionsbeschreibung:** Die Funktion fügt alle gebuchten Tickets in die PDF als Bilder ein.  
+**Location:** /confirmation/*  
+**Parameterbeschreibung:** Die Funktion erwartet das PDF-Dokuemnt, in welches die Bilder sollen, als Parameter.  
+
+
 ## Icons:
 
 ## Info-Page
