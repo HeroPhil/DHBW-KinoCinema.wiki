@@ -173,11 +173,24 @@ Dasselbe passiert für einen Sitz mit dem Typ **withspecialneeds**. Ist ein Sitz
 
 ## Confirmation-Page
 
+Die Confirmation-Seite ist für den Abschluss einer Ticketbestellung essentiell. Auf ihr werden alle gekauften Ticktes angezeigt und der Kunde die Möglichkeit diese als PDF sich herunterzuladen.
+
+### Verwendete Backend-Methoden:
+* Keine
+**Backend-Dependency : 0**
+
 ## Icons:
 
 ## Info-Page
 
 ## Movie-Page
+
+Die Movie-Seite ist für eine detaillierte Informationszufuhr über einen einzelnen Film gedacht. Desweiteren werden auf ihr eine Liste von anstehenden Vorführungen für die nächsten sieben Tage, für den Film, angezeigt.
+
+### Verwendete Backend-Methoden:
+* getMovieById()
+* getScreeningsOfMovieById()
+**Backend-Dependency : 2**
 
 #### addScreeningDataToArray(day, data)
 **Funktionsbeschreibung:** Die Funktion fügt aus dem Backend erhaltene Informationen, über die Vorführung eines Filmes, in ein speziel für den Tag der Vorführung bereitgestelltes Array ein.
@@ -201,3 +214,8 @@ Dasselbe passiert für einen Sitz mit dem Typ **withspecialneeds**. Ist ein Sitz
 **Attributbeschreibung:** Die Funktion erwartet einen Minutenwert als Integer.
 
 ## Search-Page
+Die Search-Seite ist die Bibliothek des Kinosystems. Auf ihr werden alle im aktuellen Portfolio enthaltenen Filme angezeigt. Diese können entweder nach Name oder Rating sortiert werden. Desweiteren kann nach bestimmten Filmen gesucht, werden und direkt auf die detailliertere Informationen zurückgegriffen werden.
+
+### Verwendete Backend-Methoden:
+* getAllMovies()
+**Backend-Dependency : 1**
