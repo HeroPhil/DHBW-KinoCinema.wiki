@@ -58,6 +58,7 @@ function endLoading(){
 Diese beiden Methoden sogen dafür, dass auf jeder Seite geprüft werden kann, ob der momentane User der Seite eingeloggt ist oder nicht. Sollte ein User eingeloggt sein so verändert sich die Farbe des Icons im Menü. Diese Farbveränderung soll dem user klarmachen, ob er tatsächlich noch eingeloggt ist.
 
 # Global.css
+In der Global.css werden 
 
 # Account-Page
 
