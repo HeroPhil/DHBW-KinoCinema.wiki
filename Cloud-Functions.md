@@ -35,7 +35,7 @@ Mit der `database-getAllMovies({ })` Funktion kann der gesamte Datenbestand an F
 Es wird ein leeres Objekt als Parameter übergeben.
 
 * **Verwendung im Frontend:**
-```
+```javascript
 async function getMovies() {
     let ausgabeP = document.getElementById("ausgabe");
 
@@ -63,7 +63,7 @@ Mit der `getMovieByID({id})` Funktion kann ein Film über eine bestimmte `id` ab
 Als Parameter wird ein Objekt mitgegeben. Im Objekt muss die id des Filmes es mitgegeben werden.
 
 * **Verwendung im Frontend:**
-```
+```javascript
 async function getOneMovie() {
     const sample_id = "2q0KTjjgsK2RNRg65OX6";
     const param = {id: sample_id};
@@ -85,7 +85,7 @@ Mit der `getTopMovies({amount})` Funktion kann eine bestimmte Anzahl an Filmen m
 Als Parameter wird ein Objekt mitgegeben. Im Objekt muss ein Integer mitgegeben werden. Eine Zahl als String ist auch möglich, da der Parameter anschließend als Integer geparsed wird. Der Parameter gibt an wie viele Filme man erhalten möchte. Hierbei handelt es sich dann um die n höchstbewerteten Filme in der Datenbank.
 
 * **Verwendung im Frontend:**
-```
+```javascript
 async function getTopMovies() {
     const sampleAmount = 3;
     const param = {amount: sampleAmount};
@@ -112,7 +112,7 @@ Mit der `getAllScreenings({<since>, <sublevel>})` Funktion können alle Vorstell
 Als Parameter wird ein Objekt mitgegeben. Im Objekt können hierbei zwei Werte mitgeben. Diese sind beide **optional** und werden, wenn nicht anders übergeben mit dem Wert 0 verarbeitet. Der `sublevel` Parameter ermöglicht die Abfrage der Referenzen in einem Vorstellungs-Objekt. Der Integer gibt die `sublevel` an, die ebenfalls abgefragt werden sollen. So lassen sich beispielsweise direkt Informationen über den Film, der in einer Vorstellung referenziert wird, ermitteln. Der `since` Parameter ermöglicht die Abfrage von Vorstellungen seit einem bestimmten Zeitpunkt. Standardmäßig werden alle Vorstellungen seit dem 1. Jan. 1970 00:00 (UTC) abgefragt, da dieser Zeitpunkt den Wert 0 im `since` Parameter darstellt. Für den jetzigen Zeitpunkt sind die Millisekunden seit diesem Zeitpunkt (1. Jan. 1970) anzugeben. Ein entsprechendes Beispiel hierfür kann dem folgenden Stichpunkt entnommen werden.
 
 * **Verwendung im Frontend:**
-```
+```javascript
 async function getAllScreenings() {
     const sampleSublevel = 4;
     const date = Math.floor(Date.now());
@@ -137,7 +137,7 @@ Als Parameter wird ein Objekt mitgegeben. Im Objekt muss die `id` eines Films mi
 Als weitere Parameter können im Objekt zwei Werte mitgeben. Diese sind beide **optional** und werden, wenn nicht anders übergeben mit dem Wert 0 verarbeitet. Der `sublevel` Parameter ermöglicht die Abfrage der Referenzen in einem Vorstellungs-Objekt. Der Integer gibt die `sublevel` an, die ebenfalls abgefragt werden sollen. So lassen sich beispielsweise direkt Informationen über den Film, der in einer Vorstellung referenziert wird, ermitteln. Der `since` Parameter ermöglicht die Abfrage von Vorstellungen seit einem bestimmten Zeitpunkt. Standardmäßig werden alle Vorstellungen seit dem 1. Jan. 1970 00:00 (UTC) abgefragt, da dieser Zeitpunkt den Wert 0 im `since` Parameter darstellt. Der `until` Parameter gibt den Zeitpunkt bis wann die Veranstaltungen beginnen. Für den jetzigen Zeitpunkt sind die Millisekunden seit diesem Zeitpunkt (1. Jan. 1970) anzugeben. Ein entsprechendes Beispiel hierfür kann dem folgenden Stichpunkt entnommen werden.
 
 * **Verwendung im Frontend:**
-```
+```javascript
 async function getScreeningsOfMovie() {
     const sample_id = "2q0KTjjgsK2RNRg65OX6";
     const sampleSublevel = 4;
@@ -163,7 +163,7 @@ Mit der `getBookedSeatsByScreeningID({id})` Funktion können die gebuchten Ticke
 Als Parameter wird ein Objekt mitgegeben. Dieses Objekt beinhaltet als `id` eine Vorstellungsnummer (ScreeningID).
 
 * **Verwendung im Frontend:**
-```
+```javascript
 async function getBookedSeatsByScreeningID() {
     const sample_id = "1amK0ylg8lgUd3Jj44rM";
     const param = {
@@ -180,7 +180,7 @@ async function getBookedSeatsByScreeningID() {
 
 Die Funktion gibt ein Array zurück. In diesem Array liegen Reihen (ebenfalls Arrays). In den Reihen-Arrays sind die einzelnen Sitze als Boolean abgebildet. True bedeutet in diesem Fall, dass bereits ein Ticket für den Sitz existiert. False bedeutet in diesem Fall, dass der Sitz noch frei ist.
 Die Datenstruktur der response sieht also wie folgt aus:
-```
+```javascript
 [[false, false, true],[false, false, false],[true,true,true],[false,false,true]]
 ```
 Im oberen Beispiel findet die Vorstellung in einem Saal mit 4 Reihen und 3 Sitzen pro Reihe statt. Das erste Subarray ist die erste Reihe (von der Leinwand aus). Folglich sind 5 Plätze belegt (Reihe 1 Sitz 3, Reihe 3 Sitz 1, Reihe 3 Sitz 2, Reihe 3 Sitz 3, Reihe 4 Sitz 3).
@@ -196,7 +196,7 @@ Als Parameter wird ein Objekt mitgegeben. Im Objekt muss die `category` der gew�
 Als weiteres Feld kann im Objekt eine Anzahl (limit amount) mitgegeben werden. Dieses Feld ist **optional** und wird, wenn nicht anders übergeben, mit dem Wert 5 verarbeitet.
 
 * **Verwendung im Frontend:**
-```
+```javascript
 async function getMoviesByCategory() {
     const category = "Abenteuer";
     const amount = 3;
@@ -222,7 +222,7 @@ Als Parameter wird ein Objekt mitgegeben. Im Objekt können verschiedene Felder 
 Das gängigste Feld, das angepasst werden kann, wird hier vermutlich das `amount` Feld sein. Dieses Feld wird, wenn nicht anders übergeben, mit dem Wert 99999 verarbeitet.
 
 * **Verwendung im Frontend:**
-```
+```javascript
 async function getTicketsOfCurrentUser() {
     const amount = 10;
     const param = {
@@ -244,7 +244,7 @@ Mit der `getTicketByID({id, <sublevel>})` Funktion kann ein Ticket über eine `i
 Als Parameter wird ein Objekt mitgegeben. Im Objekt muss eine `id` mitgegeben werden. Zusätzlich kann noch das `sublevel` angepasst werden. Der `sublevel` Parameter ist **optional** und standardmäßig mit 3 initialisiert.
 
 * **Verwendung im Frontend:**
-```
+```javascript
 async function getTicketByID() {
     const param = {
         id: "kM6uzhzTc2KPVWSsY0yD"
@@ -267,7 +267,7 @@ Als Parameter wird ein Objekt mitgegeben. Im Objekt muss das `screening` und der
 
 
 * **Verwendung im Frontend:**
-```
+```javascript
 async function createTicket() {
     const param = {
         screening: "1amK0ylg8lgUd3Jj44rM",
@@ -291,7 +291,7 @@ Mit der `addMovie({categories[], <cover>, description, duration, name, priority}
 Als Parameter wird ein Objekt mitgegeben. Im Objekt müssen folgende Felder angegeben werden: `categories[]` (Ein String[] mit allen Kategorien des Films), `cover` (also der Link zum Bucket mit dem Filmposter, optional), `description`, `duration` (Spieldauer des Filmes als Integer), `name`, `priority` (Ranking des Filmes zwischen 0 und 100)
 
 * **Verwendung im Frontend:**
-```
+```javascript
 async function addMovie() {
     const param = {
         categories: ["Abenteuer","Action"],
@@ -317,7 +317,7 @@ Mit der `updateMovie({id, newData: {<categories[]>, <cover>, <description>, <dur
 Als Parameter wird ein Objekt mitgegeben. Im Objekt müssen die `id` des Filmes und alle Änderungen (Änderungen als Objekt) `newData` mitgegeben werden.
 
 * **Verwendung im Frontend:**
-```
+```javascript
 async function updateMovie() {
     const param = {
         id: "2q0KTjjgsK2RNRg65OX6",
@@ -344,7 +344,7 @@ Mit der `addScreening({movie, hall, price, startTime, <repetitions>, <increments
 Als Parameter wird ein Objekt mitgegeben. Im Objekt müssen alle Parameter für ein Screening mitgegeben werden: `movie`, `hall`, `price`, `startTime`. Für wiederholende Screenings können **optional** der `repetitions` (Anzahl der Wiederholungen) und der `increments` (zeitlicher Abstand zwischen zwei Wiederholungen) Parameter mitgegeben werden.
 
 * **Verwendung im Frontend:**
-```
+```javascript
 async function addScreening() {
     const param = {
         movie: "2q0KTjjgsK2RNRg65OX6",
@@ -371,7 +371,7 @@ Mit der `updateScreening({id, newData: {<movie>, <hall>, <price>,  <startTime>}}
 Als Parameter wird ein Objekt mitgegeben. Im Objekt müssen die `id` des Screenings und alle Änderungen (Änderungen als Objekt) `newData` mitgegeben werden.
 
 * **Verwendung im Frontend:**
-```
+```javascript
 async function updateScreening() {
     const param = {
         id: "KTjg65OXjgs2q0K2RNR6",
@@ -397,7 +397,7 @@ Mit der `getInformationOfCurrentUser({ })` Funktion kann ein bestehender Nutzer 
 Diese Funktion benötigt ein leeres Objekt als Parameter.
 
 * **Verwendung im Frontend:**
-```
+```javascript
 async function getInformationOfCurrentUser() {
     let user = await functions.httpsCallable('database-getInformationOfCurrentUser')({});
     console.log(user);
@@ -414,7 +414,7 @@ Mit der `updateInformationOfCurrentUser({newData: {<city>, <displayName>, <first
 Als Parameter wird ein Objekt mitgegeben. Dieses Objekt umfasst das Objekt `newData` mit allen Änderungen. Alle Änderungen sind optional.
 
 * **Verwendung im Frontend:**
-```
+```javascript
 async function updateInformationOfCurrentUser() {
     const param = {
         newData: {
@@ -439,7 +439,7 @@ Mit der `promoteUserToAdminByID({id})` Funktion kann ein Admin einen anderen Nut
 Als Parameter wird ein Objekt mit der `id` mitgegeben.
 
 * **Verwendung im Frontend:**
-```
+```javascript
 async function promoteUserToAdminByID() {
     const param = {
         id: "KN0XXAwejfb5zcTinAYGrGFI2"
@@ -461,7 +461,7 @@ Mit der `degradeAdminToUserByID({id})` Funktion kann ein Admin einen anderen Adm
 Als Parameter wird ein Objekt mit der `id` mitgegeben.
 
 * **Verwendung im Frontend:**
-```
+```javascript
 async function degradeAdminToUserByID() {
     const param = {
         id: "KN0XXAwejfb5zcTinAYGrGFI2"
@@ -483,7 +483,7 @@ Mit der `checkIfCurrentUserIsAdmin({ })` Funktion kann getestet werden ob der an
 Als Parameter wird ein leeres Objekt mitgegeben.
 
 * **Verwendung im Frontend:**
-```
+```javascript
 async function checkIfCurrentUserIsAdmin() {
     let user = await functions.httpsCallable('database-checkIfCurrentUserIsAdmin')({ });
 
@@ -501,7 +501,7 @@ Mit der `getAllHalls({<sublevel>})` Funktion können alle Vorstellungsräume abg
 Als Parameter wird ein Objekt mitgegeben. Im Objekt kann ein Wert mitgeben werden. Dieser ist **optional** und wird, wenn nicht anders übergeben mit dem Wert 0 verarbeitet. Der `sublevel` Parameter ermöglicht die Abfrage der Referenzen in einem Hall-Objekt. Der Integer gibt die `sublevel` an, die ebenfalls abgefragt werden sollen. So lassen sich beispielsweise direkt Informationen über die Reihen des Raumes mit abfragen. Ein entsprechendes Beispiel hierfür kann dem folgenden Stichpunkt entnommen werden.
 
 * **Verwendung im Frontend:**
-```
+```javascript
 async function getAllHalls() {
     const sampleSublevel = 4;
     const param = {
@@ -527,7 +527,7 @@ Der Parameter `width` gibt die Breite des neues Saales als Nummer an.
 Der Parameter `rows` beschreibt die Reihen des neuen Saals als Array. Das Array muss Objekte mit den Feldern `count` und `id` haben. Pro Element im Array werden also `count`-mal die Reihen mit dem Typ der `id` angefügt. So niedriger der Index des Objektes im Array desto näher an der Leinwand ist die Reihe.
 
 * **Verwendung im Frontend:**
-```
+```javascript
 async function addHall() {
     const name = "Kino 3";
     const width = 8;
@@ -563,7 +563,7 @@ Mit der `getAllRowTypes({ })` Funktion können alle Sitzreihentypen abgefragt we
 Als Parameter wird ein leeres Objekt mitgegeben.
 
 * **Verwendung im Frontend:**
-```
+```javascript
 async function getAllRowTypes() {
 
     let rowTypes = await functions.httpsCallable('database-getAllRowTypes')({});
@@ -582,7 +582,7 @@ Mit der `getAllCategories({ })` Funktion kann die Menge aller Kategorien, die Fi
 Als Parameter wird ein leeres Objekt mitgegeben.
 
 * **Verwendung im Frontend:**
-```
+```javascript
 async function getAllCategories() {
 
     let categories = await functions.httpsCallable('database-getAllCategories')({});
