@@ -78,11 +78,18 @@ function endLoading(){
 Mithilfe des "Search" Feldes wird ein Search-Request an die tmdb Datenbank geschickt und der Film mit der höchsten Relevanz in die Eingabe Felder geladen (diese können auch manuell bearbeitet werden). Bei betätigen des "Add Movie" Buttons werden die Eingabe-Felder als Parameter für die <b>addMovie()</b> Funktion genommen und diese aufgerufen.
 
 ### Edit Movie
-Beim Wechsel auf den Edit Movie Reiter werden zunächst die Dropdown Menus geladen; Dafür werden die Funktionen getAllMovies(), getAllHalls() und getAllRowTypes() aufgerufen. Die Dropdown Menus zeigen den Namen an und laden bei Auswahl die korrespondierende ID in das entsprechende Eingabe-Feld. Bei Auswahl eines Movies im Dropdown oder manueller Eingabe einer MovieID wird getMovieById() aufgerufen und die erhaltenen Informationen zur Bearbeitung in die Input Felder geschrieben. Zusätzlich wird getScreeningsOfById() mit der MovieID aufgerufen und die erhaltenen Screenings in der Tabelle dargestellt. 
+Beim Wechsel auf den Edit Movie Reiter werden zunächst die Dropdown Menus geladen; Dafür werden die Funktionen <b>getAllMovies()</b>, <b>getAllHalls()</b> und <b>getAllRowTypes()</b> aufgerufen. Die Dropdown Menus zeigen den Namen an und laden bei Auswahl die korrespondierende ID in das entsprechende Eingabe-Feld.  
+Bei Auswahl eines Movies im Dropdown oder manueller Eingabe einer MovieID wird <b>getMovieById()</b> aufgerufen und die erhaltenen Informationen zur Bearbeitung in die Input Felder geschrieben. Zusätzlich wird <b>getScreeningsOfById()</b> mit der MovieID aufgerufen und die erhaltenen Screenings in der Tabelle dargestellt.  
+Mithilfe des Update Buttons direkt über der Tabelle können einzelne Screenings bearbeitet und upgedated werden, dafür wird die <b>updateScreening()</b> Methode aufgerufen. Mit den Eingabe Feldern über denen zur Bearbeitung können neue Screenings angelegt werde. Besonders interessant sind dabei Repetition und Increment welche die Wiederholungsanzahl und zeitlichen Abstand zwischen den Wiederholungen definieren. Durch betätigen des "ADD" Buttons werden die neuen Screening mit Hilfe der <b>addScreening()<b> Methode angelegt.
+Unabhängig von den Screening können natürlich auch die Informationen des Movies bearbeitet werden mit den oberen Eingabe Feldern. Nach zufriedenstellender Bearbeitung kann mit dem "Update" Button die <b>updateMovie()</b> Methode aufgerufen werden um die Änderungen zu speichern. 
+Movie Cover werden direkt in die Bilder Datenbank geschrieben und bekommen als Namen die ID des Movies, so dass dieser sein Cover zuverlässig als Referenz speichern kann. 
 
 ### Add Hall
+Im Reiter Add Hall kann ein neuer Saal angelegt werden. Dafür muss eine feste Breite definiert werden und eine beliebig lange Liste von Reihen mit einem bestimmten Sitz-Typen. Zur Vereinfachung können Reihen direkt im "Bulk" erzeugt werden durch "Count". Die Liste am rechten Rand zeigt die aktuelle Liste an Reihen und bietet die Option die letzte Reihe wieder zu löschen. Mithilfe von Preview lässt sich eine Vorschau des Saal generieren. Nach Eingabe aller Informationen kann mit dem "ADD Hall" Button die <b>addHall()</b> Methode aufgerufen und der Saal erstellt werden.
 
 ### Edit User Permission
+In diesem Reiter muss eine UserID spezifiziert werden für den User der Bearbeitet werden soll. (Diese kann man nur aus dem BackEnd auslesen)  
+Durch "Promote User to Admin" und "Degrade Admin to User" wird respektiv <b>promoteUserToAdminById()</b> und <b>degradeAdminToUserById()</b> aufgerufen welche Admin Privilegien hinzufügt bzw. wieder entfernt.
 
 ## Booking-Page
 Die Booking-Page besteht aus den drei verschiedenen Sektionen (Drop-Down-Menüs) Platzauswahl, Zahlung, Zusammenfassung. Auf dieser Seite wird die Buchung eines Tickets durchgeführt, weshalb hier am meisten Logik hinter steckt.
