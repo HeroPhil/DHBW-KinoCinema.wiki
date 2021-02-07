@@ -48,6 +48,7 @@ Eine Seite ist in Reihen und Spalten aufgeteilt. Dabei hat eine Reihe 16 Spalten
 Die Account Login-In Seite bietet eine Anmelde-Maske für den Login mit einer klassischen Username Password Kombo. Zusätzlich besteht die Option über den Button "Google" ein Anmeldefenster mit der Google API zu öffnen und sich über dieses anzumelden.  
 Beim Aufrufen der Seite wird geprüft, ob man bereits angemeldet ist, mit Hilfe des firebase.auth().currentUser Objektes, falls ja wird man direkt auf die User-Page weitergeleitet.
 
+***
 # Admin-Page
 
 ## Verwendete Backend-Methoden:
@@ -82,7 +83,7 @@ Im Reiter Add Hall kann ein neuer Saal angelegt werden. Dafür muss eine feste B
 In diesem Reiter muss eine UserID spezifiziert werden für den User der Bearbeitet werden soll. (Diese kann man nur aus dem BackEnd auslesen)  
 Durch "Promote User to Admin" und "Degrade Admin to User" wird respektiv <b>promoteUserToAdminById()</b> und <b>degradeAdminToUserById()</b> aufgerufen welche Admin Privilegien hinzufügt bzw. wieder entfernt.
 
-
+***  
 # Booking-Page
 Die Booking-Page besteht aus den drei verschiedenen Sektionen (Drop-Down-Menüs) Platzauswahl, Zahlung, Zusammenfassung. Auf dieser Seite wird die Buchung eines Tickets durchgeführt, weshalb hier am meisten Logik hinter steckt.
 * In der Sektion Platzauswahl soll zu Beginn der Buchung ein Platz oder mehrere Plätze ausgewählt werden. Dazu befindet sich über der eigentlichen Platzauswahl eine Legende in welchem Status ein Sitz ist und was der jeweilige Sitz für ein Typ ist.
@@ -170,7 +171,7 @@ Ist der USer nicht angemeldet, kann ehr im Buchungsprozess nicht weiter gehen
 **Location:** /account/*
 **Attributbeschreibung:** Die Funktion ist parameterlos.
 
-
+***
 
 # Confirmation-Page
 Die Confirmation-Seite ist für den Abschluss einer Ticketbestellung essentiell. Auf ihr werden alle gekauften Ticktes angezeigt und der Kunde die Möglichkeit diese als PDF sich herunterzuladen.
@@ -221,14 +222,14 @@ Die Confirmation-Seite ist für den Abschluss einer Ticketbestellung essentiell.
 **Location:** /confirmation/*  
 **Parameterbeschreibung:** Die Funktion erwartet das PDF-Dokuemnt, in welches die Bilder sollen, als Parameter.  
 
-
+***
 # Icons:
 Im Icons Ordner liegen die PNGs die wir für das Design unserer Seite benötigen. Dabei handelt es sich zum Beispiel um das Design unserer Sitze oder die Icons in unserem Menü.
-
+***
 # Info-Page
 Auf der Informations-Seite werden allgemeine Informationen zu den Betreibern (uns) und unserm Kino gegeben. Die Seite benötigt keine Backend Funktionen.  
 Der Standort unseres Kinos wird auf einer Google Maps Karte angezeigt. Diese Karte wurde als Iframe mit vordefinierten Koordinaten implementiert. 
-
+***
 # Movie-Page
 
 Die Movie-Seite ist für eine detaillierte Informationszufuhr über einen einzelnen Film gedacht. Des Weiteren werden auf ihr eine Liste von anstehenden Vorführungen für die nächsten sieben Tage, für den Film, angezeigt.
@@ -261,6 +262,7 @@ Die Movie-Seite ist für eine detaillierte Informationszufuhr über einen einzel
 **Location:** /movie/*  
 **Attributbeschreibung:** Die Funktion erwartet einen Minutenwert als Integer.  
 
+***
 # Search-Page
 Die Search-Seite ist die Bibliothek des Kinosystems. Auf ihr werden alle im aktuellen Portfolio enthaltenen Filme angezeigt. Diese können entweder nach Name oder Rating sortiert werden. Desweiteren kann nach bestimmten Filmen gesucht, werden und direkt auf die detailliertere Informationen zurückgegriffen werden.
 
@@ -270,6 +272,7 @@ Die Search-Seite ist die Bibliothek des Kinosystems. Auf ihr werden alle im aktu
 
 ## JavaScript Methoden
 
+***
 # User Page
 
 ## Verwendete BackEnd Methoden
@@ -283,6 +286,7 @@ Die Informationen können manuell bearbeitet werden und mit dem "Update" Button 
 Unter Tickets werden standardmäßig die letzten 5 gebuchten Tickets durch <b>`getTicketsOfCurrentUser`()</b> angezeigt; durch einen Klick auf "All" werden alle Tickets des Nutzer geladen (bis zu einem Limit von 99999).  
 Neben den normalen Funktionalitäten wird <b>`checkIfCurrentUserIsAdmin`()</b> aufgerufen um zu überprüfen ob der aktuelle Nutzer Adminrechte besitzt. Falls ja, wird ein Button angezeigt, welcher die Option bietet auf das Admin Interface zu wechseln.
 
+***
 # Global.js
 In der global.js sind Methoden definiert die sich auf mehreren Seiten unserer Website wiederholen.
 ## Methoden
@@ -297,6 +301,7 @@ function endLoading(){
 ### showUserLoginStatus() und isLoggedIn()
 Diese beiden Methoden sogen dafür, dass auf jeder Seite geprüft werden kann, ob der momentane User der Seite eingeloggt ist oder nicht. Sollte ein User eingeloggt sein so verändert sich die Farbe des Icons im Menü. Diese Farbveränderung soll dem user klarmachen, ob er tatsächlich noch eingeloggt ist.
 
+***
 # Global.css
 In der Global.css Datei definieren wir uns Designs für das Grundgerüst unserer Website.  
 So fügen wir hier zum Beispiel Farb-Variablen für unsere Hauptfarben und Accentfarben hinzu. Des Weiteren werden die Eigenschaften bestimmter Bereiche, wie dem Main- oder Footer-Bereich und der NavigationsBar definiert.  
