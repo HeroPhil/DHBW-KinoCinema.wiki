@@ -146,13 +146,14 @@ Dasselbe passiert für einen Sitz mit dem Typ **withspecialneeds**. Ist ein Sitz
 **Attributsbeschreibung:** Als Attribut erwartet die Funktion ein Objekt mit der Response der Backendfunktion getBookedSeatsByScreeningID().
 ### loadCurrentUserData()
 **Funktionsbeschreibung:** Die Funktion prüft, ob ein User angemeldet ist. Ist der User angemeldet werden seine Daten in die Buchungsmaske geladen und ihm das buchen eines Tickets ermöglicht.  
-Ist der USer nicht angemeldet, kann ehr im Buchungsprozess nicht weiter gehen
+Ist der User nicht angemeldet, kann ehr im Buchungsprozess nicht weiter gehen
 ### ausgabe()
 **Funktionsbeschreibung:** Diese Funktion generiert die HTML-Elemente für die Tabelle in Zusammenfassung, sowie deren Inhalt. Außerdem wird die Vorschau der Tickets im Bereich Zusammenfassung generiert, sofern alle benötigten Information angegeben wurden.
 ### createTicket()
 **Funktionsbeschreibung:** Diese Funktion generiert die Ticket Vorschau, indem alle nötigen HTML-Elemente erzeugt werden.
 ### book()
-**Funktionsbeschreibung:** 
+**Funktionsbeschreibung: Diese Funktion überprüft zuerst ob ein Sitz bereits von einem anderen Kunden gebucht wurde und bucht dann die Tickets für den Kunden**
+**Location:** /booking/* 
 ## Mutex-Buchung
 ### compareToSelectedSeats(blockedSeatId)
 **Funktionsbeschreibung:** Die Funktion vergleicht einen spezifischen Sitz mit denen bereits durch den User angeklickten Sitzen und gibt einen als Response einen true zurück wenn der übergebene Sitz einer der ausgewählten Sitze für die Buchung ist.
@@ -271,6 +272,31 @@ Die Search-Seite ist die Bibliothek des Kinosystems. Auf ihr werden alle im aktu
 **Backend-Dependency : 1**
 
 ## JavaScript Methoden
+
+### addMoviesToWebsite()
+**Funktionsbeschreibung:** Die Funktion alle Filme in einen Container als HTML Objekt auf der Seite ein.
+**Location:** /search/*  
+**Attributbeschreibung:** Die Funktion erwartet keine Parameter.
+
+### saveMovieInfos(movieInfos)
+**Funktionsbeschreibung:** Die Funktion speichert alle Daten über jeden einzelnen Film als Objekt in einen Chachespeicher.
+**Location:** /search/*  
+**Attributbeschreibung:** Die Funktion erwartet ein Objekt, welche jeden Film mit allen notwendigen Informationen enthält.  
+
+### createResultGraphic(gslink, title, rating, id ,position)
+**Funktionsbeschreibung:** Die Funktion erzeugt ein HTML Objekt zur Visualisierung eines Films.
+**Location:** /search/*  
+**Attributbeschreibung:** Die Funktion erwartet eine Referenz auf das Filmlogo als String, den Titel des Films als String, die Bewertung als Zahl, die Id als String und die Position des Objektes in der Sortierreihenfolge als Zahl.  
+
+### sortName()
+**Funktionsbeschreibung:** Die Funktion sortiert die Filme nach Namen und zeigt sie in der neuen Reihenfolge dem Kunden an. Wird die Funktion erneut ausgeführt sortiert die Funktion nach der umgekehrten Reihenfolge
+**Location:** /search/*  
+**Attributbeschreibung:** Die Funktion erwartet keine Parameter.  
+
+### sortMoviesByRating()
+**Funktionsbeschreibung:** Die Funktion sortiert die Filme ihrer Bewertung und zeigt sie in der neuen Reihenfolge dem Kunden an. Wird die Funktion erneut ausgeführt sortiert die Funktion nach der umgekehrten Reihenfolge
+**Location:** /search/*  
+**Attributbeschreibung:** Die Funktion erwartet keine Parameter.  
 
 ***
 # User Page
