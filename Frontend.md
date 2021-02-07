@@ -2,19 +2,19 @@
 
 ## Struktur
 Die für die Webseite notwendigen Dateien liegen im "public" Ordner. Innerhalb von diesem sind die einzelnen Seiten in respektive Unterordner sortiert damit eine übersichtliche Struktur herrscht. In einem solchen Unterordner befinden sich jeweils eine html, css und javascript datei speziell für die jeweilige Seite. Zusätzlich zu diesen existieren im "public" Ordner globale .css und .js Dateien, welche auf allen/den meisten Seiten eingebunden werden, mit dem ziel Redundanzen zu vermeiden.
-* **account**: Anmelde-Maske
-* **admin**: Seite zum hinzufügen von Inhalten durch den Administrator der Seite
+* **[account](#Account-Page)**: Anmelde-Maske
+* **[admin](#Admin-Page)**: Seite zum hinzufügen von Inhalten durch den Administrator der Seite
 * **[booking](#Booking-Page)**: Ticketbuchung
-* **confirmation**: Buchungsbestätigung
-* **icons**: verwendete Icons, svg, png
-* **index**: Startseite unserer Website, wichtige Filme im Rondell andere nach Kategorie sortiert
-* **info**: Allgemeine Informationen zu unserem Kino
-* **movie**: Informationen zu einem Film
-* **search**: Filmsuche
+* **[confirmation](#Confirmation-Page)**: Buchungsbestätigung
+* **[icons](#Icons-Page)**: verwendete Icons, svg, png
+* **[index](#Index-Page)**: Startseite unserer Website, wichtige Filme im Rondell andere nach Kategorie sortiert
+* **[info](#Info-Page)**: Allgemeine Informationen zu unserem Kino
+* **[movie](#Movie-Page)**: Informationen zu einem Film
+* **[search](#Search-Page)**: Filmsuche
 * **snippets**: Grundgerüst für den Aufbau einer Seite
 * **user**: Profilseite
 * **global.js**: Öfter verwendete Methoden
-* **gloabal.css**: Grunddesign + öfter verwendete Designs
+* **global.css**: Grunddesign + öfter verwendete Designs
 
 ## Html Snippets
 Neben der erwähnten Unterordner-"public"-Struktur für css und js, existiert ein zusätzlicher Ordner "snippets" in dem html Ausschnitte gelagert sind, welche auf den anderen Seiten importiert werden. Dazu zählen beispielsweise die NavigationBar und der Header, welche auf allen Seiten existieren und zur Vermeidung von Redundanz in "snippets" ausgelagert sind.
@@ -55,6 +55,25 @@ function endLoading(){
 ```
 ## Global.css
 
+## Account-Page
+
+## Admin-Page
+
+### Verwendete Backend-Methoden:
+* addMovie()
+* getAllMovies()
+* getAllHalls()
+* getAllRowTypes()
+* getMovieById()
+* getScreeningsOfById()
+* updateScreening()
+* updateMovie()
+* addScreening()
+* addHall()
+* promoteUserToAdminById()
+* degradeAdminToUserById()  
+**Backend-Dependency : 12**
+
 ## Booking-Page
 Die Booking-Page besteht aus den drei verschiedenen Sektionen (Drop-Down-Menüs) Platzauswahl, Zahlung, Zusammenfassung. Auf dieser Seite wird die Buchung eines Tickets durchgeführt, weshalb hier am meisten Logik hinter steckt.
 * In der Sektion Platzauswahl soll zu Beginn der Buchung ein Platz oder mehrere Plätze ausgewählt werden. Dazu befindet sich über der eigentlichen Platzauswahl eine Legende in welchem Status ein Sitz ist und was der jeweilige Sitz für ein Typ ist.
@@ -73,6 +92,14 @@ Des Weiteren kann man eine alternative Lieferadresse angeben oder die Zahlungsme
 Die Rechnungsadresse ist im Gegensatz zur Lieferadresse und zur Zahlungsmethode (dynamisch) fest in HTML eingebettet. 
 >Hier fehlt noch was
 ### Zusammenfassung
+
+### Verwendete Backend-Methoden:
+* getInformationOfCurrentUser();
+* createTicket()
+* getBookedSeatsByCreeningId()
+* updateInformationOfCurrentUser()  
+**Backend-Dependency : 4**
+
 ### JavaScript Methoden
 #### loadContent()
 **Funktionsbeschreibung:** Die loadContent() FUnktion ist die erste Funktion die beim erreichen einer Seite ausgeführt wird. Sie fühlt mithilfe von, für die Funktionalität der Seite bereitgestellten Funktionen, die Seite mit Inhalten aus dem Backend oder fügt notwendige dynamische Funktionalitäten ein.
@@ -143,23 +170,99 @@ Dasselbe passiert für einen Sitz mit dem Typ **withspecialneeds**. Ist ein Sitz
 **Funktionsbeschreibung:** Die Funktion logt mittels auf der Seite angegebenen Daten(E-Mail und Passwort) den User in das Kinosystem ein.
 **Location:** /account/*
 **Attributbeschreibung:** Die Funktion ist parameterlos.
+
+## Confirmation-Page
+
+Die Confirmation-Seite ist für den Abschluss einer Ticketbestellung essentiell. Auf ihr werden alle gekauften Ticktes angezeigt und der Kunde die Möglichkeit diese als PDF sich herunterzuladen.
+
+### Verwendete Backend-Methoden:
+* Keine  
+**Backend-Dependency : 0**
+
+### JavaScript Methoden
+
+#### loadQRCodes()
+**Funktionsbeschreibung:** Die Funktion erstellt für jedes einzelne gebuchte Ticket einen eigenen QRCode.  
+**Location:** /confirmation/*  
+**Parameterbeschreibung:** Die Funktion erwartet keine Parameter. 
+
+#### loadTicketsWithQRCode()
+**Funktionsbeschreibung:** Die Funktion erstellt für jedes einzelne gebuchte Ticket ein eigenes HTML Objekt, welche die Ticket physisch auf dem Bildschirm anzeigt.  
+**Location:** /confirmation/*  
+**Parameterbeschreibung:** Die Funktion erwartet keine Parameter. 
+
+#### createTicket(title, hall, row, seat, date, price value)
+**Funktionsbeschreibung:** Die Funktion erstellt ein HTML Objekt zur Visualisierung des Tickets.  
+**Location:** /confirmation/*  
+**Parameterbeschreibung:** Die FUnktion erwartet den Titel des Films als String, den Namen des Kinosaals als String, die Reihe als Integer, den Sitz als Integer, das Datum als fertig formatierten String und eine Value für den QRCode als String.  
+
+#### createQRCode(element, textValue)
+**Funktionsbeschreibung:** Die Funktion erstellt einen QRCode.  
+**Location:** /confirmation/*  
+**Parameterbeschreibung:** Die Funktion erwartet ein HTML Element, an das der QRCode angehangen werden soll und eine TextValue, welche als QRCode ausgedrückt werden soll als String.    
+
+#### printAndSaveTicket()
+**Funktionsbeschreibung:** Die Funktion erstellt die PDF mit den gebuchten Tickets und downloadet diese auf den Rechner des Clients.  
+**Location:** /confirmation/*  
+**Parameterbeschreibung:** Die Funktion erwartet keine Parameter.  
+
+#### initializePDF(pdfDocument)
+**Funktionsbeschreibung:** Die Funktion konfiguriert ein PDF-Document auf Standardwerte, wie Schriftgröße, Schriftfarbe, etc.  
+**Location:** /confirmation/*  
+**Parameterbeschreibung:** Die Funktion erwartet eine PDF-Document als Parameter.  
+
+#### createPDF()
+**Funktionsbeschreibung:** Die Funktion erzeugt ein PDF-Dokument mit den gebuchten Tickets als Inhalt.  
+**Location:** /confirmation/*  
+**Parameterbeschreibung:** Die Funktion erwartet keine Parameter.  
+
+#### addTicketsToPDF(pdfDocument)
+**Funktionsbeschreibung:** Die Funktion fügt alle gebuchten Tickets in die PDF als Bilder ein.  
+**Location:** /confirmation/*  
+**Parameterbeschreibung:** Die Funktion erwartet das PDF-Dokuemnt, in welches die Bilder sollen, als Parameter.  
+
+
+## Icons:
+
+## Info-Page
+
+## Movie-Page
+
+Die Movie-Seite ist für eine detaillierte Informationszufuhr über einen einzelnen Film gedacht. Desweiteren werden auf ihr eine Liste von anstehenden Vorführungen für die nächsten sieben Tage, für den Film, angezeigt.
+
+### Verwendete Backend-Methoden:
+* getMovieById()
+* getScreeningsOfMovieById()  
+**Backend-Dependency : 2**
+
+### JavaScript Methoden
+
 #### addScreeningDataToArray(day, data)
-**Funktionsbeschreibung:** Die Funktion fügt aus dem Backend erhaltene Informationen, über die Vorführung eines Filmes, in ein speziel für den Tag der Vorführung bereitgestelltes Array ein.
-**Location:** /movie/*
-**Attributbeschreibung:** Die Funktion erwartet einen Tag als Integerwert(0/Sonntag bis 6/Samstag) und eine Referenz auf das Array.
+**Funktionsbeschreibung:** Die Funktion fügt aus dem Backend erhaltene Informationen, über die Vorführung eines Filmes, in ein speziel für den Tag der Vorführung bereitgestelltes Array ein.  
+**Location:** /movie/*  
+**Attributbeschreibung:** Die Funktion erwartet einen Tag als Integerwert(0/Sonntag bis 6/Samstag) und eine Referenz auf das Array.  
 #### addScreeningDataToList(day, row)
-**Funktionsbeschreibung:** Die Funktion fügt die einzelnen Vorstellung als auswählbare Buttons in einen Kalender auf der Seite ein.
-**Location:** /movie/*
-**Attributbeschreibung:** Die Funktion erwartet einen Tag als Integerwert(0/Sonntag bis 6/Samstag) und eine Referenz auf die Zeile der Kalendertabelle.
+**Funktionsbeschreibung:** Die Funktion fügt die einzelnen Vorstellung als auswählbare Buttons in einen Kalender auf der Seite ein.  
+**Location:** /movie/*  
+**Attributbeschreibung:** Die Funktion erwartet einen Tag als Integerwert(0/Sonntag bis 6/Samstag) und eine Referenz auf die Zeile der Kalendertabelle.  
 #### addScreeningToList(dataArray, row)
-**Funktionsbeschreibung:** Die Funktion fügt die einzelnen Vorstellung für einen bestimmten Tag als auswählbare Buttons in einen Kalender auf der Seite ein.
-**Location:** /movie/*
-**Attributbeschreibung:** Die Funktion erwartet eine Referenz auf das Datenarray mit den Informationen und eine Referenz auf die Zeile der Kalendertabelle.
+**Funktionsbeschreibung:** Die Funktion fügt die einzelnen Vorstellung für einen bestimmten Tag als auswählbare Buttons in einen Kalender auf der Seite ein.  
+**Location:** /movie/*  
+**Attributbeschreibung:** Die Funktion erwartet eine Referenz auf das Datenarray mit den Informationen und eine Referenz auf die Zeile der Kalendertabelle.  
 #### analyzeRadioInput()
-**Funktionsbeschreibung:** Die Funktion wird beim drücken des Buchenknopfs ausgeführt. Sie überprüft welche Vorstellung vom Kunden für die Buchung ausgewählt wurde und leitet diesen auf die dafür vorgesehene Buchungsseite weiter.
-**Location:** /movie/*
-**Attributbeschreibung:** Die Funktion ist parameterlos.
+**Funktionsbeschreibung:** Die Funktion wird beim drücken des Buchenknopfs ausgeführt. Sie überprüft welche Vorstellung vom Kunden für die Buchung ausgewählt wurde und leitet diesen auf die dafür vorgesehene Buchungsseite weiter.  
+**Location:** /movie/*  
+**Attributbeschreibung:** Die Funktion ist parameterlos.  
 #### checkForCorrectMinuteWriting(timeStamp)
-**Funktionsbeschreibung:** Die Funktion bekommt einen Minutenwert und gibt einem diesen als String zurück. Sollte der Minutenwert kleiner als 10 sein wird eine führende 0 eingefügt. Um das gängige Uhrenformat zu wahren.
-**Location:** /movie/*
-**Attributbeschreibung:** Die Funktion erwartet einen Minutenwert als Integer.
+**Funktionsbeschreibung:** Die Funktion bekommt einen Minutenwert und gibt einem diesen als String zurück. Sollte der Minutenwert kleiner als 10 sein wird eine führende 0 eingefügt. Um das gängige Uhrenformat zu wahren.  
+**Location:** /movie/*  
+**Attributbeschreibung:** Die Funktion erwartet einen Minutenwert als Integer.  
+
+## Search-Page
+Die Search-Seite ist die Bibliothek des Kinosystems. Auf ihr werden alle im aktuellen Portfolio enthaltenen Filme angezeigt. Diese können entweder nach Name oder Rating sortiert werden. Desweiteren kann nach bestimmten Filmen gesucht, werden und direkt auf die detailliertere Informationen zurückgegriffen werden.
+
+### Verwendete Backend-Methoden:
+* getAllMovies()  
+**Backend-Dependency : 1**
+
+### JavaScript Methoden
