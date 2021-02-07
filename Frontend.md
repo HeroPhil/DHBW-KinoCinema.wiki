@@ -6,7 +6,7 @@ Die für die Webseite notwendigen Dateien liegen im "public" Ordner. Innerhalb v
 * **[admin](#Admin-Page)**: Seite zum hinzufügen von Inhalten durch den Administrator der Seite
 * **[booking](#Booking-Page)**: Ticketbuchung
 * **[confirmation](#Confirmation-Page)**: Buchungsbestätigung
-* **[icons](#Icons-Page)**: verwendete Icons, svg, png
+* **[icons](#Icons)**: verwendete Icons, svg, png
 * **[index](#Index-Page)**: Startseite unserer Website, wichtige Filme im Rondell andere nach Kategorie sortiert
 * **[info](#Info-Page)**: Allgemeine Informationen zu unserem Kino
 * **[movie](#Movie-Page)**: Informationen zu einem Film
@@ -56,6 +56,7 @@ function endLoading(){
 ## Global.css
 
 ## Account-Page
+
 
 ## Admin-Page
 
@@ -240,12 +241,14 @@ Die Confirmation-Seite ist für den Abschluss einer Ticketbestellung essentiell.
 
 
 ## Icons:
+Im Icons Ordner liegen die PNGs die wir für das Design unserer Seite benötigen. Dabei handelt es sich zum Beispiel um das Design unserer Sitze oder die Icons in unserem Menü.
 
 ## Info-Page
+Auf der Informations-Seite werden allgemeine Informationen zu den Betreibern (uns) und unserm Kino gegeben. Die Seite benötigt keine Backend Funktionen. Der Standort unseres Kinos wird auf einer Google Maps Karte angezeigt. Diese Karte wurde als Iframe mit vordefinierten Koordinaten implementiert. 
 
 ## Movie-Page
 
-Die Movie-Seite ist für eine detaillierte Informationszufuhr über einen einzelnen Film gedacht. Desweiteren werden auf ihr eine Liste von anstehenden Vorführungen für die nächsten sieben Tage, für den Film, angezeigt.
+Die Movie-Seite ist für eine detaillierte Informationszufuhr über einen einzelnen Film gedacht. Des Weiteren werden auf ihr eine Liste von anstehenden Vorführungen für die nächsten sieben Tage, für den Film, angezeigt.
 
 ### Verwendete Backend-Methoden:
 * getMovieById()
