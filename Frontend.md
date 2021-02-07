@@ -298,6 +298,16 @@ Die Search-Seite ist die Bibliothek des Kinosystems. Auf ihr werden alle im aktu
 **Location:** /search/*  
 **Attributbeschreibung:** Die Funktion erwartet keine Parameter.  
 
+### search()
+**Funktionsbeschreibung:** Die Funktion sucht, mit Hilfe eines von der Seite entnommenen Parameters, in dem gecachten Daten nach Namen, welche zu einem der Filme gehören könnte und zeigt das Ergebnis dem Kunden an.
+**Location:** /search/*  
+**Attributbeschreibung:** Die Funktion erwartet keine Parameter.  
+
+### searchWithParameter()
+**Funktionsbeschreibung:** Die Funktion sucht, mit einem von einer anderen Quelle bereitgestellten Parameter, in dem gecachten Daten nach Namen, welche zu einem der Filme gehören könnte und zeigt das Ergebnis dem Kunden an.
+**Location:** /search/*  
+**Attributbeschreibung:** Die Funktion erwartet einen Präfix oder Sufix eines Filmtitels als String.  
+
 ***
 # User Page
 
