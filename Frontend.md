@@ -75,7 +75,7 @@ function endLoading(){
 **Backend-Dependency : 12**
 
 ### Add Movie
-Mithilfe des "Search" Feldes wird ein Search-Request an die tmdb Datenbank geschickt und der Film mit der höchsten Relevanz in die Eingabe Felder geladen (diese können auch manuell bearbeitet werden). Bei betätigen des "Add Movie" Buttons werden die Eingabe-Felder als Parameter für die <h3>addMovie()</h3> Funktion genommen und diese aufgerufen.
+Mithilfe des "Search" Feldes wird ein Search-Request an die tmdb Datenbank geschickt und der Film mit der höchsten Relevanz in die Eingabe Felder geladen (diese können auch manuell bearbeitet werden). Bei betätigen des "Add Movie" Buttons werden die Eingabe-Felder als Parameter für die <b>addMovie()</b> Funktion genommen und diese aufgerufen.
 
 ### Edit Movie
 Beim Wechsel auf den Edit Movie Reiter werden zunächst die Dropdown Menus geladen; Dafür werden die Funktionen getAllMovies(), getAllHalls() und getAllRowTypes() aufgerufen. Die Dropdown Menus zeigen den Namen an und laden bei Auswahl die korrespondierende ID in das entsprechende Eingabe-Feld. Bei Auswahl eines Movies im Dropdown oder manueller Eingabe einer MovieID wird getMovieById() aufgerufen und die erhaltenen Informationen zur Bearbeitung in die Input Felder geschrieben. Zusätzlich wird getScreeningsOfById() mit der MovieID aufgerufen und die erhaltenen Screenings in der Tabelle dargestellt. 
