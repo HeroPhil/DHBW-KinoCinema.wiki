@@ -29,7 +29,7 @@ Die verwendeten Design Farben sind als Variablen in der global.css gespeichert, 
 
 ## Gitter
 Eine Seite ist in Reihen und Spalten aufgeteilt. Dabei hat eine Reihe 16 Spalten, die beliebig verknüpft werden können.
-```
+```html
 <div class="row">
    <div class="col-2"></div>
    <div class="col-14"></div>
@@ -119,7 +119,7 @@ Die eingegebenen Daten werden zur Übersicht in eine Tabelle geladen. Zusätzlic
 **Location:** /booking/*
 **Attributsbeschreibung:** Als Attribut erwartet die Funktion ein Objekt, welches der Response eines Fragments der Backendfunktion getScreeningsOfMovieByID() gleichzusetzen ist.
 **Parameterobjekt:** 
-```
+```javascript
 hall: {
   data: {
     name: <hallName>
@@ -328,7 +328,7 @@ In der global.js sind Methoden definiert die sich auf mehreren Seiten unserer We
 ## Methoden
 ### endLoading()
 Die `endLoading()`-Methode ist eine Globale Methode die den Übergang zwischen laden der Seite und geladener Seite verwaltet. Dazu werden die entsprechenden Bereiche zu- bzw. aufgedeckt.
-```
+```javascript
 function endLoading(){
     document.getElementById("loading").hidden = true;
     document.getElementById("main").hidden = false;
