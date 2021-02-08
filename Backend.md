@@ -1,5 +1,5 @@
 # Struktur
-Das Backend besteht aus zwei Grund-Verzeichnissen. Das `/src` und das `/test`-Verzeichnis. Im Folgenden werden die Inhalte dieser Verzeichnisse erläutert.
+Das Backend besteht aus zwei Grund-Verzeichnissen, dem `/src` und dem `/test`-Verzeichnis. Im Folgenden werden die Inhalte dieser Verzeichnisse erläutert.
 
 * [/src](#src)
   * [/database](#srcdatabase)
